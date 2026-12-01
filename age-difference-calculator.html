@@ -1,242 +1,241 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Age Difference Calculator - Free Online Tool | EverydayTools</title>
-  <meta name="description" content="Calculate the exact age difference between two dates in years, months, and days. Free online age difference calculator with instant results.">
-  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/age-difference-calculator.html">
-  <meta name="robots" content="index, follow">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Age Difference Calculator",
-    "url": "https://agupta732-cyber.github.io/everydaytools/age-difference-calculator.html",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #222;
-      line-height: 1.6;
-    }
-    header {
-      background: #1456c0;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
-    header a { color: white; text-decoration: none; }
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 20px;
-    }
-    .tool, .content {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,.06);
-    }
-    label {
-      display: block;
-      margin-top: 15px;
-      font-weight: bold;
-    }
-    input {
-      width: 100%;
-      padding: 13px;
-      margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-    button {
-      padding: 12px 18px;
-      margin: 15px 5px 8px 0;
-      border: 0;
-      border-radius: 7px;
-      background: #1456c0;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary { background: #444; }
-    .result {
-      background: #eef4ff;
-      padding: 18px;
-      border-radius: 8px;
-      margin-top: 20px;
-      display: none;
-    }
-    .result h3 { margin-top: 0; }
-    .big {
-      font-size: 25px;
-      font-weight: bold;
-      color: #1456c0;
-    }
-    .error { color: #c62828; }
-    footer {
-      text-align: center;
-      padding: 25px 12px;
-      background: #e8edf5;
-      margin-top: 30px;
-    }
-    footer a { color: #1456c0; text-decoration: none; }
-    @media(max-width:600px) {
-      main { padding: 12px; }
-      .tool, .content { padding: 16px; }
-      button { width: 100%; margin: 5px 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Age Difference Calculator – Calculate Years, Months & Days | EverydayTools</title>
+<meta name="description" content="Calculate the exact age difference between two dates in years, months and days. Find total days, weeks and months with this free online calculator.">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/age-difference-calculator.html">
+<meta name="robots" content="index, follow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
+header{background:#173b70;color:white;text-align:center;padding:22px 15px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0000000d;margin-bottom:20px}
+h1{font-size:28px}
+h2{font-size:21px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:7px;font-size:16px}
+button{border:0;padding:12px 18px;border-radius:7px;background:#1769d2;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin:12px 5px 0 0}
+.result{background:#eef3fa;padding:16px;border-radius:8px;margin-top:18px}
+.big{font-size:24px;font-weight:bold}
+.result p{margin:8px 0}
+.note{color:#586579;font-size:14px}
+.error{color:#c62828;font-weight:bold}
+footer{text-align:center;padding:25px;background:#173b70;color:white}
+footer a{color:white;margin:0 8px}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Age Difference Calculator",
+ "url":"https://agupta732-cyber.github.io/everydaytools/age-difference-calculator.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"A free calculator to find the difference between two dates in years, months and days."
+}
+</script>
 </head>
 <body>
-
 <header>
-  <h1><a href="index.html">EverydayTools</a></h1>
-  <p>Free online tools for everyday tasks</p>
+<a href="index.html"><strong>EverydayTools</strong></a>
+<p>Free and simple everyday online tools</p>
 </header>
 
 <main>
-  <section class="tool">
-    <h2>Age Difference Calculator</h2>
-    <p>Enter two dates to calculate the exact time difference between them.</p>
+<h1>Free Age Difference Calculator</h1>
+<p>Find the exact difference between two dates in years, months and days. You can use this tool to compare ages, calculate time between birthdays or measure the duration between important dates.</p>
 
-    <label for="date1">First Date</label>
-    <input type="date" id="date1">
+<section class="card">
+<h2>Calculate Date Difference</h2>
 
-    <label for="date2">Second Date</label>
-    <input type="date" id="date2">
+<label for="date1">First date</label>
+<input type="date" id="date1">
 
-    <button onclick="calculateDifference()">Calculate Difference</button>
-    <button class="secondary" onclick="clearAll()">Clear</button>
+<label for="date2">Second date</label>
+<input type="date" id="date2">
 
-    <div class="result" id="result" aria-live="polite">
-      <h3>Time Difference</h3>
-      <div class="big" id="difference"></div>
-      <p id="totalDays"></p>
-      <p id="dateOrder"></p>
-    </div>
-    <p id="error" class="error" aria-live="polite"></p>
-  </section>
+<button onclick="calculateDifference()">Calculate Difference</button>
+<button onclick="clearDates()" style="background:#526174">Clear</button>
 
-  <section class="content">
-    <h2>What Is an Age Difference Calculator?</h2>
-    <p>An age difference calculator finds the time between two birth dates or any two calendar dates. It displays the difference in years, months, and days.</p>
+<div id="error" class="error" aria-live="polite"></div>
 
-    <h2>How to Use This Calculator</h2>
-    <ol>
-      <li>Select the first date.</li>
-      <li>Select the second date.</li>
-      <li>Click Calculate Difference.</li>
-      <li>View the result in years, months, days, and total days.</li>
-    </ol>
+<div class="result" id="result" aria-live="polite">
+<p>Difference in years, months and days</p>
+<div class="big" id="ymd">—</div>
+<p>Total days</p>
+<div class="big" id="totalDays">—</div>
+<p>Total weeks</p>
+<div id="totalWeeks">—</div>
+<p>Approximate total months</p>
+<div id="totalMonths">—</div>
+</div>
+<p class="note">The calculation uses calendar dates. The order of the dates does not affect the result.</p>
+</section>
 
-    <h2>Frequently Asked Questions</h2>
+<section class="card">
+<h2>How to Use the Age Difference Calculator</h2>
+<ol>
+<li>Select the first date.</li>
+<li>Select the second date.</li>
+<li>Click Calculate Difference.</li>
+<li>View the result in years, months and days, as well as total days and weeks.</li>
+</ol>
+</section>
 
-    <h3>Can I calculate the age gap between two people?</h3>
-    <p>Yes. Enter both people's dates of birth to calculate the difference between their ages.</p>
+<section class="card">
+<h2>Example of Date Difference</h2>
+<p>Suppose the first date is January 1, 2020, and the second date is January 1, 2025.</p>
+<ul>
+<li>Years: 5</li>
+<li>Months: 0</li>
+<li>Days: 0</li>
+<li>Total days: 1,827</li>
+</ul>
+<p>The total number of days includes the leap day in 2020 and the leap day in 2024.</p>
+</section>
 
-    <h3>Does this calculator work for past dates?</h3>
-    <p>Yes. You can enter any valid dates, including dates in the past.</p>
+<section class="card">
+<h2>When Can You Use This Calculator?</h2>
+<ul>
+<li>Find the age difference between two people.</li>
+<li>Calculate the duration between two birthdays.</li>
+<li>Measure the time between important events.</li>
+<li>Calculate the length of a relationship or work experience.</li>
+<li>Find the number of days between two calendar dates.</li>
+</ul>
+</section>
 
-    <h3>Does it account for leap years?</h3>
-    <p>Yes. The calculation uses calendar dates and accounts for leap years when counting the total days.</p>
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>Is this age difference calculator free?</h3>
+<p>Yes. You can use it without registration or payment.</p>
 
-    <h3>Is this calculator free?</h3>
-    <p>Yes. It is free to use without registration.</p>
-  </section>
+<h3>Does it calculate years, months and days?</h3>
+<p>Yes. It displays the calendar difference in years, months and days.</p>
+
+<h3>Does it count leap years?</h3>
+<p>Yes. Total days are calculated using actual calendar dates, including leap days.</p>
+
+<h3>Can I compare dates in any order?</h3>
+<p>Yes. The calculator automatically uses the earlier date as the starting date.</p>
+
+<h3>Is the total number of months exact?</h3>
+<p>The years, months and days result uses calendar arithmetic. The displayed total months is an approximate value calculated from the years and remaining months.</p>
+
+<h3>Does this tool work on mobile phones?</h3>
+<p>Yes. It works on supported phones, tablets and computers.</p>
+</section>
 </main>
 
 <footer>
-  <p>© 2026 EverydayTools. Free tools for everyone.</p>
-  <p>Simple tools to make everyday tasks easier.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="index.html">Home</a>
-  </p>
+<p>© 2026 EverydayTools</p>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy</a>
+<a href="contact.html">Contact</a>
 </footer>
 
 <script>
-  function parseDate(value) {
-    const parts = value.split("-").map(Number);
-    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-  }
+function parseDate(value){
+if(!value)return null;
 
-  function calculateDifference() {
-    const first = document.getElementById("date1").value;
-    const second = document.getElementById("date2").value;
-    const error = document.getElementById("error");
-    const result = document.getElementById("result");
+const parts=value.split("-").map(Number);
+if(parts.length!==3)return null;
 
-    error.textContent = "";
-    result.style.display = "none";
+const [year,month,day]=parts;
+const date=new Date(Date.UTC(year,month-1,day));
 
-    if (!first || !second) {
-      error.textContent = "Please select both dates.";
-      return;
-    }
+if(date.getUTCFullYear()!==year||
+date.getUTCMonth()!==month-1||
+date.getUTCDate()!==day){
+return null;
+}
 
-    let start = parseDate(first);
-    let end = parseDate(second);
+return {year,month,day,time:date.getTime()};
+}
 
-    if (start > end) {
-      [start, end] = [end, start];
-    }
+function daysInMonth(year,month){
+return new Date(Date.UTC(year,month,0)).getUTCDate();
+}
 
-    const totalDays = Math.round((end - start) / 86400000);
+function addMonthsClamped(date,months){
+const totalMonths=date.year*12+(date.month-1)+months;
+const year=Math.floor(totalMonths/12);
+const month=(totalMonths%12)+1;
+const day=Math.min(date.day,daysInMonth(year,month));
 
-    let years = end.getUTCFullYear() - start.getUTCFullYear();
-    let months = end.getUTCMonth() - start.getUTCMonth();
-    let days = end.getUTCDate() - start.getUTCDate();
+return {year,month,day};
+}
 
-    if (days < 0) {
-      months--;
-      const previousMonthDays = new Date(
-        Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), 0)
-      ).getUTCDate();
-      days += previousMonthDays;
-    }
+function dateTime(date){
+return Date.UTC(date.year,date.month-1,date.day);
+}
 
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
+function calculateDifference(){
+const first=parseDate(document.getElementById("date1").value);
+const second=parseDate(document.getElementById("date2").value);
+const error=document.getElementById("error");
 
-    document.getElementById("difference").textContent =
-      years + " years, " + months + " months, " + days + " days";
+error.textContent="";
 
-    document.getElementById("totalDays").textContent =
-      "Total difference: " + totalDays.toLocaleString() + " days.";
+if(!first||!second){
+error.textContent="Please select both valid dates.";
+resetResults();
+return;
+}
 
-    document.getElementById("dateOrder").textContent =
-      "From " + first + " to " + second + " (order does not affect the result).";
+const start=first.time<=second.time?first:second;
+const end=first.time<=second.time?second:first;
 
-    result.style.display = "block";
-  }
+let months=(end.year-start.year)*12+(end.month-start.month);
+let anchor=addMonthsClamped(start,months);
 
-  function clearAll() {
-    document.getElementById("date1").value = "";
-    document.getElementById("date2").value = "";
-    document.getElementById("result").style.display = "none";
-    document.getElementById("error").textContent = "";
-  }
+if(dateTime(anchor)>end.time){
+months--;
+anchor=addMonthsClamped(start,months);
+}
+
+let remainingDays=Math.round((end.time-dateTime(anchor))/86400000);
+
+const years=Math.floor(months/12);
+const extraMonths=months%12;
+
+const totalDays=Math.round((end.time-start.time)/86400000);
+const totalWeeks=Math.floor(totalDays/7);
+const remainingWeekDays=totalDays%7;
+const approximateMonths=(years*12)+extraMonths;
+
+document.getElementById("ymd").textContent=
+years+" years, "+extraMonths+" months, "+remainingDays+" days";
+
+document.getElementById("totalDays").textContent=
+totalDays.toLocaleString("en-IN")+" days";
+
+document.getElementById("totalWeeks").textContent=
+totalWeeks+" weeks and "+remainingWeekDays+" days";
+
+document.getElementById("totalMonths").textContent=
+approximateMonths+" months (calendar months)";
+}
+
+function resetResults(){
+document.getElementById("ymd").textContent="—";
+document.getElementById("totalDays").textContent="—";
+document.getElementById("totalWeeks").textContent="—";
+document.getElementById("totalMonths").textContent="—";
+}
+
+function clearDates(){
+document.getElementById("date1").value="";
+document.getElementById("date2").value="";
+document.getElementById("error").textContent="";
+resetResults();
+}
+
 </script>
-
 </body>
 </html>
