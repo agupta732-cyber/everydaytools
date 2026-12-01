@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free GST Calculator India - Calculate GST, CGST & SGST | EverydayTools</title>
+<meta name="description" content="Use our free GST Calculator for India to calculate 5%, 12%, 18% and 28% GST. Calculate GST inclusive and exclusive prices with CGST, SGST and IGST breakdowns.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/gst-calculator.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:850px;margin:35px auto;padding:20px}
+.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#526174}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;cursor:pointer;margin-top:18px}
+button:hover{background:#2347c5}
+.result{display:none;background:#eef3ff;padding:18px;border-radius:10px;margin-top:20px;line-height:2}
+.result h2{color:#2147a5}
+.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #d8e2fa;padding:6px 0}
+.total{font-weight:bold;font-size:19px}
+.note{font-size:13px;color:#64748b}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:550px){main{padding:12px}h1{font-size:25px}.card,section{padding:19px}}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools GST Calculator",
+ "url":"https://agupta732-cyber.github.io/everydaytools/gst-calculator.html",
+ "applicationCategory":"FinanceApplication",
+ "operatingSystem":"Any",
+ "description":"Free GST calculator for India with GST inclusive, exclusive, CGST, SGST and IGST calculations."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free GST Calculator India</h1>
+<p>Calculate Goods and Services Tax (GST) instantly. Find GST amounts, final prices, CGST, SGST and IGST using this free online calculator.</p>
+
+<label for="amount">Enter Amount (₹)</label>
+<input type="number" id="amount" min="0" step="any" placeholder="Example: 1000">
+
+<label for="rate">Select GST Rate</label>
+<select id="rate">
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+</select>
+
+<label for="type">Price Type</label>
+<select id="type">
+<option value="exclusive">GST Exclusive (Add GST)</option>
+<option value="inclusive">GST Inclusive (Remove GST)</option>
+</select>
+
+<label for="tax">Tax Type</label>
+<select id="tax">
+<option value="intra">CGST + SGST (Within State)</option>
+<option value="inter">IGST (Between States)</option>
+</select>
+
+<button onclick="calculateGST()">Calculate GST</button>
+
+<div class="result" id="result" aria-live="polite">
+<h2>GST Calculation Result</h2>
+<div class="row"><span>Original entered amount</span><strong id="entered"></strong></div>
+<div class="row"><span>Taxable value</span><strong id="taxable"></strong></div>
+<div class="row"><span>GST rate</span><strong id="gstRate"></strong></div>
+<div class="row"><span id="tax1label">CGST</span><strong id="tax1"></strong></div>
+<div class="row"><span id="tax2label">SGST</span><strong id="tax2"></strong></div>
+<div class="row"><span>Total GST</span><strong id="totalTax"></strong></div>
+<div class="row total"><span>Final Amount</span><strong id="final"></strong></div>
+<p class="note" id="explanation"></p>
+</div>
+</div>
+
+<section>
+<h2>How to Use the GST Calculator</h2>
+<ol>
+<li>Enter the product or service amount in rupees.</li>
+<li>Select the applicable GST rate.</li>
+<li>Choose whether your amount includes GST or excludes GST.</li>
+<li>Select CGST + SGST or IGST.</li>
+<li>Click Calculate GST to see the breakdown.</li>
+</ol>
+</section>
+
+<section>
+<h2>What Is GST?</h2>
+<p>GST stands for Goods and Services Tax. It is an indirect tax applied to the supply of goods and services in India. The GST system includes Central GST (CGST), State GST (SGST) and Integrated GST (IGST).</p>
+
+<h2>Difference Between CGST, SGST and IGST</h2>
+<p><strong>CGST:</strong> Central Goods and Services Tax, collected by the Central Government.</p>
+<p><strong>SGST:</strong> State Goods and Services Tax, collected by the State Government for applicable intra-state supplies.</p>
+<p><strong>IGST:</strong> Integrated Goods and Services Tax, generally applicable to inter-state supplies and certain other specified transactions.</p>
+
+<h2>Common GST Rates</h2>
+<p>Common GST rate categories include 5%, 12%, 18% and 28%. The applicable rate depends on the product or service and current GST classification. These are calculator options, not a statement that every item falls under one of these rates.</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>How do I calculate GST on an amount?</h3>
+<p>For a GST-exclusive price, multiply the amount by the GST rate and divide by 100. Add the tax to the original amount to get the final price.</p>
+
+<h3>How do I remove GST from an inclusive price?</h3>
+<p>Divide the GST-inclusive amount by (1 + GST rate divided by 100) to find the taxable value. The difference is the GST amount.</p>
+
+<h3>What is the difference between GST inclusive and exclusive?</h3>
+<p>GST exclusive means GST is added to the displayed price. GST inclusive means GST is already included in the displayed price.</p>
+
+<h3>Is this GST Calculator free?</h3>
+<p>Yes. You can use this online GST calculator for free without registration.</p>
+
+<h3>Is this calculator suitable for official tax filing?</h3>
+<p>This is a general calculation tool. Verify the applicable tax rate, classification and tax treatment before using figures for invoices or tax filing.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> for more free calculators, converters and productivity tools.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+function calculateGST(){
+
+const amountInput=document.getElementById("amount").value;
+const rate=Number(document.getElementById("rate").value);
+const type=document.getElementById("type").value;
+const tax=document.getElementById("tax").value;
+
+if(amountInput==="" || !Number.isFinite(Number(amountInput)) || Number(amountInput)<0){
+ alert("Please enter a valid amount.");
+ return;
+}
+
+const amount=Number(amountInput);
+let taxable,gst,finalAmount;
+
+if(type==="exclusive"){
+ taxable=amount;
+ gst=taxable*rate/100;
+ finalAmount=taxable+gst;
+}else{
+ finalAmount=amount;
+ taxable=amount/(1+rate/100);
+ gst=amount-taxable;
+}
+
+let tax1,tax2;
+
+if(tax==="intra"){
+ tax1=gst/2;
+ tax2=gst/2;
+ document.getElementById("tax1label").textContent="CGST";
+ document.getElementById("tax2label").textContent="SGST";
+}else{
+ tax1=gst;
+ tax2=0;
+ document.getElementById("tax1label").textContent="IGST";
+ document.getElementById("tax2label").textContent="Other";
+}
+
+const money=n=>"₹"+n.toFixed(2);
+
+document.getElementById("entered").textContent=money(amount);
+document.getElementById("taxable").textContent=money(taxable);
+document.getElementById("gstRate").textContent=rate+"%";
+document.getElementById("tax1").textContent=money(tax1);
+document.getElementById("tax2").textContent=money(tax2);
+document.getElementById("totalTax").textContent=money(gst);
+document.getElementById("final").textContent=money(finalAmount);
+
+document.getElementById("explanation").textContent=
+type==="exclusive"
+?"GST has been added to the original taxable amount."
+:"GST has been separated from the GST-inclusive amount.";
+
+document.getElementById("result").style.display="block";
+}
+</script>
+
+</body>
+</html>
