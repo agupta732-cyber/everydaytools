@@ -1,242 +1,283 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Online Unit Converter - Length, Weight, Volume | EverydayTools</title>
-<meta name="description" content="Convert length, weight, temperature and volume units online for free. Easy and accurate unit conversion calculator with instant results.">
-<meta name="robots" content="index, follow">
+<title>Free Unit Converter – Length, Weight, Volume & Temperature | EverydayTools</title>
+<meta name="description" content="Convert units online for free. Easily convert length, weight, volume and temperature with this simple unit converter.">
 <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/unit-converter.html">
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Free Online Unit Converter",
-  "url":"https://agupta732-cyber.github.io/everydaytools/unit-converter.html",
-  "applicationCategory":"UtilitiesApplication",
-  "operatingSystem":"Any",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-}
-</script>
+<meta name="robots" content="index, follow">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
-header{background:#0759c7;color:white;text-align:center;padding:22px 15px}
-header h1{margin:0;font-size:27px}
-header p{margin:5px 0 0}
-.container{max-width:850px;margin:25px auto;padding:15px}
-.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0000000c}
-h2{color:#0759c7;margin-top:0}
-label{display:block;font-weight:bold;margin:13px 0 5px}
-select,input{width:100%;padding:13px;border:1px solid #bbb;border-radius:7px;font-size:16px;background:white}
-button{border:0;border-radius:7px;padding:12px 18px;background:#0759c7;color:white;font-size:15px;cursor:pointer;margin-top:15px}
-button:hover{background:#06469b}
-.result{margin-top:18px;padding:16px;background:#eef5ff;border-radius:8px;overflow-wrap:anywhere}
-#result{font-size:25px;font-weight:bold;color:#0759c7}
-footer{text-align:center;padding:22px;background:#e8eef7;font-size:14px}
-a{color:#0759c7}
+header{background:#173b70;color:white;text-align:center;padding:22px 15px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0000000d;margin-bottom:20px}
+h1{font-size:28px}
+h2{font-size:21px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:7px;font-size:16px;background:white}
+button{background:#1769d2;color:white;border:0;padding:12px 18px;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;margin:12px 5px 0 0}
+.result{font-size:23px;font-weight:bold;background:#eef3fa;padding:15px;border-radius:8px;overflow-wrap:anywhere}
+.note{color:#586579;font-size:14px}
+footer{text-align:center;padding:25px;background:#173b70;color:white}
+footer a{color:white;margin:0 8px}
 </style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Free Unit Converter",
+ "url":"https://agupta732-cyber.github.io/everydaytools/unit-converter.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"Free online converter for length, weight, volume and temperature units."
+}
+</script>
 </head>
 <body>
-
 <header>
-<h1>Free Online Unit Converter</h1>
-<p>Convert length, weight, temperature and volume instantly</p>
+<a href="index.html"><strong>EverydayTools</strong></a>
+<p>Free and simple everyday online tools</p>
 </header>
 
-<main class="container">
+<main>
+<h1>Free Online Unit Converter</h1>
+<p>Convert common measurement units quickly and easily. Choose a category, enter a value and select the units.</p>
 
-<section class="tool">
-<h2>Unit Conversion Calculator</h2>
+<section class="card">
+<h2>Convert Units</h2>
 
-<label for="category">Select Conversion Category</label>
-<select id="category">
+<label for="category">Conversion category</label>
+<select id="category" onchange="updateUnits()">
 <option value="length">Length</option>
 <option value="weight">Weight / Mass</option>
-<option value="temperature">Temperature</option>
 <option value="volume">Volume</option>
+<option value="temperature">Temperature</option>
 </select>
 
-<label for="fromUnit">From</label>
-<select id="fromUnit"></select>
+<label for="amount">Enter value</label>
+<input type="number" id="amount" value="1" step="any" placeholder="Enter a number" oninput="convert()">
 
-<label for="toUnit">To</label>
-<select id="toUnit"></select>
+<label for="from">From</label>
+<select id="from" onchange="convert()"></select>
 
-<label for="amount">Enter Value</label>
-<input type="number" id="amount" placeholder="Enter a number" step="any">
+<label for="to">To</label>
+<select id="to" onchange="convert()"></select>
 
-<button id="convertBtn">Convert Now</button>
+<button onclick="swapUnits()">Swap Units</button>
 
-<div class="result">
-<p>Conversion Result</p>
-<div id="result" aria-live="polite">Your result will appear here</div>
-<p id="calculation"></p>
-</div>
+<h2>Result</h2>
+<div class="result" id="result" aria-live="polite">1</div>
+<p class="note" id="formula">Select units to see the conversion.</p>
 </section>
 
-<section class="content">
-<h2>Available Unit Conversions</h2>
-
+<section class="card">
+<h2>Available Conversion Categories</h2>
 <h3>Length</h3>
-<p>Convert meters, kilometers, centimeters, millimeters, miles, yards, feet and inches.</p>
-
+<p>Millimeters, centimeters, meters, kilometers, inches, feet, yards and miles.</p>
 <h3>Weight and Mass</h3>
-<p>Convert kilograms, grams, milligrams, metric tonnes, pounds and ounces.</p>
-
-<h3>Temperature</h3>
-<p>Convert Celsius, Fahrenheit and Kelvin.</p>
-
+<p>Milligrams, grams, kilograms, metric tonnes, ounces and pounds.</p>
 <h3>Volume</h3>
-<p>Convert liters, milliliters, cubic meters, US gallons, US fluid ounces and cups.</p>
-
-<h2>How to Use the Unit Converter</h2>
-<ol>
-<li>Select a conversion category.</li>
-<li>Choose the original unit.</li>
-<li>Choose the unit you want to convert into.</li>
-<li>Enter the value.</li>
-<li>Click Convert Now to see the result.</li>
-</ol>
-
-<h2>Frequently Asked Questions</h2>
-
-<h3>Is this unit converter free?</h3>
-<p>Yes. It is free to use without registration.</p>
-
-<h3>Can I convert temperature?</h3>
-<p>Yes. You can convert Celsius, Fahrenheit and Kelvin.</p>
-
-<h3>Does this tool work on mobile?</h3>
-<p>Yes. The converter works in modern mobile and desktop browsers.</p>
-
-<h3>Are conversions performed online?</h3>
-<p>Calculations happen directly in your browser. No values are uploaded to our server.</p>
+<p>Milliliters, liters, cubic meters, US teaspoons, US tablespoons, US cups, US gallons and US fluid ounces.</p>
+<h3>Temperature</h3>
+<p>Celsius, Fahrenheit and Kelvin.</p>
 </section>
 
+<section class="card">
+<h2>How to Use This Unit Converter</h2>
+<ol>
+<li>Select a measurement category.</li>
+<li>Enter the value you want to convert.</li>
+<li>Choose the original unit.</li>
+<li>Choose the target unit.</li>
+<li>Read the converted result instantly.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Common Conversion Examples</h2>
+<ul>
+<li>1 kilometer = 1,000 meters</li>
+<li>1 meter = 100 centimeters</li>
+<li>1 inch = 2.54 centimeters</li>
+<li>1 kilogram = 1,000 grams</li>
+<li>1 pound = approximately 0.453592 kilograms</li>
+<li>1 liter = 1,000 milliliters</li>
+<li>0°C = 32°F</li>
+<li>100°C = 212°F</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>Is this unit converter free?</h3>
+<p>Yes. You can use this converter for free without registration.</p>
+
+<h3>Which units can I convert?</h3>
+<p>You can convert length, weight, volume and temperature measurements.</p>
+
+<h3>Does the converter work on mobile phones?</h3>
+<p>Yes. The tool is designed to work on mobile phones, tablets and computers.</p>
+
+<h3>Are the conversion results exact?</h3>
+<p>Results are calculated using standard conversion factors. Some conversions use rounded displayed values.</p>
+
+<h3>Can I convert Celsius to Fahrenheit?</h3>
+<p>Yes. Select Temperature, then choose Celsius as the original unit and Fahrenheit as the target unit.</p>
+</section>
 </main>
 
 <footer>
-<p>© 2026 EverydayTools. Free tools for everyone.</p>
-<p>Simple tools to make everyday tasks easier.</p>
-<p>
-<a href="index.html">Home</a> |
-<a href="about.html">About Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="contact.html">Contact Us</a>
-</p>
+<p>© 2026 EverydayTools</p>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy</a>
+<a href="contact.html">Contact</a>
 </footer>
 
 <script>
-const category=document.getElementById("category");
-const fromUnit=document.getElementById("fromUnit");
-const toUnit=document.getElementById("toUnit");
-const amount=document.getElementById("amount");
-const result=document.getElementById("result");
-const calculation=document.getElementById("calculation");
-
-const units={
-length:{
-meter:1,
-kilometer:1000,
-centimeter:0.01,
-millimeter:0.001,
-mile:1609.344,
-yard:0.9144,
-foot:0.3048,
-inch:0.0254
+const units = {
+length: {
+"Millimeter (mm)":0.001,
+"Centimeter (cm)":0.01,
+"Meter (m)":1,
+"Kilometer (km)":1000,
+"Inch (in)":0.0254,
+"Foot (ft)":0.3048,
+"Yard (yd)":0.9144,
+"Mile (mi)":1609.344
 },
-weight:{
-kilogram:1,
-gram:0.001,
-milligram:0.000001,
-tonne:1000,
-pound:0.45359237,
-ounce:0.028349523125
+weight: {
+"Milligram (mg)":0.000001,
+"Gram (g)":0.001,
+"Kilogram (kg)":1,
+"Metric tonne (t)":1000,
+"Ounce (oz)":0.028349523125,
+"Pound (lb)":0.45359237
 },
-volume:{
-liter:1,
-milliliter:0.001,
-"cubic meter":1000,
-"US gallon":3.785411784,
+volume: {
+"Milliliter (ml)":0.001,
+"Liter (L)":1,
+"Cubic meter (m³)":1000,
+"US teaspoon":0.00492892159375,
+"US tablespoon":0.01478676478125,
+"US cup":0.2365882365,
 "US fluid ounce":0.0295735295625,
-"US cup":0.2365882365
+"US gallon":3.785411784
 },
-temperature:{
-Celsius:"C",
-Fahrenheit:"F",
-Kelvin:"K"
+temperature: {
+"Celsius (°C)":1,
+"Fahrenheit (°F)":2,
+"Kelvin (K)":3
 }
 };
 
-function populateUnits(){
-  const selected=category.value;
-  const names=Object.keys(units[selected]);
+function updateUnits(){
+const category=document.getElementById("category").value;
+const from=document.getElementById("from");
+const to=document.getElementById("to");
+const names=Object.keys(units[category]);
 
-  fromUnit.innerHTML="";
-  toUnit.innerHTML="";
+from.innerHTML="";
+to.innerHTML="";
 
-  names.forEach(name=>{
-    fromUnit.add(new Option(name,name));
-    toUnit.add(new Option(name,name));
-  });
+names.forEach((name,index)=>{
+from.add(new Option(name,name));
+to.add(new Option(name,name));
+});
 
-  if(names.length>1)toUnit.selectedIndex=1;
-  result.textContent="Your result will appear here";
-  calculation.textContent="";
+if(names.length>1) to.selectedIndex=1;
+convert();
 }
 
-function toCelsius(value,unit){
-  if(unit==="Celsius")return value;
-  if(unit==="Fahrenheit")return (value-32)*5/9;
-  return value-273.15;
-}
+function temperatureConvert(value,from,to){
+let celsius;
 
-function fromCelsius(value,unit){
-  if(unit==="Celsius")return value;
-  if(unit==="Fahrenheit")return value*9/5+32;
-  return value+273.15;
+if(from===to) return value;
+
+if(from==="Celsius (°C)") celsius=value;
+else if(from==="Fahrenheit (°F)") celsius=(value-32)*5/9;
+else celsius=value-273.15;
+
+if(to==="Celsius (°C)") return celsius;
+if(to==="Fahrenheit (°F)") return (celsius*9/5)+32;
+return celsius+273.15;
 }
 
 function convert(){
-  const value=Number(amount.value);
-  const from=fromUnit.value;
-  const to=toUnit.value;
-  const type=category.value;
+const category=document.getElementById("category").value;
+const amountInput=document.getElementById("amount");
+const from=document.getElementById("from").value;
+const to=document.getElementById("to").value;
+const result=document.getElementById("result");
+const formula=document.getElementById("formula");
 
-  if(amount.value.trim()===""||!Number.isFinite(value)){
-    result.textContent="Please enter a valid number.";
-    calculation.textContent="";
-    return;
-  }
-
-  if(type==="temperature"){
-    const celsius=toCelsius(value,from);
-    const converted=fromCelsius(celsius,to);
-
-    if((to==="Kelvin"&&converted<0)||!Number.isFinite(converted)){
-      result.textContent="Invalid temperature.";
-      calculation.textContent="Temperature is below absolute zero.";
-      return;
-    }
-
-    result.textContent=converted.toLocaleString(undefined,{maximumFractionDigits:8})+" "+to;
-  }else{
-    const base=value*units[type][from];
-    const converted=base/units[type][to];
-
-    result.textContent=converted.toLocaleString(undefined,{maximumFractionDigits:8})+" "+to;
-  }
-
-  calculation.textContent=value+" "+from+" = "+result.textContent;
+if(amountInput.value.trim()===""){
+result.textContent="Enter a value";
+formula.textContent="";
+return;
 }
 
-category.addEventListener("change",populateUnits);
-document.getElementById("convertBtn").addEventListener("click",convert);
+const value=Number(amountInput.value);
 
-populateUnits();
+if(!Number.isFinite(value)){
+result.textContent="Please enter a valid number.";
+formula.textContent="";
+return;
+}
+
+if(category==="temperature" && value < -273.15 && from==="Celsius (°C)"){
+result.textContent="Invalid temperature";
+formula.textContent="Temperature cannot be below absolute zero.";
+return;
+}
+
+if(category==="temperature" && value < -459.67 && from==="Fahrenheit (°F)"){
+result.textContent="Invalid temperature";
+formula.textContent="Temperature cannot be below absolute zero.";
+return;
+}
+
+if(category==="temperature" && value < 0 && from==="Kelvin (K)"){
+result.textContent="Invalid temperature";
+formula.textContent="Kelvin cannot be negative.";
+return;
+}
+
+let converted;
+
+if(category==="temperature"){
+converted=temperatureConvert(value,from,to);
+}else{
+converted=value*units[category][from]/units[category][to];
+}
+
+if(!Number.isFinite(converted)){
+result.textContent="Conversion unavailable";
+formula.textContent="";
+return;
+}
+
+const formatted=Number(converted.toPrecision(12)).toLocaleString("en-US",{
+maximumFractionDigits:10
+});
+
+result.textContent=formatted+" "+to;
+formula.textContent=value+" "+from+" = "+formatted+" "+to;
+}
+
+function swapUnits(){
+const from=document.getElementById("from");
+const to=document.getElementById("to");
+const oldFrom=from.value;
+from.value=to.value;
+to.value=oldFrom;
+convert();
+}
+
+updateUnits();
 </script>
-
 </body>
 </html>
