@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free PDF Merger Online - Combine PDF Files | EverydayTools</title>
+<meta name="description" content="Merge multiple PDF files into one PDF online for free. Combine PDF documents securely in your browser without uploading files or registering.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/pdf-merger.html">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Free PDF Merger",
+  "url":"https://agupta732-cyber.github.io/everydaytools/pdf-merger.html",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
+header{background:#0759c7;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:5px 0 0}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0000000c}
+h2{color:#0759c7;margin-top:0}
+input[type=file]{width:100%;padding:14px;border:2px dashed #9bb8df;border-radius:8px;background:#f8fbff}
+button{border:0;border-radius:7px;padding:12px 18px;background:#0759c7;color:white;font-size:15px;cursor:pointer;margin:8px 5px 0 0}
+button:disabled{background:#999;cursor:not-allowed}
+.secondary{background:#555}
+#fileList{padding-left:22px}
+#fileList li{padding:7px 0;border-bottom:1px solid #eee}
+#status{margin-top:15px;font-weight:bold}
+.success{color:green}
+.error{color:#c62828}
+.note{background:#eef5ff;padding:12px;border-radius:7px;font-size:14px}
+footer{text-align:center;padding:22px;background:#e8eef7;font-size:14px}
+a{color:#0759c7}
+</style>
+</head>
+<body>
+<header>
+<h1>Free PDF Merger Online</h1>
+<p>Combine multiple PDF files into one document</p>
+</header>
+
+<main class="container">
+<section class="tool">
+<h2>Merge Your PDF Files</h2>
+<p>Select two or more PDF files. You can arrange their order before merging.</p>
+
+<input type="file" id="pdfFiles" accept="application/pdf,.pdf" multiple>
+
+<ol id="fileList"></ol>
+
+<div>
+<button class="secondary" id="upBtn" type="button">Move Up</button>
+<button class="secondary" id="downBtn" type="button">Move Down</button>
+<button class="secondary" id="removeBtn" type="button">Remove Selected</button>
+</div>
+
+<p id="selectionInfo">No files selected.</p>
+
+<button id="mergeBtn" type="button" disabled>Merge PDF Files</button>
+<button id="clearBtn" class="secondary" type="button">Clear All</button>
+
+<p id="status" aria-live="polite"></p>
+
+<div class="note">
+<strong>Privacy:</strong> Your PDF files are processed locally in your browser. They are not uploaded to our server.
+</div>
+</section>
+
+<section class="content">
+<h2>How to Merge PDF Files</h2>
+<ol>
+<li>Select two or more PDF documents.</li>
+<li>Select a file in the list if you want to change its position.</li>
+<li>Use Move Up or Move Down to arrange the documents.</li>
+<li>Click Merge PDF Files.</li>
+<li>Download your combined PDF document.</li>
+</ol>
+
+<h2>Why Use Our Free PDF Merger?</h2>
+<ul>
+<li>Free online PDF merging tool.</li>
+<li>Combine multiple PDF documents into one file.</li>
+<li>Rearrange files before merging.</li>
+<li>No account or registration required.</li>
+<li>Files are processed in your browser.</li>
+<li>Works on modern mobile and desktop browsers.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this PDF merger free?</h3>
+<p>Yes. You can combine PDF documents for free without registration.</p>
+
+<h3>Are my PDF files uploaded?</h3>
+<p>No. The merging process takes place locally in your browser using JavaScript.</p>
+
+<h3>Can I change the order of PDF files?</h3>
+<p>Yes. Select a file and use the Move Up and Move Down buttons before merging.</p>
+
+<h3>Can I merge password-protected PDFs?</h3>
+<p>This tool may not support encrypted or password-protected PDF documents. Remove the password using an authorized method before merging.</p>
+
+<h3>Does this tool work on mobile?</h3>
+<p>Yes, it works in modern mobile browsers, although very large files may require more device memory.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<p>Simple tools to make everyday tasks easier.</p>
+<p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</p>
+</footer>
+
+<script>
+const fileInput=document.getElementById("pdfFiles");
+const fileList=document.getElementById("fileList");
+const mergeBtn=document.getElementById("mergeBtn");
+const statusBox=document.getElementById("status");
+const selectionInfo=document.getElementById("selectionInfo");
+
+let files=[];
+let selectedIndex=-1;
+
+function formatSize(bytes){
+  if(bytes<1024)return bytes+" B";
+  if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
+  return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+function renderFiles(){
+  fileList.innerHTML="";
+  files.forEach((file,index)=>{
+    const li=document.createElement("li");
+    li.textContent=file.name+" ("+formatSize(file.size)+")";
+    li.style.cursor="pointer";
+    if(index===selectedIndex){
+      li.style.background="#e5f0ff";
+      li.style.fontWeight="bold";
+    }
+    li.addEventListener("click",()=>{
+      selectedIndex=index;
+      renderFiles();
+    });
+    fileList.appendChild(li);
+  });
+
+  selectionInfo.textContent=files.length
+    ? files.length+" PDF file(s) selected. "+(selectedIndex>=0?"Selected: "+files[selectedIndex].name:"Tap a file to select it.")
+    : "No files selected.";
+
+  mergeBtn.disabled=files.length<2;
+}
+
+fileInput.addEventListener("change",()=>{
+  const incoming=Array.from(fileInput.files);
+  const invalid=incoming.filter(file=>
+    file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")
+  );
+
+  if(invalid.length){
+    statusBox.className="error";
+    statusBox.textContent="Please select PDF files only.";
+  }else{
+    const existing=new Set(files.map(file=>file.name+"|"+file.size));
+    incoming.forEach(file=>{
+      if(!existing.has(file.name+"|"+file.size))files.push(file);
+    });
+    statusBox.textContent="";
+    statusBox.className="";
+  }
+
+  fileInput.value="";
+  selectedIndex=-1;
+  renderFiles();
+});
+
+document.getElementById("upBtn").addEventListener("click",()=>{
+  if(selectedIndex>0){
+    [files[selectedIndex-1],files[selectedIndex]]=
+    [files[selectedIndex],files[selectedIndex-1]];
+    selectedIndex--;
+    renderFiles();
+  }
+});
+
+document.getElementById("downBtn").addEventListener("click",()=>{
+  if(selectedIndex>=0&&selectedIndex<files.length-1){
+    [files[selectedIndex+1],files[selectedIndex]]=
+    [files[selectedIndex],files[selectedIndex+1]];
+    selectedIndex++;
+    renderFiles();
+  }
+});
+
+document.getElementById("removeBtn").addEventListener("click",()=>{
+  if(selectedIndex>=0){
+    files.splice(selectedIndex,1);
+    selectedIndex=-1;
+    renderFiles();
+  }
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+  files=[];
+  selectedIndex=-1;
+  statusBox.textContent="";
+  statusBox.className="";
+  renderFiles();
+});
+
+mergeBtn.addEventListener("click",async()=>{
+  if(files.length<2)return;
+
+  mergeBtn.disabled=true;
+  statusBox.className="";
+  statusBox.textContent="Merging your PDF files. Please wait...";
+
+  try{
+    if(!window.PDFLib)throw new Error("PDF library could not load. Check your internet connection and try again.");
+
+    const mergedPdf=await PDFLib.PDFDocument.create();
+
+    for(const file of files){
+      const bytes=await file.arrayBuffer();
+      const pdf=await PDFLib.PDFDocument.load(bytes);
+      const copiedPages=await mergedPdf.copyPages(pdf,pdf.getPageIndices());
+      copiedPages.forEach(page=>mergedPdf.addPage(page));
+    }
+
+    const mergedBytes=await mergedPdf.save();
+    const blob=new Blob([mergedBytes],{type:"application/pdf"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="everydaytools-merged.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    statusBox.className="success";
+    statusBox.textContent="Success! Your merged PDF download has started.";
+  }catch(error){
+    console.error(error);
+    statusBox.className="error";
+    statusBox.textContent="Unable to merge the files. Check that every PDF is valid and not password-protected. Details: "+error.message;
+  }finally{
+    mergeBtn.disabled=files.length<2;
+  }
+});
+
+renderFiles();
+</script>
+</body>
+</html>
