@@ -3,78 +3,131 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free everyday online tools including calculators, converters, age calculator and text tools.">
-<title>EverydayTools - Free Online Tools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="15 free online tools for everyday life. Calculate percentages, loans, age, create QR codes, compress images, merge PDFs and more.">
+<meta name="theme-color" content="#315bea">
+<title>EverydayTools - Free Online Calculators & Utilities</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b40}
-header{background:#fff;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.logo{font-size:23px;font-weight:bold;color:#315bea}
-.hero{text-align:center;padding:45px 15px 30px}
-.hero h1{font-size:34px;margin:0 0 12px}
-.hero p{color:#68738a}
-.search{width:90%;max-width:520px;padding:15px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-top:15px}
-.container{max-width:1100px;margin:auto;padding:20px}
-h2{font-size:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 14px #182b4910}
-.card h3{margin:5px 0 8px}
-.card p{color:#718096;font-size:14px}
-button{background:#315bea;color:white;border:0;padding:12px 16px;border-radius:8px;cursor:pointer;font-size:15px}
-.card button{width:100%}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.tool{display:none;background:white;padding:22px;border-radius:13px;margin:20px 0}
-.result{background:#eef3ff;padding:15px;border-radius:8px;margin-top:12px;font-weight:bold;word-break:break-word}
-.back{background:#68738a;margin-bottom:15px}
-footer{text-align:center;padding:30px;color:#718096}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eaf2;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:800;color:#315bea}
+.logo span{color:#17243b}
+nav a{color:#475569;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:65px 15px 45px;background:linear-gradient(135deg,#edf2ff,#fff)}
+.hero h1{font-size:clamp(29px,5vw,43px);margin:0 0 15px}
+.hero p{color:#64748b;font-size:16px}
+.search{width:90%;max-width:550px;padding:16px;border:1px solid #dbe2ee;border-radius:12px;font-size:16px;margin-top:15px;outline:none}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:#315bea;outline:2px solid #315bea22}
+.container{max-width:1150px;margin:auto;padding:35px 18px}
+.section-heading{margin-bottom:22px}
+.section-heading p{color:#64748b;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px}
+.card{background:white;border:1px solid #e6eaf1;border-radius:15px;padding:22px;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);border-color:#315bea;box-shadow:0 8px 25px #315bea12}
+.icon{font-size:31px;margin-bottom:12px}
+.card h3{margin:0 0 9px;font-size:17px}
+.card p{color:#64748b;font-size:13px;line-height:1.6;min-height:38px}
+.card button{width:100%;margin-top:10px}
+button{background:#315bea;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:#2347c5}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tool{display:none;background:white;border:1px solid #e5eaf1;border-radius:16px;padding:25px;margin-top:20px}
+.tool h2{margin-top:12px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;margin:5px 0 12px;background:white}
+textarea{resize:vertical}
+.result{background:#eef3ff;color:#2147a5;padding:15px;border-radius:9px;margin-top:15px;line-height:1.6;overflow-wrap:anywhere}
+.back{background:#64748b}
+.secondary{background:#e9eefc;color:#315bea;margin-left:6px}
+footer{text-align:center;padding:35px 15px;background:#fff;color:#64748b;margin-top:40px;font-size:13px}
+footer a{color:#315bea;text-decoration:none}
+#qrcode{margin:20px auto;display:flex;justify-content:center}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto}
+.small{font-size:12px;color:#64748b;line-height:1.6}
+@media(max-width:600px){
+header{padding:16px}
+.logo{font-size:21px}
+.hero{padding:45px 12px}
+.container{padding:25px 14px}
+.grid{grid-template-columns:1fr}
+.tool{padding:18px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">EverydayTools</div>
-<div>Free Online Tools</div>
+<div class="logo">Everyday<span>Tools</span></div>
+<nav><a href="#tools">Free Tools</a></nav>
 </header>
 
 <section class="hero">
 <h1>Everyday Tools, Made Simple</h1>
-<p>Free online tools to make your daily work easier.</p>
-<input class="search" id="search" placeholder="Search a tool..." oninput="filterTools()">
+<p>Free online tools to make your everyday work easier.</p>
+<input class="search" id="search" placeholder="🔍 Search for a tool..." oninput="filterTools()">
 </section>
 
-<main class="container">
-<h2>Explore Free Tools</h2>
+<main class="container" id="tools">
+
+<div id="home">
+<div class="section-heading">
+<h2>Explore Our Free Tools</h2>
+<p>Simple, fast and free utilities. No registration required.</p>
+</div>
 <div class="grid" id="grid"></div>
+</div>
+
 <section class="tool" id="tool">
-<button class="back" onclick="closeTool()">← Back to tools</button>
+<button class="back" onclick="closeTool()">← Back to all tools</button>
 <h2 id="toolTitle"></h2>
-<div id="toolContent"></div>
-<div class="result" id="result" style="display:none"></div>
+<p class="small" id="toolDescription"></p>
+<div id="fields"></div>
+<div id="result" class="result" hidden></div>
+<div id="downloadArea"></div>
 </section>
+
 </main>
 
-<footer>© 2026 EverydayTools. Free tools for everyone.</footer>
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<p>Simple tools to make everyday tasks easier.</p>
+</footer>
 
 <script>
 const tools=[
-["Calculator","Basic calculator","calculator"],
-["Age Calculator","Calculate your age","age"],
-["Percentage Calculator","Calculate percentages","percent"],
-["Discount Calculator","Find your sale price","discount"],
-["GST Calculator","Calculate GST amounts","gst"],
-["Loan EMI Calculator","Estimate monthly loan payments","emi"],
-["Word Counter","Count words in your text","words"],
-["Character Counter","Count text characters","chars"],
-["Temperature Converter","Convert Celsius and Fahrenheit","temp"],
-["Days Between Dates","Calculate days between dates","days"]
+["🧮","Basic Calculator","calculator","Perform basic mathematical calculations."],
+["🎂","Age Calculator","age","Calculate your exact age."],
+["📊","Percentage Calculator","percentage","Calculate percentages instantly."],
+["🏷️","Discount Calculator","discount","Calculate savings and final prices."],
+["🧾","GST Calculator","gst","Calculate GST and total price."],
+["🏦","Loan EMI Calculator","emi","Estimate your monthly loan payment."],
+["📝","Word Counter","words","Count words in your text."],
+["🔤","Character Counter","characters","Count characters including spaces."],
+["🌡️","Temperature Converter","temperature","Convert Celsius and Fahrenheit."],
+["📅","Days Between Dates","days","Calculate the days between two dates."],
+["📱","QR Code Generator","qr","Create downloadable QR codes."],
+["🖼️","Image Compressor","image","Reduce image file size in your browser."],
+["📄","PDF Merger","pdf","Combine multiple PDF files into one."],
+["🔠","Text Case Converter","case","Convert text into different letter cases."],
+["📋","Remove Duplicate Lines","duplicate","Remove repeated lines from text."]
 ];
 
 const grid=document.getElementById("grid");
+
 tools.forEach(t=>{
-grid.innerHTML+=`<div class="card" data-name="${t[0].toLowerCase()}">
-<h3>${t[0]}</h3><p>${t[1]}</p>
-<button onclick="openTool('${t[2]}','${t[0]}')">Use Tool</button></div>`;
+grid.innerHTML+=`
+<div class="card" data-name="${t[1].toLowerCase()}" onclick="openTool('${t[2]}')">
+<div class="icon">${t[0]}</div>
+<h3>${t[1]}</h3>
+<p>${t[3]}</p>
+<button>Use Tool →</button>
+</div>`;
 });
 
 function filterTools(){
@@ -83,91 +136,249 @@ document.querySelectorAll(".card").forEach(c=>{
 c.style.display=c.dataset.name.includes(q)?"block":"none";
 });
 }
-function openTool(type,title){
-document.getElementById("grid").style.display="none";
-document.querySelector("main h2").style.display="none";
+
+function openTool(type){
+currentTool=type;
+document.getElementById("home").style.display="none";
 document.getElementById("tool").style.display="block";
-document.getElementById("toolTitle").textContent=title;
-document.getElementById("result").style.display="none";
-let fields={
-calculator:`<input id="a" type="number" placeholder="First number"><select id="op"><option>+</option><option>-</option><option>*</option><option>/</option></select><input id="b" type="number" placeholder="Second number"><button onclick="calc()">Calculate</button>`,
-age:`<label>Date of birth</label><input id="date" type="date"><button onclick="age()">Calculate Age</button>`,
-percent:`<input id="a" type="number" placeholder="Percentage"><input id="b" type="number" placeholder="Number"><button onclick="percent()">Calculate</button>`,
-discount:`<input id="a" type="number" placeholder="Original price"><input id="b" type="number" placeholder="Discount %"><button onclick="discount()">Calculate Price</button>`,
-gst:`<input id="a" type="number" placeholder="Amount"><input id="b" type="number" placeholder="GST %"><button onclick="gst()">Calculate GST</button>`,
-emi:`<input id="a" type="number" placeholder="Loan amount"><input id="b" type="number" placeholder="Annual interest rate %"><input id="c" type="number" placeholder="Loan duration in years"><button onclick="emi()">Calculate EMI</button>`,
-words:`<textarea id="txt" rows="6" placeholder="Type or paste your text here..." oninput="count()"></textarea><button onclick="count()">Count Words</button>`,
-chars:`<textarea id="txt" rows="6" placeholder="Type or paste your text here..." oninput="count()"></textarea><button onclick="count()">Count Characters</button>`,
-temp:`<input id="a" type="number" placeholder="Temperature"><select id="op"><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select><button onclick="temp()">Convert</button>`,
-days:`<label>Start date</label><input id="a" type="date"><label>End date</label><input id="b" type="date"><button onclick="days()">Calculate Days</button>`
+document.getElementById("result").hidden=true;
+document.getElementById("downloadArea").innerHTML="";
+document.getElementById("fields").innerHTML="";
+document.getElementById("qrcode")?.remove();
+
+let selected=tools.find(t=>t[2]===type);
+document.getElementById("toolTitle").textContent=selected[1];
+document.getElementById("toolDescription").textContent=selected[3];
+
+const forms={
+calculator:`<label>First number</label><input id="a" type="number" step="any"><label>Operation</label><select id="op"><option value="+">Addition (+)</option><option value="-">Subtraction (-)</option><option value="*">Multiplication (×)</option><option value="/">Division (÷)</option></select><label>Second number</label><input id="b" type="number" step="any"><button onclick="calculate()">Calculate</button>`,
+
+age:`<label>Date of birth</label><input id="a" type="date"><button onclick="calculate()">Calculate Age</button>`,
+
+percentage:`<label>Percentage (%)</label><input id="a" type="number" step="any"><label>Number</label><input id="b" type="number" step="any"><button onclick="calculate()">Calculate</button>`,
+
+discount:`<label>Original price</label><input id="a" type="number" step="any"><label>Discount percentage (%)</label><input id="b" type="number" step="any"><button onclick="calculate()">Calculate Discount</button>`,
+
+gst:`<label>Price before GST</label><input id="a" type="number" step="any"><label>GST rate (%)</label><select id="b"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select><button onclick="calculate()">Calculate GST</button>`,
+
+emi:`<label>Loan amount</label><input id="a" type="number"><label>Annual interest rate (%)</label><input id="b" type="number" step="any"><label>Loan duration (years)</label><input id="c" type="number" step="any"><button onclick="calculate()">Calculate EMI</button>`,
+
+words:`<label>Enter your text</label><textarea id="a" rows="7" placeholder="Type or paste your text here..." oninput="calculate()"></textarea><button onclick="calculate()">Count Words</button>`,
+
+characters:`<label>Enter your text</label><textarea id="a" rows="7" placeholder="Type or paste your text here..." oninput="calculate()"></textarea><button onclick="calculate()">Count Characters</button>`,
+
+temperature:`<label>Temperature</label><input id="a" type="number" step="any"><label>Conversion</label><select id="op"><option value="cf">Celsius to Fahrenheit</option><option value="fc">Fahrenheit to Celsius</option><option value="ck">Celsius to Kelvin</option><option value="kc">Kelvin to Celsius</option></select><button onclick="calculate()">Convert</button>`,
+
+days:`<label>Start date</label><input id="a" type="date"><label>End date</label><input id="b" type="date"><button onclick="calculate()">Calculate Days</button>`,
+
+qr:`<label>Enter text or website URL</label><input id="a" placeholder="https://example.com"><label>QR code size</label><select id="size"><option value="128">128 x 128</option><option value="200" selected>200 x 200</option><option value="300">300 x 300</option></select><button onclick="calculate()">Generate QR Code</button><div id="qrcode"></div>`,
+
+image:`<label>Select an image</label><input id="file" type="file" accept="image/*"><label>Image quality: <span id="qualityValue">70%</span></label><input id="quality" type="range" min="10" max="100" value="70" oninput="document.getElementById('qualityValue').textContent=this.value+'%'"><button onclick="calculate()">Compress Image</button><p class="small">Your image is processed in your browser and is not uploaded to our server.</p>`,
+
+pdf:`<label>Select two or more PDF files</label><input id="files" type="file" accept="application/pdf,.pdf" multiple><button onclick="calculate()">Merge PDF Files</button><p class="small">PDF processing happens in your browser. Files are not uploaded to our server.</p>`,
+
+case:`<label>Enter your text</label><textarea id="a" rows="6" placeholder="Enter text here..."></textarea><label>Select conversion</label><select id="op"><option value="upper">UPPERCASE</option><option value="lower">lowercase</option><option value="title">Title Case</option><option value="sentence">Sentence case</option></select><button onclick="calculate()">Convert Text</button>`,
+
+duplicate:`<label>Paste your lines</label><textarea id="a" rows="7" placeholder="Enter one item per line..."></textarea><button onclick="calculate()">Remove Duplicate Lines</button>`
 };
-document.getElementById("toolContent").innerHTML=fields[type];
-window.currentTool=type;
+
+document.getElementById("fields").innerHTML=forms[type];
+document.getElementById("tool").scrollIntoView({behavior:"smooth"});
 }
-function show(x){
+
+let currentTool="";
+
+function value(id){return document.getElementById(id).value}
+function num(id){return Number(value(id))}
+function show(message){
 let r=document.getElementById("result");
-r.style.display="block";r.textContent=x;
+r.textContent=message;
+r.hidden=false;
 }
-function val(id){return Number(document.getElementById(id).value)}
-function calc(){
-let a=val("a"),b=val("b"),op=document.getElementById("op").value;
-if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both numbers.");
-if(op==="/"&&b===0)return show("Cannot divide by zero.");
-show("Result: "+({"+":a+b,"-":a-b,"*":a*b,"/":a/b}[op]));
+function download(blob,name){
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function age(){
-let d=new Date(document.getElementById("date").value),n=new Date();
-if(!document.getElementById("date").value||d>n)return show("Enter a valid date of birth.");
-let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();
-if(n.getDate()<d.getDate())m--;
-if(m<0){y--;m+=12}
-show("Your age: "+y+" years and "+m+" months.");
+
+async function calculate(){
+try{
+let a,b,c,r;
+
+switch(currentTool){
+
+case "calculator":
+if(value("a")===""||value("b")==="")return show("Please enter both numbers.");
+a=num("a");b=num("b");r=value("op");
+if(r==="/"&&b===0)return show("Cannot divide by zero.");
+show("Result: "+(r==="+"?a+b:r==="-"?a-b:r==="*"?a*b:a/b));
+break;
+
+case "age":
+if(!value("a"))return show("Please select your birth date.");
+let birth=new Date(value("a")+"T00:00:00"),today=new Date();
+if(birth>today)return show("Birth date cannot be in the future.");
+let y=today.getFullYear()-birth.getFullYear();
+let m=today.getMonth()-birth.getMonth();
+let d=today.getDate()-birth.getDate();
+if(d<0){m--;d+=new Date(today.getFullYear(),today.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+show("Your age: "+y+" years, "+m+" months and "+d+" days.");
+break;
+
+case "percentage":
+if(value("a")===""||value("b")==="")return show("Enter both numbers.");
+show("Result: "+(num("a")*num("b")/100).toFixed(2));
+break;
+
+case "discount":
+if(value("a")===""||value("b")==="")return show("Enter both values.");
+a=num("a");b=num("b");
+if(a<0||b<0||b>100)return show("Enter a valid price and discount between 0 and 100.");
+show("You save: "+(a*b/100).toFixed(2)+" | Final price: "+(a-a*b/100).toFixed(2));
+break;
+
+case "gst":
+if(value("a")==="")return show("Enter the price.");
+a=num("a");b=num("b");
+if(a<0)return show("Enter a valid price.");
+show("GST amount: "+(a*b/100).toFixed(2)+" | Total including GST: "+(a+a*b/100).toFixed(2));
+break;
+
+case "emi":
+if(!value("a")||!value("b")||!value("c"))return show("Fill all loan details.");
+a=num("a");b=num("b");c=num("c");
+if(a<=0||b<0||c<=0)return show("Enter valid loan details.");
+let rate=b/1200,n=c*12;
+let e=rate===0?a/n:a*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1);
+show("Monthly EMI: "+e.toFixed(2)+" | Total payment: "+(e*n).toFixed(2)+" | Total interest: "+(e*n-a).toFixed(2));
+break;
+
+case "words":
+a=value("a").trim();
+show("Word count: "+(a?a.split(/\s+/).length:0));
+break;
+
+case "characters":
+show("Characters including spaces: "+value("a").length+" | Characters excluding spaces: "+value("a").replace(/\s/g,"").length);
+break;
+
+case "temperature":
+if(value("a")==="")return show("Enter a temperature.");
+a=num("a");r=value("op");
+let result=r==="cf"?a*9/5+32:r==="fc"?(a-32)*5/9:r==="ck"?a+273.15:a-273.15;
+show("Converted temperature: "+result.toFixed(2));
+break;
+
+case "days":
+if(!value("a")||!value("b"))return show("Select both dates.");
+a=new Date(value("a")+"T00:00:00");b=new Date(value("b")+"T00:00:00");
+show("Days between dates: "+Math.abs((b-a)/86400000));
+break;
+
+case "qr":
+a=value("a").trim();
+if(!a)return show("Enter text or a URL first.");
+document.getElementById("qrcode").innerHTML="";
+let size=num("size");
+new QRCode(document.getElementById("qrcode"),{text:a,width:size,height:size,correctLevel:QRCode.CorrectLevel.H});
+document.getElementById("downloadArea").innerHTML='<button onclick="downloadQR()">Download QR Code</button>';
+show("Your QR code is ready!");
+break;
+
+case "image":
+let file=document.getElementById("file").files[0];
+if(!file)return show("Please select an image.");
+if(!file.type.startsWith("image/"))return show("Select a valid image.");
+let quality=num("quality")/100;
+let img=new Image();
+let objectURL=URL.createObjectURL(file);
+img.onload=()=>{
+let canvas=document.createElement("canvas");
+canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+canvas.getContext("2d").drawImage(img,0,0);
+canvas.toBlob(blob=>{
+URL.revokeObjectURL(objectURL);
+if(!blob)return show("Could not compress this image.");
+let saved=((1-blob.size/file.size)*100).toFixed(1);
+show("Original: "+(file.size/1024).toFixed(1)+" KB | Compressed: "+(blob.size/1024).toFixed(1)+" KB | Size change: "+saved+"%");
+document.getElementById("downloadArea").innerHTML='<button id="imageDownload">Download Compressed Image</button>';
+document.getElementById("imageDownload").onclick=()=>download(blob,"compressed-image.jpg");
+},"image/jpeg",quality);
+};
+img.onerror=()=>{URL.revokeObjectURL(objectURL);show("Unable to read this image.");};
+img.src=objectURL;
+break;
+
+case "pdf":
+let files=Array.from(document.getElementById("files").files);
+if(files.length<2)return show("Please select at least two PDF files.");
+if(files.some(f=>f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf")))return show("Please select PDF files only.");
+show("Merging your PDFs. Please wait...");
+const {PDFDocument}=PDFLib;
+let merged=await PDFDocument.create();
+for(let f of files){
+let bytes=await f.arrayBuffer();
+let pdf=await PDFDocument.load(bytes);
+let pages=await merged.copyPages(pdf,pdf.getPageIndices());
+pages.forEach(page=>merged.addPage(page));
 }
-function percent(){
-if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both numbers.");
-show(val("a")+"% of "+val("b")+" = "+(val("a")*val("b")/100).toFixed(2));
+let output=await merged.save();
+let blob=new Blob([output],{type:"application/pdf"});
+document.getElementById("downloadArea").innerHTML='<button id="pdfDownload">Download Merged PDF</button>';
+document.getElementById("pdfDownload").onclick=()=>download(blob,"merged-document.pdf");
+show("Success! Your "+files.length+" PDF files have been merged.");
+break;
+
+case "case":
+a=value("a");
+if(!a)return show("Enter some text.");
+r=value("op");
+if(r==="upper")b=a.toUpperCase();
+if(r==="lower")b=a.toLowerCase();
+if(r==="title")b=a.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase());
+if(r==="sentence")b=a.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,x=>x.toUpperCase());
+show(b);
+document.getElementById("downloadArea").innerHTML='<button id="copyText">Copy Converted Text</button>';
+document.getElementById("copyText").onclick=()=>navigator.clipboard.writeText(b).then(()=>show("Text copied successfully!")).catch(()=>show("Copy unavailable in this browser."));
+break;
+
+case "duplicate":
+a=value("a");
+if(!a.trim())return show("Enter some lines first.");
+let lines=a.split(/\r?\n/),unique=[...new Set(lines)];
+b=unique.join("\n");
+show("Original lines: "+lines.length+" | Unique lines: "+unique.length+" | Removed: "+(lines.length-unique.length));
+document.getElementById("downloadArea").innerHTML='<textarea id="cleanText" rows="7"></textarea><button id="copyClean">Copy Clean Text</button>';
+document.getElementById("cleanText").value=b;
+document.getElementById("copyClean").onclick=()=>navigator.clipboard.writeText(b).then(()=>show("Clean text copied!")).catch(()=>show("Copy unavailable in this browser."));
+break;
 }
-function discount(){
-if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both values.");
-let p=val("a"),d=val("b");
-if(p<0||d<0||d>100)return show("Enter a valid price and discount (0–100%).");
-show("Final price: "+(p-p*d/100).toFixed(2)+" | You save: "+(p*d/100).toFixed(2));
+}catch(error){
+show("Something went wrong. Please check your input and try again.");
+console.error(error);
 }
-function gst(){
-if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both values.");
-let p=val("a"),g=val("b");
-if(p<0||g<0)return show("Enter positive values.");
-show("GST: "+(p*g/100).toFixed(2)+" | Total: "+(p+p*g/100).toFixed(2));
 }
-function emi(){
-let p=val("a"),r=val("b")/1200,n=val("c")*12;
-if(!document.getElementById("a").value||!document.getElementById("b").value||!document.getElementById("c").value||p<=0||n<=0||val("b")<0)return show("Enter valid loan details.");
-let e=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
-show("Monthly EMI: "+e.toFixed(2)+" | Total payment: "+(e*n).toFixed(2));
+
+function downloadQR(){
+let qr=document.querySelector("#qrcode canvas");
+if(qr){
+qr.toBlob(blob=>download(blob,"everydaytools-qr.png"));
+return;
 }
-function count(){
-let t=document.getElementById("txt").value;
-let w=t.trim()?t.trim().split(/\s+/).length:0;
-let c=t.length;
-show("Words: "+w+" | Characters: "+c);
+let img=document.querySelector("#qrcode img");
+if(img){
+fetch(img.src).then(r=>r.blob()).then(blob=>download(blob,"everydaytools-qr.png"));
 }
-function temp(){
-if(!document.getElementById("a").value)return show("Enter a temperature.");
-let a=val("a"),op=document.getElementById("op").value;
-show("Converted temperature: "+(op==="c"?a*9/5+32:(a-32)*5/9).toFixed(2)+"°");
 }
-function days(){
-let a=document.getElementById("a").value,b=document.getElementById("b").value;
-if(!a||!b)return show("Select both dates.");
-let x=new Date(a+"T00:00:00"),y=new Date(b+"T00:00:00");
-show("Days between dates: "+Math.abs(Math.round((y-x)/86400000)));
-}
+
 function closeTool(){
 document.getElementById("tool").style.display="none";
-document.getElementById("grid").style.display="grid";
-document.querySelector("main h2").style.display="block";
+document.getElementById("home").style.display="block";
 document.getElementById("search").value="";
 filterTools();
+document.getElementById("tools").scrollIntoView({behavior:"smooth"});
 }
 </script>
 </body>
