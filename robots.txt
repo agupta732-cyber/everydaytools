@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://agupta732-cyber.github.io/everydaytools/sitemap.xml
