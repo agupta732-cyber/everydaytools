@@ -1,231 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Tip Calculator Online - Split Bills Easily | EverydayTools</title>
-<meta name="description" content="Calculate restaurant tips and split bills between friends with this free online tip calculator. Find the tip amount, total bill and cost per person instantly.">
-<meta name="robots" content="index, follow">
+<title>Free Tip Calculator – Calculate Tips and Split Bills | EverydayTools</title>
+<meta name="description" content="Calculate restaurant tips and split bills easily with this free tip calculator. Enter your bill, choose a tip percentage and number of people.">
 <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/tip-calculator.html">
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Free Tip Calculator",
-  "url":"https://agupta732-cyber.github.io/everydaytools/tip-calculator.html",
-  "applicationCategory":"UtilitiesApplication",
-  "operatingSystem":"Any",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-}
-</script>
+<meta name="robots" content="index, follow">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
-header{background:#0759c7;color:white;text-align:center;padding:22px 15px}
-header h1{margin:0;font-size:27px}
-header p{margin:5px 0 0}
-.container{max-width:850px;margin:25px auto;padding:15px}
-.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0000000c}
-h2{color:#0759c7;margin-top:0}
-label{display:block;font-weight:bold;margin:13px 0 5px}
-input,select{width:100%;padding:13px;border:1px solid #bbb;border-radius:7px;font-size:16px;background:white}
-button{border:0;border-radius:7px;padding:12px 18px;background:#0759c7;color:white;font-size:15px;cursor:pointer;margin:7px 5px 0 0}
-button:hover{background:#06469b}
-.result{background:#eef5ff;padding:16px;border-radius:8px;margin-top:18px}
+header{background:#173b70;color:white;text-align:center;padding:22px 15px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0000000d;margin-bottom:20px}
+h1{font-size:28px}
+h2{font-size:21px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:7px;font-size:16px;background:white}
+button{background:#1769d2;color:white;border:0;padding:12px 18px;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;margin:10px 5px 0 0}
+.result{background:#eef3fa;padding:15px;border-radius:8px;margin:12px 0}
 .result p{margin:8px 0}
-.big{font-size:25px;font-weight:bold;color:#0759c7}
-#error{color:#c62828;font-weight:bold}
-footer{text-align:center;padding:22px;background:#e8eef7;font-size:14px}
-a{color:#0759c7}
+.big{font-size:25px;font-weight:bold}
+.note{color:#586579;font-size:14px}
+.error{color:#c62828;font-weight:bold}
+footer{text-align:center;padding:25px;background:#173b70;color:white}
+footer a{color:white;margin:0 8px}
 </style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Free Tip Calculator",
+ "url":"https://agupta732-cyber.github.io/everydaytools/tip-calculator.html",
+ "applicationCategory":"FinanceApplication",
+ "operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"A free online calculator for restaurant tips and splitting bills between people."
+}
+</script>
 </head>
 <body>
-
 <header>
-<h1>Free Online Tip Calculator</h1>
-<p>Calculate tips and split restaurant bills easily</p>
+<a href="index.html"><strong>EverydayTools</strong></a>
+<p>Free and simple everyday online tools</p>
 </header>
 
-<main class="container">
+<main>
+<h1>Free Tip Calculator</h1>
+<p>Calculate restaurant tips, find the total bill and split the payment between friends or family.</p>
 
-<section class="tool">
+<section class="card">
 <h2>Calculate Your Tip</h2>
 
-<label for="bill">Bill Amount</label>
-<input type="number" id="bill" min="0" step="any" placeholder="Enter bill amount">
-
 <label for="currency">Currency</label>
-<select id="currency">
-<option value="INR">Indian Rupee (₹)</option>
-<option value="USD">US Dollar ($)</option>
-<option value="GBP">British Pound (£)</option>
-<option value="EUR">Euro (€)</option>
-<option value="AUD">Australian Dollar (A$)</option>
-<option value="CAD">Canadian Dollar (C$)</option>
-<option value="JPY">Japanese Yen (¥)</option>
+<select id="currency" onchange="calculate()">
+<option value="₹">Indian Rupee (₹)</option>
+<option value="$">US Dollar ($)</option>
+<option value="€">Euro (€)</option>
+<option value="£">British Pound (£)</option>
+<option value="¥">Japanese Yen (¥)</option>
 </select>
 
-<label for="tip">Tip Percentage</label>
-<select id="tip">
-<option value="5">5%</option>
-<option value="10">10%</option>
-<option value="12">12%</option>
-<option value="15" selected>15%</option>
-<option value="18">18%</option>
-<option value="20">20%</option>
-<option value="25">25%</option>
-<option value="custom">Custom percentage</option>
-</select>
+<label for="bill">Bill amount</label>
+<input type="number" id="bill" min="0" step="0.01" placeholder="Enter bill amount" oninput="calculate()">
 
-<label for="customTip" id="customLabel" hidden>Custom Tip Percentage</label>
-<input type="number" id="customTip" min="0" max="1000" step="any" placeholder="Enter custom tip %" hidden>
+<label for="tip">Tip percentage (%)</label>
+<input type="number" id="tip" min="0" max="1000" step="0.1" value="10" oninput="calculate()">
 
-<label for="people">Number of People</label>
-<input type="number" id="people" min="1" max="1000" step="1" value="1">
+<button onclick="setTip(5)">5%</button>
+<button onclick="setTip(10)">10%</button>
+<button onclick="setTip(15)">15%</button>
+<button onclick="setTip(20)">20%</button>
 
-<button id="calculateBtn">Calculate Tip</button>
-<button id="resetBtn" type="button" style="background:#555">Reset</button>
-
-<p id="error" aria-live="polite"></p>
+<label for="people">Number of people</label>
+<input type="number" id="people" min="1" max="1000" step="1" value="1" oninput="calculate()">
 
 <div class="result" aria-live="polite">
-<h2>Calculation Results</h2>
-<p>Bill Amount: <strong id="billResult">—</strong></p>
-<p>Tip Amount: <strong id="tipResult">—</strong></p>
-<p>Total Bill: <strong id="totalResult" class="big">—</strong></p>
-<p>Each Person Pays: <strong id="personResult" class="big">—</strong></p>
-<p>Tip Per Person: <strong id="tipPersonResult">—</strong></p>
+<p>Tip amount</p>
+<div class="big" id="tipAmount">₹0.00</div>
+<p>Total bill including tip</p>
+<div class="big" id="totalAmount">₹0.00</div>
+<p>Amount per person</p>
+<div class="big" id="perPerson">₹0.00</div>
+<p>Tip per person</p>
+<div id="tipPerPerson">₹0.00</div>
 </div>
+<p id="message" class="note">Enter your bill amount to calculate.</p>
 </section>
 
-<section class="content">
+<section class="card">
 <h2>How to Use the Tip Calculator</h2>
 <ol>
-<li>Enter your restaurant bill amount.</li>
 <li>Select your preferred currency.</li>
-<li>Choose a tip percentage or enter a custom percentage.</li>
+<li>Enter the original bill amount.</li>
+<li>Choose or enter a tip percentage.</li>
 <li>Enter the number of people sharing the bill.</li>
-<li>Click Calculate Tip to see the results.</li>
+<li>See the tip, total bill and individual share instantly.</li>
 </ol>
-
-<h2>Why Use a Tip Calculator?</h2>
-<ul>
-<li>Calculate tips quickly and accurately.</li>
-<li>Split bills between friends and family.</li>
-<li>See how much each person needs to pay.</li>
-<li>Choose your own tip percentage.</li>
-<li>Use different currency formats.</li>
-</ul>
-
-<h2>Frequently Asked Questions</h2>
-
-<h3>Is this tip calculator free?</h3>
-<p>Yes. It is completely free and does not require registration.</p>
-
-<h3>Can I split the bill between multiple people?</h3>
-<p>Yes. Enter the number of people to calculate each person's equal share of the total bill.</p>
-
-<h3>Can I enter a custom tip percentage?</h3>
-<p>Yes. Select Custom percentage and enter the percentage you want.</p>
-
-<h3>Does the calculator support Indian Rupees?</h3>
-<p>Yes. Indian Rupees are selected by default, and you can also choose other currencies.</p>
-
-<h3>Does this tool store my bill information?</h3>
-<p>No. Calculations happen locally in your browser.</p>
 </section>
 
+<section class="card">
+<h2>Tip Calculation Formula</h2>
+<p><strong>Tip amount:</strong> Bill amount × Tip percentage ÷ 100</p>
+<p><strong>Total bill:</strong> Bill amount + Tip amount</p>
+<p><strong>Per person:</strong> Total bill ÷ Number of people</p>
+<h3>Example</h3>
+<p>If your restaurant bill is ₹1,000 and you choose a 10% tip:</p>
+<ul>
+<li>Tip amount: ₹100</li>
+<li>Total bill: ₹1,100</li>
+<li>Number of people: 2</li>
+<li>Each person pays: ₹550</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>Is this tip calculator free?</h3>
+<p>Yes. You can use it without registration or payment.</p>
+
+<h3>Can I split the bill between friends?</h3>
+<p>Yes. Enter the number of people and the calculator will show the amount each person pays.</p>
+
+<h3>Can I calculate different tip percentages?</h3>
+<p>Yes. You can choose a suggested percentage or enter your own percentage.</p>
+
+<h3>Does this calculator work with Indian rupees?</h3>
+<p>Yes. Indian Rupee is selected by default. You can also choose other currencies.</p>
+
+<h3>Does the calculator include tax?</h3>
+<p>The calculator adds the tip to the bill amount you enter. It does not calculate or add taxes separately.</p>
+</section>
 </main>
 
 <footer>
-<p>© 2026 EverydayTools. Free tools for everyone.</p>
-<p>Simple tools to make everyday tasks easier.</p>
-<p>
-<a href="index.html">Home</a> |
-<a href="about.html">About Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="contact.html">Contact Us</a>
-</p>
+<p>© 2026 EverydayTools</p>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy</a>
+<a href="contact.html">Contact</a>
 </footer>
 
 <script>
-const billInput=document.getElementById("bill");
-const tipInput=document.getElementById("tip");
-const customInput=document.getElementById("customTip");
-const customLabel=document.getElementById("customLabel");
-const peopleInput=document.getElementById("people");
-const currencyInput=document.getElementById("currency");
-const errorBox=document.getElementById("error");
+function setTip(value){
+document.getElementById("tip").value=value;
+calculate();
+}
 
-tipInput.addEventListener("change",()=>{
-  const show=tipInput.value==="custom";
-  customInput.hidden=!show;
-  customLabel.hidden=!show;
+function money(value,currency){
+return currency+value.toLocaleString("en-IN",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
 });
-
-function money(value){
-  return new Intl.NumberFormat(undefined,{
-    style:"currency",
-    currency:currencyInput.value,
-    maximumFractionDigits:2
-  }).format(value);
 }
 
 function calculate(){
-  errorBox.textContent="";
+const billInput=document.getElementById("bill").value;
+const tipInput=document.getElementById("tip").value;
+const peopleInput=document.getElementById("people").value;
+const currency=document.getElementById("currency").value;
+const message=document.getElementById("message");
 
-  const bill=Number(billInput.value);
-  const people=Number(peopleInput.value);
-  let percentage=tipInput.value==="custom"
-    ?Number(customInput.value)
-    :Number(tipInput.value);
-
-  if(billInput.value.trim()===""||!Number.isFinite(bill)||bill<0){
-    errorBox.textContent="Please enter a valid bill amount.";
-    return;
-  }
-
-  if(peopleInput.value.trim()===""||!Number.isInteger(people)||people<1||people>1000){
-    errorBox.textContent="Please enter a whole number of people between 1 and 1000.";
-    return;
-  }
-
-  if(tipInput.value==="custom"&&
-    (customInput.value.trim()===""||!Number.isFinite(percentage)||percentage<0||percentage>1000)){
-    errorBox.textContent="Please enter a custom tip percentage between 0 and 1000.";
-    return;
-  }
-
-  const tipAmount=bill*percentage/100;
-  const total=bill+tipAmount;
-  const perPerson=total/people;
-  const tipPerPerson=tipAmount/people;
-
-  document.getElementById("billResult").textContent=money(bill);
-  document.getElementById("tipResult").textContent=money(tipAmount);
-  document.getElementById("totalResult").textContent=money(total);
-  document.getElementById("personResult").textContent=money(perPerson);
-  document.getElementById("tipPersonResult").textContent=money(tipPerPerson);
+if(billInput.trim()==="" || tipInput.trim()==="" || peopleInput.trim()===""){
+showEmpty(currency);
+message.className="note";
+message.textContent="Enter all values to calculate.";
+return;
 }
 
-function reset(){
-  billInput.value="";
-  tipInput.value="15";
-  customInput.value="";
-  customInput.hidden=true;
-  customLabel.hidden=true;
-  peopleInput.value="1";
-  currencyInput.value="INR";
-  errorBox.textContent="";
-  ["billResult","tipResult","totalResult","personResult","tipPersonResult"].forEach(id=>{
-    document.getElementById(id).textContent="—";
-  });
+const bill=Number(billInput);
+const tipPercent=Number(tipInput);
+const people=Number(peopleInput);
+
+if(!Number.isFinite(bill)||!Number.isFinite(tipPercent)||!Number.isFinite(people)||
+bill<0||tipPercent<0||tipPercent>1000||
+!Number.isInteger(people)||people<1||people>1000){
+showEmpty(currency);
+message.className="error";
+message.textContent="Please enter a valid bill, tip percentage and number of people.";
+return;
 }
 
-document.getElementById("calculateBtn").addEventListener("click",calculate);
-document.getElementById("resetBtn").addEventListener("click",reset);
+const tipAmount=bill*tipPercent/100;
+const total=bill+tipAmount;
+const perPerson=total/people;
+const tipPerPerson=tipAmount/people;
+
+if(!Number.isFinite(total)){
+showEmpty(currency);
+message.className="error";
+message.textContent="The values are too large. Please enter smaller amounts.";
+return;
+}
+
+document.getElementById("tipAmount").textContent=money(tipAmount,currency);
+document.getElementById("totalAmount").textContent=money(total,currency);
+document.getElementById("perPerson").textContent=money(perPerson,currency);
+document.getElementById("tipPerPerson").textContent=money(tipPerPerson,currency);
+
+message.className="note";
+message.textContent="Calculation updated successfully.";
+}
+
+function showEmpty(currency){
+document.getElementById("tipAmount").textContent=money(0,currency);
+document.getElementById("totalAmount").textContent=money(0,currency);
+document.getElementById("perPerson").textContent=money(0,currency);
+document.getElementById("tipPerPerson").textContent=money(0,currency);
+}
+
+calculate();
 </script>
-
 </body>
 </html>
