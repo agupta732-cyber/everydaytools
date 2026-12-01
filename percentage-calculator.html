@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free Percentage Calculator - Calculate Percentages Online | EverydayTools</title>
+<meta name="description" content="Use our free Percentage Calculator to find percentages, calculate percentage increases and decreases, and compare values instantly.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/percentage-calculator.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:850px;margin:35px auto;padding:20px}
+.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#526174}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;cursor:pointer;margin-top:18px}
+button:hover{background:#2347c5}
+.result{display:none;background:#eef3ff;padding:20px;border-radius:10px;margin-top:20px;line-height:1.8}
+.result h2{color:#2147a5}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:550px){main{padding:12px}h1{font-size:25px}.card,section{padding:19px}}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools Percentage Calculator",
+ "url":"https://agupta732-cyber.github.io/everydaytools/percentage-calculator.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "description":"Free online percentage calculator for percentage calculations, increases and decreases."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free Online Percentage Calculator</h1>
+
+<p>Calculate percentages quickly and easily. Find a percentage of a number, calculate percentage increases and decreases, and compare two values with this free calculator.</p>
+
+<label for="operation">Choose Calculation</label>
+<select id="operation" onchange="updateFields()">
+<option value="of">What is X% of a number?</option>
+<option value="is">X is what percentage of Y?</option>
+<option value="increase">Percentage Increase</option>
+<option value="decrease">Percentage Decrease</option>
+<option value="difference">Percentage Difference</option>
+</select>
+
+<div id="fields"></div>
+
+<button onclick="calculate()">Calculate Percentage</button>
+
+<div class="result" id="result" aria-live="polite">
+<h2>Your Result</h2>
+<div id="answer"></div>
+</div>
+</div>
+
+<section>
+<h2>How to Use the Percentage Calculator</h2>
+<ol>
+<li>Select the type of percentage calculation.</li>
+<li>Enter the required numbers.</li>
+<li>Click Calculate Percentage.</li>
+<li>View your result instantly.</li>
+</ol>
+</section>
+
+<section>
+<h2>What Is a Percentage?</h2>
+<p>A percentage represents a number as a fraction of 100. The percentage symbol is %. For example, 25% means 25 out of every 100.</p>
+
+<h2>Percentage Calculation Formulas</h2>
+
+<h3>Find a Percentage of a Number</h3>
+<p>Percentage amount = (Percentage ÷ 100) × Number</p>
+
+<h3>Find What Percentage One Number Is of Another</h3>
+<p>Percentage = (Part ÷ Whole) × 100</p>
+
+<h3>Percentage Increase</h3>
+<p>Percentage increase = ((New Value − Original Value) ÷ Original Value) × 100</p>
+
+<h3>Percentage Decrease</h3>
+<p>Percentage decrease = ((Original Value − New Value) ÷ Original Value) × 100</p>
+
+<h3>Percentage Difference</h3>
+<p>Percentage difference = (Absolute Difference ÷ Average of Both Values) × 100</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>How do I calculate 20% of 500?</h3>
+<p>Multiply 500 by 20 and divide by 100. The answer is 100.</p>
+
+<h3>How do I calculate percentage increase?</h3>
+<p>Subtract the original value from the new value, divide by the original value and multiply by 100.</p>
+
+<h3>What is the difference between percentage increase and percentage difference?</h3>
+<p>Percentage increase compares a new value with an original value. Percentage difference compares two values using their average as the reference.</p>
+
+<h3>Is this Percentage Calculator free?</h3>
+<p>Yes. You can use it without registration or payment.</p>
+
+<h3>Can I use this calculator for discounts and marks?</h3>
+<p>Yes. You can use it for discounts, exam marks, price changes, business calculations and many other everyday tasks.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> to explore free calculators, converters and productivity tools.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+function updateFields(){
+const type=document.getElementById("operation").value;
+const fields=document.getElementById("fields");
+
+if(type==="of"){
+fields.innerHTML=`
+<label for="a">Percentage (%)</label>
+<input id="a" type="number" step="any" placeholder="Example: 20">
+<label for="b">Number</label>
+<input id="b" type="number" step="any" placeholder="Example: 500">`;
+}
+else if(type==="is"){
+fields.innerHTML=`
+<label for="a">First Number (Part)</label>
+<input id="a" type="number" step="any">
+<label for="b">Second Number (Whole)</label>
+<input id="b" type="number" step="any">`;
+}
+else{
+fields.innerHTML=`
+<label for="a">Original / First Value</label>
+<input id="a" type="number" step="any">
+<label for="b">New / Second Value</label>
+<input id="b" type="number" step="any">`;
+}
+document.getElementById("result").style.display="none";
+}
+
+function calculate(){
+const type=document.getElementById("operation").value;
+const aInput=document.getElementById("a").value;
+const bInput=document.getElementById("b").value;
+
+if(aInput===""||bInput===""){
+alert("Please enter both numbers.");
+return;
+}
+
+const a=Number(aInput);
+const b=Number(bInput);
+
+if(!Number.isFinite(a)||!Number.isFinite(b)){
+alert("Please enter valid numbers.");
+return;
+}
+
+let answer="";
+
+if(type==="of"){
+answer=a+"% of "+b+" = <strong>"+(a*b/100).toLocaleString("en-IN",{maximumFractionDigits:8})+"</strong>";
+}
+else if(type==="is"){
+if(b===0){alert("The whole number cannot be zero.");return;}
+answer=a+" is <strong>"+(a/b*100).toFixed(2)+"%</strong> of "+b;
+}
+else if(type==="increase"){
+if(a===0){alert("Original value cannot be zero.");return;}
+const change=(b-a)/a*100;
+answer="Percentage change: <strong>"+change.toFixed(2)+"%</strong><br>New value: "+b;
+}
+else if(type==="decrease"){
+if(a===0){alert("Original value cannot be zero.");return;}
+const change=(a-b)/a*100;
+answer="Percentage change: <strong>"+change.toFixed(2)+"%</strong><br>New value: "+b;
+}
+else if(type==="difference"){
+const average=(Math.abs(a)+Math.abs(b))/2;
+if(average===0){alert("Both values cannot be zero.");return;}
+const difference=Math.abs(a-b);
+answer="Percentage difference: <strong>"+(difference/average*100).toFixed(2)+"%</strong>";
+}
+
+document.getElementById("answer").innerHTML=answer;
+document.getElementById("result").style.display="block";
+}
+updateFields();
+</script>
+
+</body>
+</html>
