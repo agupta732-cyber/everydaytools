@@ -4,10 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Temperature Converter - Celsius, Fahrenheit & Kelvin | EverydayTools</title>
-  <meta name="description" content="Convert Celsius, Fahrenheit and Kelvin temperatures online for free. Get instant and accurate temperature conversion results.">
-  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/temperature-converter.html">
+
+  <title>Temperature Converter Online – Celsius, Fahrenheit & Kelvin | EverydayTools</title>
+  <meta name="description" content="Convert temperatures between Celsius, Fahrenheit and Kelvin instantly with this free online temperature converter. Simple, accurate and mobile-friendly.">
+  <meta name="keywords" content="temperature converter, Celsius to Fahrenheit, Fahrenheit to Celsius, Celsius to Kelvin, temperature calculator">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/temperature-converter.html">
+  <meta name="theme-color" content="#2563eb">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,132 +24,233 @@
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
-    }
+    },
+    "description": "Convert temperatures between Celsius, Fahrenheit and Kelvin for free."
   }
   </script>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f4f7fb;
-      color: #222;
+      color: #1f2937;
       line-height: 1.6;
     }
+
     header {
-      background: #1456c0;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
-    header a { color: white; text-decoration: none; }
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 20px;
-    }
-    .tool, .content {
       background: white;
-      padding: 22px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      padding: 17px 20px;
+      border-bottom: 1px solid #e5e7eb;
     }
-    label {
-      display: block;
-      margin-top: 15px;
+
+    .header-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header a {
+      color: #2563eb;
+      text-decoration: none;
       font-weight: bold;
     }
+
+    .brand { font-size: 21px; }
+
+    main {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .hero, .tool, .content {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.05);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 29px;
+      line-height: 1.3;
+    }
+
+    h2 { font-size: 22px; }
+
+    h3 { font-size: 17px; }
+
+    .muted {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 14px 0 6px;
+    }
+
     input, select {
       width: 100%;
       padding: 13px;
-      margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       font-size: 16px;
       background: white;
     }
-    button {
-      padding: 12px 18px;
-      margin: 12px 5px 8px 0;
-      border: 0;
-      border-radius: 7px;
-      background: #1456c0;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
+
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
     }
-    button.secondary { background: #444; }
-    .result {
-      background: #eef4ff;
-      padding: 18px;
+
+    button {
+      border: 0;
       border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      margin: 12px 5px 5px 0;
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .result-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 20px;
       margin-top: 20px;
     }
-    .result strong {
-      display: block;
-      font-size: 25px;
-      color: #1456c0;
+
+    .result-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1d4ed8;
       overflow-wrap: anywhere;
     }
-    .error { color: #c62828; }
+
+    .result-label {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .error { color: #dc2626; }
+
+    .note {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
     footer {
       text-align: center;
-      padding: 25px 12px;
-      background: #e8edf5;
-      margin-top: 30px;
+      padding: 25px 15px;
+      color: #64748b;
+      font-size: 14px;
     }
-    footer a { color: #1456c0; text-decoration: none; }
-    @media(max-width:600px) {
-      main { padding: 12px; }
-      .tool, .content { padding: 16px; }
-      button { width: 100%; margin: 5px 0; }
+
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width: 600px) {
+      .hero, .tool, .content { padding: 18px; }
+      h1 { font-size: 24px; }
+      .settings { grid-template-columns: 1fr; }
     }
   </style>
 </head>
+
 <body>
 
 <header>
-  <h1><a href="index.html">EverydayTools</a></h1>
-  <p>Free online tools for everyday tasks</p>
+  <div class="header-inner">
+    <a class="brand" href="index.html">EverydayTools</a>
+    <a href="index.html">All Tools</a>
+  </div>
 </header>
 
 <main>
-  <section class="tool">
-    <h2>Temperature Converter</h2>
-    <p>Convert temperatures between Celsius, Fahrenheit, and Kelvin.</p>
 
-    <label for="temperature">Enter Temperature</label>
+  <section class="hero">
+    <h1>Temperature Converter</h1>
+    <p>Convert temperatures between Celsius, Fahrenheit and Kelvin quickly and accurately. Enter a value, choose your units and get the result instantly.</p>
+    <p class="muted">Free online tool · Instant conversion · No registration</p>
+  </section>
+
+  <section class="tool">
+    <h2>Convert Temperature</h2>
+
+    <label for="temperature">Enter temperature</label>
     <input type="number" id="temperature" placeholder="Enter a temperature" step="any">
 
-    <label for="fromUnit">Convert From</label>
-    <select id="fromUnit">
-      <option value="C">Celsius (°C)</option>
-      <option value="F">Fahrenheit (°F)</option>
-      <option value="K">Kelvin (K)</option>
-    </select>
+    <div class="settings">
+      <div>
+        <label for="fromUnit">From</label>
+        <select id="fromUnit">
+          <option value="C">Celsius (°C)</option>
+          <option value="F">Fahrenheit (°F)</option>
+          <option value="K">Kelvin (K)</option>
+        </select>
+      </div>
 
-    <label for="toUnit">Convert To</label>
-    <select id="toUnit">
-      <option value="F">Fahrenheit (°F)</option>
-      <option value="C">Celsius (°C)</option>
-      <option value="K">Kelvin (K)</option>
-    </select>
-
-    <button onclick="convertTemperature()">Convert Temperature</button>
-    <button class="secondary" onclick="swapUnits()">Swap Units</button>
-    <button class="secondary" onclick="clearAll()">Clear</button>
-
-    <div class="result" id="result" aria-live="polite">
-      <p>Converted Temperature</p>
-      <strong id="output">0</strong>
-      <p id="formula"></p>
+      <div>
+        <label for="toUnit">To</label>
+        <select id="toUnit">
+          <option value="F">Fahrenheit (°F)</option>
+          <option value="C">Celsius (°C)</option>
+          <option value="K">Kelvin (K)</option>
+        </select>
+      </div>
     </div>
 
-    <p id="error" class="error" aria-live="polite"></p>
+    <button id="convertBtn" type="button">Convert Temperature</button>
+    <button id="swapBtn" type="button" class="secondary">Swap Units</button>
+    <button id="clearBtn" type="button" class="secondary">Clear</button>
+
+    <div class="result-box" aria-live="polite">
+      <div class="result-label">Converted temperature</div>
+      <div class="result-value" id="result">—</div>
+    </div>
+
+    <div id="status" role="status"></div>
   </section>
 
   <section class="content">
+    <h2>How to Use the Temperature Converter</h2>
+
+    <ol>
+      <li>Enter the temperature you want to convert.</li>
+      <li>Choose the original unit: Celsius, Fahrenheit or Kelvin.</li>
+      <li>Choose the target unit.</li>
+      <li>Tap Convert Temperature.</li>
+      <li>Your converted result will appear immediately.</li>
+    </ol>
+
     <h2>Temperature Conversion Formulas</h2>
 
     <h3>Celsius to Fahrenheit</h3>
@@ -160,107 +265,152 @@
     <h3>Kelvin to Celsius</h3>
     <p>°C = K − 273.15</p>
 
-    <h2>How to Use This Converter</h2>
-    <ol>
-      <li>Enter the temperature value.</li>
-      <li>Select the original temperature unit.</li>
-      <li>Select the unit you want to convert to.</li>
-      <li>Click Convert Temperature.</li>
-      <li>View the converted result instantly.</li>
-    </ol>
+    <h3>Fahrenheit to Kelvin</h3>
+    <p>K = (°F − 32) × 5/9 + 273.15</p>
+
+    <h3>Kelvin to Fahrenheit</h3>
+    <p>°F = (K − 273.15) × 9/5 + 32</p>
+
+    <h2>Common Temperature Examples</h2>
+
+    <ul>
+      <li>0°C = 32°F = 273.15 K</li>
+      <li>20°C = 68°F = 293.15 K</li>
+      <li>25°C = 77°F = 298.15 K</li>
+      <li>37°C = 98.6°F = 310.15 K</li>
+      <li>100°C = 212°F = 373.15 K</li>
+    </ul>
+
+    <h2>Understanding Temperature Units</h2>
+
+    <h3>Celsius</h3>
+    <p>Celsius is commonly used in India and many other countries. At standard atmospheric pressure, water freezes at 0°C and boils at 100°C.</p>
+
+    <h3>Fahrenheit</h3>
+    <p>Fahrenheit is commonly used for everyday temperature readings in the United States. Water freezes at 32°F and boils at 212°F at standard atmospheric pressure.</p>
+
+    <h3>Kelvin</h3>
+    <p>Kelvin is the SI unit of thermodynamic temperature and is widely used in science. It starts at absolute zero, the lowest possible thermodynamic temperature.</p>
 
     <h2>Frequently Asked Questions</h2>
 
-    <h3>Is this temperature converter free?</h3>
-    <p>Yes. You can use this temperature converter without registration or payment.</p>
+    <h3>1. Is this temperature converter free?</h3>
+    <p>Yes. You can convert temperatures for free without signing up.</p>
 
-    <h3>What temperature units are supported?</h3>
-    <p>The converter supports Celsius, Fahrenheit, and Kelvin.</p>
+    <h3>2. Which temperature units are supported?</h3>
+    <p>The converter supports Celsius, Fahrenheit and Kelvin.</p>
 
-    <h3>What is absolute zero?</h3>
-    <p>Absolute zero is 0 Kelvin, equal to −273.15°C or −459.67°F. Temperatures below absolute zero are not supported by this converter.</p>
+    <h3>3. What is 0°C in Fahrenheit?</h3>
+    <p>0 degrees Celsius equals 32 degrees Fahrenheit.</p>
 
-    <h3>How accurate are the results?</h3>
-    <p>The converter uses standard temperature conversion formulas and displays results rounded to four decimal places when necessary.</p>
+    <h3>4. What is normal body temperature in Fahrenheit?</h3>
+    <p>A commonly quoted reference value is 37°C, which equals 98.6°F. Actual body temperature varies between people and throughout the day.</p>
+
+    <h3>5. Can I convert negative temperatures?</h3>
+    <p>Yes. Negative Celsius and Fahrenheit temperatures are supported, provided the temperature is not below absolute zero.</p>
+
+    <h3>6. What is absolute zero?</h3>
+    <p>Absolute zero is 0 Kelvin, equivalent to −273.15°C or −459.67°F.</p>
+
+    <h3>7. Does the converter work on mobile phones?</h3>
+    <p>Yes. The tool works in modern mobile and desktop browsers.</p>
   </section>
+
 </main>
 
 <footer>
-  <p>© 2026 EverydayTools. Free tools for everyone.</p>
-  <p>Simple tools to make everyday tasks easier.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="index.html">Home</a>
-  </p>
+  <p>© 2026 EverydayTools. Free tools for everyday use.</p>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="contact.html">Contact</a>
 </footer>
 
 <script>
+  const temperatureInput = document.getElementById("temperature");
+  const fromUnit = document.getElementById("fromUnit");
+  const toUnit = document.getElementById("toUnit");
+  const resultBox = document.getElementById("result");
+  const statusBox = document.getElementById("status");
+
+  function toCelsius(value, unit) {
+    if (unit === "C") return value;
+    if (unit === "F") return (value - 32) * 5 / 9;
+    if (unit === "K") return value - 273.15;
+  }
+
+  function fromCelsius(value, unit) {
+    if (unit === "C") return value;
+    if (unit === "F") return value * 9 / 5 + 32;
+    if (unit === "K") return value + 273.15;
+  }
+
+  function unitName(unit) {
+    if (unit === "C") return "°C";
+    if (unit === "F") return "°F";
+    return "K";
+  }
+
   function convertTemperature() {
-    const value = Number(document.getElementById("temperature").value);
-    const from = document.getElementById("fromUnit").value;
-    const to = document.getElementById("toUnit").value;
-    const error = document.getElementById("error");
-    const result = document.getElementById("result");
+    statusBox.textContent = "";
+    statusBox.className = "";
 
-    error.textContent = "";
-    result.style.display = "block";
-
-    if (document.getElementById("temperature").value.trim() === "" || !Number.isFinite(value)) {
-      error.textContent = "Please enter a valid temperature.";
-      result.style.display = "none";
+    if (temperatureInput.value.trim() === "") {
+      resultBox.textContent = "—";
+      statusBox.textContent = "Please enter a temperature.";
+      statusBox.className = "error";
       return;
     }
 
-    let celsius;
+    const value = Number(temperatureInput.value);
 
-    if (from === "C") celsius = value;
-    if (from === "F") celsius = (value - 32) * 5 / 9;
-    if (from === "K") celsius = value - 273.15;
+    if (!Number.isFinite(value)) {
+      resultBox.textContent = "—";
+      statusBox.textContent = "Please enter a valid number.";
+      statusBox.className = "error";
+      return;
+    }
+
+    const celsius = toCelsius(value, fromUnit.value);
 
     if (celsius < -273.15) {
-      error.textContent = "Temperature cannot be below absolute zero.";
-      result.style.display = "none";
+      resultBox.textContent = "—";
+      statusBox.textContent = "Temperature cannot be below absolute zero.";
+      statusBox.className = "error";
       return;
     }
 
-    let converted;
+    const converted = fromCelsius(celsius, toUnit.value);
 
-    if (to === "C") converted = celsius;
-    if (to === "F") converted = (celsius * 9 / 5) + 32;
-    if (to === "K") converted = celsius + 273.15;
+    const cleanResult = Object.is(converted, -0) ? 0 : converted;
+    const formatted = Number(cleanResult.toFixed(6)).toString();
 
-    const symbols = { C: "°C", F: "°F", K: "K" };
-
-    document.getElementById("output").textContent =
-      Number(converted.toFixed(4)).toString() + " " + symbols[to];
-
-    document.getElementById("formula").textContent =
-      value + " " + symbols[from] + " = " +
-      Number(converted.toFixed(4)) + " " + symbols[to];
+    resultBox.textContent = formatted + " " + unitName(toUnit.value);
   }
 
-  function swapUnits() {
-    const from = document.getElementById("fromUnit");
-    const to = document.getElementById("toUnit");
+  document.getElementById("convertBtn").addEventListener("click", convertTemperature);
 
-    const temporary = from.value;
-    from.value = to.value;
-    to.value = temporary;
+  document.getElementById("swapBtn").addEventListener("click", () => {
+    const oldFrom = fromUnit.value;
+    fromUnit.value = toUnit.value;
+    toUnit.value = oldFrom;
 
-    if (document.getElementById("temperature").value.trim() !== "") {
+    if (temperatureInput.value.trim() !== "") {
       convertTemperature();
     }
-  }
+  });
 
-  function clearAll() {
-    document.getElementById("temperature").value = "";
-    document.getElementById("fromUnit").value = "C";
-    document.getElementById("toUnit").value = "F";
-    document.getElementById("result").style.display = "none";
-    document.getElementById("error").textContent = "";
-  }
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    temperatureInput.value = "";
+    fromUnit.value = "C";
+    toUnit.value = "F";
+    resultBox.textContent = "—";
+    statusBox.textContent = "";
+  });
+
+  temperatureInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") convertTemperature();
+  });
 </script>
 
 </body>
