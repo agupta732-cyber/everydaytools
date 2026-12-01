@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free everyday online tools including calculators, converters, age calculator and text tools.">
+<title>EverydayTools - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b40}
+header{background:#fff;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:23px;font-weight:bold;color:#315bea}
+.hero{text-align:center;padding:45px 15px 30px}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#68738a}
+.search{width:90%;max-width:520px;padding:15px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-top:15px}
+.container{max-width:1100px;margin:auto;padding:20px}
+h2{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 14px #182b4910}
+.card h3{margin:5px 0 8px}
+.card p{color:#718096;font-size:14px}
+button{background:#315bea;color:white;border:0;padding:12px 16px;border-radius:8px;cursor:pointer;font-size:15px}
+.card button{width:100%}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.tool{display:none;background:white;padding:22px;border-radius:13px;margin:20px 0}
+.result{background:#eef3ff;padding:15px;border-radius:8px;margin-top:12px;font-weight:bold;word-break:break-word}
+.back{background:#68738a;margin-bottom:15px}
+footer{text-align:center;padding:30px;color:#718096}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">EverydayTools</div>
+<div>Free Online Tools</div>
+</header>
+
+<section class="hero">
+<h1>Everyday Tools, Made Simple</h1>
+<p>Free online tools to make your daily work easier.</p>
+<input class="search" id="search" placeholder="Search a tool..." oninput="filterTools()">
+</section>
+
+<main class="container">
+<h2>Explore Free Tools</h2>
+<div class="grid" id="grid"></div>
+<section class="tool" id="tool">
+<button class="back" onclick="closeTool()">← Back to tools</button>
+<h2 id="toolTitle"></h2>
+<div id="toolContent"></div>
+<div class="result" id="result" style="display:none"></div>
+</section>
+</main>
+
+<footer>© 2026 EverydayTools. Free tools for everyone.</footer>
+
+<script>
+const tools=[
+["Calculator","Basic calculator","calculator"],
+["Age Calculator","Calculate your age","age"],
+["Percentage Calculator","Calculate percentages","percent"],
+["Discount Calculator","Find your sale price","discount"],
+["GST Calculator","Calculate GST amounts","gst"],
+["Loan EMI Calculator","Estimate monthly loan payments","emi"],
+["Word Counter","Count words in your text","words"],
+["Character Counter","Count text characters","chars"],
+["Temperature Converter","Convert Celsius and Fahrenheit","temp"],
+["Days Between Dates","Calculate days between dates","days"]
+];
+
+const grid=document.getElementById("grid");
+tools.forEach(t=>{
+grid.innerHTML+=`<div class="card" data-name="${t[0].toLowerCase()}">
+<h3>${t[0]}</h3><p>${t[1]}</p>
+<button onclick="openTool('${t[2]}','${t[0]}')">Use Tool</button></div>`;
+});
+
+function filterTools(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display=c.dataset.name.includes(q)?"block":"none";
+});
+}
+function openTool(type,title){
+document.getElementById("grid").style.display="none";
+document.querySelector("main h2").style.display="none";
+document.getElementById("tool").style.display="block";
+document.getElementById("toolTitle").textContent=title;
+document.getElementById("result").style.display="none";
+let fields={
+calculator:`<input id="a" type="number" placeholder="First number"><select id="op"><option>+</option><option>-</option><option>*</option><option>/</option></select><input id="b" type="number" placeholder="Second number"><button onclick="calc()">Calculate</button>`,
+age:`<label>Date of birth</label><input id="date" type="date"><button onclick="age()">Calculate Age</button>`,
+percent:`<input id="a" type="number" placeholder="Percentage"><input id="b" type="number" placeholder="Number"><button onclick="percent()">Calculate</button>`,
+discount:`<input id="a" type="number" placeholder="Original price"><input id="b" type="number" placeholder="Discount %"><button onclick="discount()">Calculate Price</button>`,
+gst:`<input id="a" type="number" placeholder="Amount"><input id="b" type="number" placeholder="GST %"><button onclick="gst()">Calculate GST</button>`,
+emi:`<input id="a" type="number" placeholder="Loan amount"><input id="b" type="number" placeholder="Annual interest rate %"><input id="c" type="number" placeholder="Loan duration in years"><button onclick="emi()">Calculate EMI</button>`,
+words:`<textarea id="txt" rows="6" placeholder="Type or paste your text here..." oninput="count()"></textarea><button onclick="count()">Count Words</button>`,
+chars:`<textarea id="txt" rows="6" placeholder="Type or paste your text here..." oninput="count()"></textarea><button onclick="count()">Count Characters</button>`,
+temp:`<input id="a" type="number" placeholder="Temperature"><select id="op"><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select><button onclick="temp()">Convert</button>`,
+days:`<label>Start date</label><input id="a" type="date"><label>End date</label><input id="b" type="date"><button onclick="days()">Calculate Days</button>`
+};
+document.getElementById("toolContent").innerHTML=fields[type];
+window.currentTool=type;
+}
+function show(x){
+let r=document.getElementById("result");
+r.style.display="block";r.textContent=x;
+}
+function val(id){return Number(document.getElementById(id).value)}
+function calc(){
+let a=val("a"),b=val("b"),op=document.getElementById("op").value;
+if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both numbers.");
+if(op==="/"&&b===0)return show("Cannot divide by zero.");
+show("Result: "+({"+":a+b,"-":a-b,"*":a*b,"/":a/b}[op]));
+}
+function age(){
+let d=new Date(document.getElementById("date").value),n=new Date();
+if(!document.getElementById("date").value||d>n)return show("Enter a valid date of birth.");
+let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();
+if(n.getDate()<d.getDate())m--;
+if(m<0){y--;m+=12}
+show("Your age: "+y+" years and "+m+" months.");
+}
+function percent(){
+if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both numbers.");
+show(val("a")+"% of "+val("b")+" = "+(val("a")*val("b")/100).toFixed(2));
+}
+function discount(){
+if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both values.");
+let p=val("a"),d=val("b");
+if(p<0||d<0||d>100)return show("Enter a valid price and discount (0–100%).");
+show("Final price: "+(p-p*d/100).toFixed(2)+" | You save: "+(p*d/100).toFixed(2));
+}
+function gst(){
+if(!document.getElementById("a").value||!document.getElementById("b").value)return show("Enter both values.");
+let p=val("a"),g=val("b");
+if(p<0||g<0)return show("Enter positive values.");
+show("GST: "+(p*g/100).toFixed(2)+" | Total: "+(p+p*g/100).toFixed(2));
+}
+function emi(){
+let p=val("a"),r=val("b")/1200,n=val("c")*12;
+if(!document.getElementById("a").value||!document.getElementById("b").value||!document.getElementById("c").value||p<=0||n<=0||val("b")<0)return show("Enter valid loan details.");
+let e=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+show("Monthly EMI: "+e.toFixed(2)+" | Total payment: "+(e*n).toFixed(2));
+}
+function count(){
+let t=document.getElementById("txt").value;
+let w=t.trim()?t.trim().split(/\s+/).length:0;
+let c=t.length;
+show("Words: "+w+" | Characters: "+c);
+}
+function temp(){
+if(!document.getElementById("a").value)return show("Enter a temperature.");
+let a=val("a"),op=document.getElementById("op").value;
+show("Converted temperature: "+(op==="c"?a*9/5+32:(a-32)*5/9).toFixed(2)+"°");
+}
+function days(){
+let a=document.getElementById("a").value,b=document.getElementById("b").value;
+if(!a||!b)return show("Select both dates.");
+let x=new Date(a+"T00:00:00"),y=new Date(b+"T00:00:00");
+show("Days between dates: "+Math.abs(Math.round((y-x)/86400000)));
+}
+function closeTool(){
+document.getElementById("tool").style.display="none";
+document.getElementById("grid").style.display="grid";
+document.querySelector("main h2").style.display="block";
+document.getElementById("search").value="";
+filterTools();
+}
+</script>
+</body>
+</html>
