@@ -1,13 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Days Between Dates Calculator - Free Online Tool | EverydayTools</title>
-  <meta name="description" content="Calculate the number of days between two dates online for free. Find total days, weeks and approximate months with our date calculator.">
-  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/days-between-dates.html">
+
+  <title>Days Between Dates Calculator – Count Days Online | EverydayTools</title>
+  <meta name="description" content="Calculate the number of days between two dates online for free. Find total days, weeks, remaining days and approximate months instantly.">
+  <meta name="keywords" content="days between dates calculator, date difference calculator, count days between dates, days calculator">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/days-between-dates.html">
+  <meta name="theme-color" content="#2563eb">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,233 +23,437 @@
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
-    }
+    },
+    "description": "Calculate the number of days, weeks and approximate months between two dates."
   }
   </script>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f4f7fb;
-      color: #222;
+      color: #1f2937;
       line-height: 1.6;
     }
+
     header {
-      background: #1456c0;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
+      background: white;
+      padding: 17px 20px;
+      border-bottom: 1px solid #e5e7eb;
     }
-    header a { color: white; text-decoration: none; }
+
+    .header-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .brand { font-size: 21px; }
+
     main {
       max-width: 850px;
-      margin: 25px auto;
-      padding: 20px;
+      margin: 30px auto;
+      padding: 0 16px;
     }
-    .tool, .content {
+
+    .hero, .tool, .content {
       background: white;
-      padding: 22px;
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 24px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      box-shadow: 0 3px 14px rgba(0,0,0,.05);
     }
+
+    h1 {
+      margin-top: 0;
+      font-size: 29px;
+      line-height: 1.3;
+    }
+
+    h2 { font-size: 22px; }
+
+    h3 { font-size: 17px; }
+
+    .muted {
+      color: #64748b;
+      font-size: 14px;
+    }
+
     label {
       display: block;
-      margin-top: 15px;
       font-weight: bold;
+      margin: 14px 0 6px;
     }
-    input {
+
+    input[type="date"] {
       width: 100%;
       padding: 13px;
-      margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       font-size: 16px;
+      background: white;
     }
-    .check {
+
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 15px;
+      gap: 9px;
+      margin: 18px 0;
+    }
+
+    .checkbox-row label {
+      margin: 0;
       font-weight: normal;
     }
-    .check input { width: auto; margin: 0; }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+
     button {
-      padding: 12px 18px;
-      margin: 15px 5px 8px 0;
       border: 0;
-      border-radius: 7px;
-      background: #1456c0;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary { background: #444; }
-    .result {
-      background: #eef4ff;
-      padding: 18px;
       border-radius: 8px;
-      margin-top: 20px;
-      display: none;
-    }
-    .big {
-      font-size: 27px;
+      padding: 12px 18px;
+      font-size: 15px;
       font-weight: bold;
-      color: #1456c0;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      margin: 5px 5px 5px 0;
     }
-    .error { color: #c62828; }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .result-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #dbeafe;
+    }
+
+    .result-row:last-child { border-bottom: 0; }
+
+    .result-value {
+      font-weight: bold;
+      color: #1d4ed8;
+      text-align: right;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .error { color: #dc2626; }
+
+    .note {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
     footer {
       text-align: center;
-      padding: 25px 12px;
-      background: #e8edf5;
-      margin-top: 30px;
+      padding: 25px 15px;
+      color: #64748b;
+      font-size: 14px;
     }
-    footer a { color: #1456c0; text-decoration: none; }
-    @media(max-width:600px) {
-      main { padding: 12px; }
-      .tool, .content { padding: 16px; }
-      button { width: 100%; margin: 5px 0; }
+
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width: 600px) {
+      .hero, .tool, .content { padding: 18px; }
+      h1 { font-size: 24px; }
+      .settings { grid-template-columns: 1fr; }
+      .result-row { flex-direction: column; gap: 2px; }
+      .result-value { text-align: left; }
     }
   </style>
 </head>
+
 <body>
 
 <header>
-  <h1><a href="index.html">EverydayTools</a></h1>
-  <p>Free online tools for everyday tasks</p>
+  <div class="header-inner">
+    <a class="brand" href="index.html">EverydayTools</a>
+    <a href="index.html">All Tools</a>
+  </div>
 </header>
 
 <main>
+
+  <section class="hero">
+    <h1>Days Between Dates Calculator</h1>
+    <p>Find the number of days between any two dates. Calculate total days, weeks and remaining days, and an approximate month count instantly.</p>
+    <p class="muted">Free online calculator · Accurate calendar-day counting · No registration</p>
+  </section>
+
   <section class="tool">
-    <h2>Days Between Dates Calculator</h2>
-    <p>Find how many days are between any two calendar dates.</p>
+    <h2>Calculate Date Difference</h2>
 
-    <label for="startDate">Start Date</label>
-    <input type="date" id="startDate">
+    <div class="settings">
+      <div>
+        <label for="startDate">Start date</label>
+        <input type="date" id="startDate">
+      </div>
 
-    <label for="endDate">End Date</label>
-    <input type="date" id="endDate">
-
-    <label class="check">
-      <input type="checkbox" id="inclusive">
-      Include both start and end dates in the count
-    </label>
-
-    <button onclick="calculateDays()">Calculate Days</button>
-    <button class="secondary" onclick="clearAll()">Clear</button>
-
-    <div class="result" id="result" aria-live="polite">
-      <h3>Calculation Result</h3>
-      <div class="big" id="totalDays"></div>
-      <p id="weeks"></p>
-      <p id="months"></p>
-      <p id="dateRange"></p>
+      <div>
+        <label for="endDate">End date</label>
+        <input type="date" id="endDate">
+      </div>
     </div>
 
-    <p id="error" class="error" aria-live="polite"></p>
+    <div class="checkbox-row">
+      <input type="checkbox" id="inclusive">
+      <label for="inclusive">Include both start and end dates</label>
+    </div>
+
+    <button id="calculateBtn" type="button">Calculate Days</button>
+    <button id="todayBtn" type="button" class="secondary">Use Today</button>
+    <button id="clearBtn" type="button" class="secondary">Clear</button>
+
+    <div class="result-box" aria-live="polite">
+      <h3>Calculation Results</h3>
+
+      <div class="result-row">
+        <span>Total calendar days</span>
+        <span class="result-value" id="totalDays">—</span>
+      </div>
+
+      <div class="result-row">
+        <span>Weeks and remaining days</span>
+        <span class="result-value" id="weeks">—</span>
+      </div>
+
+      <div class="result-row">
+        <span>Approximate months</span>
+        <span class="result-value" id="months">—</span>
+      </div>
+
+      <div class="result-row">
+        <span>Approximate years</span>
+        <span class="result-value" id="years">—</span>
+      </div>
+    </div>
+
+    <div id="status" role="status"></div>
   </section>
 
   <section class="content">
-    <h2>What Is a Days Between Dates Calculator?</h2>
-    <p>This calculator finds the number of calendar days between two selected dates. It is useful for planning holidays, calculating project durations, tracking deadlines, and counting days until an event.</p>
+    <h2>How to Calculate Days Between Two Dates</h2>
 
-    <h2>How to Use This Calculator</h2>
     <ol>
-      <li>Select your start date.</li>
-      <li>Select your end date.</li>
-      <li>Choose whether to include both dates in the count.</li>
-      <li>Click Calculate Days.</li>
-      <li>View the total days, weeks, and approximate months.</li>
+      <li>Choose your starting date.</li>
+      <li>Choose your ending date.</li>
+      <li>Decide whether to include both dates in the count.</li>
+      <li>Tap Calculate Days.</li>
+      <li>View the total days, weeks, approximate months and years.</li>
     </ol>
+
+    <h2>What Does Inclusive Counting Mean?</h2>
+
+    <p>By default, the calculator finds the elapsed calendar days between the two dates. For example, from January 1 to January 10 is 9 days.</p>
+
+    <p>If you enable inclusive counting, both the start date and end date are included. The same example becomes 10 days.</p>
+
+    <h2>Example Date Calculations</h2>
+
+    <ul>
+      <li>January 1 to January 2 = 1 day.</li>
+      <li>January 1 to January 10 = 9 days.</li>
+      <li>January 1 to January 8 = 7 days.</li>
+      <li>January 1 to February 1 = 31 days in a non-leap year.</li>
+    </ul>
+
+    <h2>When Is a Days Between Dates Calculator Useful?</h2>
+
+    <ul>
+      <li>Counting days until a birthday or special event.</li>
+      <li>Calculating the duration of a holiday or trip.</li>
+      <li>Checking the length of a project.</li>
+      <li>Counting calendar days between appointments.</li>
+      <li>Planning deadlines and personal activities.</li>
+    </ul>
 
     <h2>Frequently Asked Questions</h2>
 
-    <h3>Does this calculator include leap years?</h3>
-    <p>Yes. It uses calendar dates and correctly counts leap days when they fall within the selected date range.</p>
+    <h3>1. Is this date calculator free?</h3>
+    <p>Yes. It is free to use without registration.</p>
 
-    <h3>What does inclusive counting mean?</h3>
-    <p>Inclusive counting adds one day to the difference so that both the start date and end date are counted.</p>
+    <h3>2. Does the calculator include the start date?</h3>
+    <p>By default, it counts elapsed days and excludes the starting date. Enable inclusive counting to include both dates.</p>
 
-    <h3>Can I calculate days between past dates?</h3>
-    <p>Yes. You can enter any valid start and end dates, including dates in the past.</p>
+    <h3>3. Can I calculate dates in different years?</h3>
+    <p>Yes. You can select dates across different months and years.</p>
 
-    <h3>Are the months exact?</h3>
-    <p>The months shown are an approximate conversion using an average month length of 30.436875 days. The total calendar days are the exact date difference.</p>
+    <h3>4. Does it account for leap years?</h3>
+    <p>Yes. The calculator uses actual calendar dates, including February 29 in leap years.</p>
+
+    <h3>5. Can I select the end date before the start date?</h3>
+    <p>Yes. The calculator automatically calculates the absolute difference between the two dates.</p>
+
+    <h3>6. Are the month and year results exact?</h3>
+    <p>The month and year results are approximate conversions from the total number of days. Calendar months have different lengths.</p>
+
+    <h3>7. Does this calculator work on mobile?</h3>
+    <p>Yes. It works in modern mobile and desktop browsers.</p>
   </section>
+
 </main>
 
 <footer>
-  <p>© 2026 EverydayTools. Free tools for everyone.</p>
-  <p>Simple tools to make everyday tasks easier.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="index.html">Home</a>
-  </p>
+  <p>© 2026 EverydayTools. Free tools for everyday use.</p>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="contact.html">Contact</a>
 </footer>
 
 <script>
+  const startInput = document.getElementById("startDate");
+  const endInput = document.getElementById("endDate");
+  const inclusiveInput = document.getElementById("inclusive");
+
+  const totalDaysBox = document.getElementById("totalDays");
+  const weeksBox = document.getElementById("weeks");
+  const monthsBox = document.getElementById("months");
+  const yearsBox = document.getElementById("years");
+  const statusBox = document.getElementById("status");
+
+  const DAY_MS = 86400000;
+
   function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+
     const parts = value.split("-").map(Number);
-    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+
+    if (
+      date.getUTCFullYear() !== parts[0] ||
+      date.getUTCMonth() !== parts[1] - 1 ||
+      date.getUTCDate() !== parts[2]
+    ) {
+      return null;
+    }
+
+    return date;
+  }
+
+  function clearResults() {
+    totalDaysBox.textContent = "—";
+    weeksBox.textContent = "—";
+    monthsBox.textContent = "—";
+    yearsBox.textContent = "—";
   }
 
   function calculateDays() {
-    const startValue = document.getElementById("startDate").value;
-    const endValue = document.getElementById("endDate").value;
-    const inclusive = document.getElementById("inclusive").checked;
-    const result = document.getElementById("result");
-    const error = document.getElementById("error");
+    statusBox.textContent = "";
+    statusBox.className = "";
 
-    error.textContent = "";
-    result.style.display = "none";
-
-    if (!startValue || !endValue) {
-      error.textContent = "Please select both dates.";
+    if (!startInput.value || !endInput.value) {
+      clearResults();
+      statusBox.textContent = "Please select both dates.";
+      statusBox.className = "error";
       return;
     }
 
-    const start = parseDate(startValue);
-    const end = parseDate(endValue);
+    const start = parseDate(startInput.value);
+    const end = parseDate(endInput.value);
 
-    let days = Math.round((end - start) / 86400000);
-
-    if (days < 0) {
-      error.textContent = "End date must be on or after the start date.";
+    if (!start || !end) {
+      clearResults();
+      statusBox.textContent = "Please enter valid calendar dates.";
+      statusBox.className = "error";
       return;
     }
 
-    if (inclusive) days += 1;
+    const difference = Math.abs(end.getTime() - start.getTime());
+    let days = difference / DAY_MS;
 
-    const weeks = Math.floor(days / 7);
+    if (inclusiveInput.checked) {
+      days += 1;
+    }
+
+    const wholeWeeks = Math.floor(days / 7);
     const remainingDays = days % 7;
-    const approximateMonths = days / 30.436875;
 
-    document.getElementById("totalDays").textContent =
-      days.toLocaleString() + (days === 1 ? " day" : " days");
+    const approximateMonths = days / 30.4375;
+    const approximateYears = days / 365.25;
 
-    document.getElementById("weeks").textContent =
-      "Weeks: " + weeks + " weeks and " + remainingDays + " days";
+    totalDaysBox.textContent = days.toLocaleString("en-IN");
 
-    document.getElementById("months").textContent =
-      "Approximate months: " + approximateMonths.toFixed(2);
+    weeksBox.textContent =
+      wholeWeeks + " week(s), " + remainingDays + " day(s)";
 
-    document.getElementById("dateRange").textContent =
-      "Date range: " + startValue + " to " + endValue +
-      (inclusive ? " (inclusive counting)" : " (excluding the start date)");
+    monthsBox.textContent = approximateMonths.toFixed(2) + " months";
 
-    result.style.display = "block";
+    yearsBox.textContent = approximateYears.toFixed(2) + " years";
   }
 
-  function clearAll() {
-    document.getElementById("startDate").value = "";
-    document.getElementById("endDate").value = "";
-    document.getElementById("inclusive").checked = false;
-    document.getElementById("result").style.display = "none";
-    document.getElementById("error").textContent = "";
-  }
+  document.getElementById("calculateBtn").addEventListener("click", calculateDays);
+
+  document.getElementById("todayBtn").addEventListener("click", () => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    endInput.value = year + "-" + month + "-" + day;
+    calculateDays();
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    startInput.value = "";
+    endInput.value = "";
+    inclusiveInput.checked = false;
+    clearResults();
+    statusBox.textContent = "";
+  });
+
+  startInput.addEventListener("change", () => {
+    if (startInput.value && endInput.value) calculateDays();
+  });
+
+  endInput.addEventListener("change", () => {
+    if (startInput.value && endInput.value) calculateDays();
+  });
+
 </script>
 
 </body>
