@@ -1,13 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Random Number Generator - Free Online Tool | EverydayTools</title>
-  <meta name="description" content="Generate random numbers online for free. Choose a minimum and maximum value, generate multiple random numbers, and avoid duplicate results.">
-  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/random-number-generator.html">
+
+  <title>Random Number Generator Online – Free Number Picker | EverydayTools</title>
+  <meta name="description" content="Generate random numbers online for free. Choose a minimum, maximum and quantity, with an option to generate unique numbers without duplicates.">
+  <meta name="keywords" content="random number generator, random number picker, generate random numbers, unique random numbers">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/random-number-generator.html">
+  <meta name="theme-color" content="#2563eb">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,288 +23,487 @@
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
-    }
+    },
+    "description": "Generate random numbers within a chosen range, with an option to avoid duplicates."
   }
   </script>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f4f7fb;
-      color: #222;
+      color: #1f2937;
       line-height: 1.6;
     }
+
     header {
-      background: #1456c0;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
+      background: white;
+      padding: 17px 20px;
+      border-bottom: 1px solid #e5e7eb;
     }
-    header a { color: white; text-decoration: none; }
+
+    .header-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .brand { font-size: 21px; }
+
     main {
       max-width: 850px;
-      margin: 25px auto;
-      padding: 20px;
+      margin: 30px auto;
+      padding: 0 16px;
     }
-    .tool, .content {
+
+    .hero, .tool, .content {
       background: white;
-      padding: 22px;
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 24px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      box-shadow: 0 3px 14px rgba(0,0,0,.05);
     }
+
+    h1 {
+      margin-top: 0;
+      font-size: 29px;
+      line-height: 1.3;
+    }
+
+    h2 { font-size: 22px; }
+
+    h3 { font-size: 17px; }
+
+    .muted {
+      color: #64748b;
+      font-size: 14px;
+    }
+
     label {
       display: block;
-      margin-top: 14px;
       font-weight: bold;
+      margin: 14px 0 6px;
     }
-    input {
+
+    input[type="number"] {
       width: 100%;
-      padding: 12px;
-      margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       font-size: 16px;
     }
-    .check {
+
+    .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 15px;
+      gap: 9px;
+      margin: 18px 0;
     }
-    .check input { width: auto; margin: 0; }
+
+    .checkbox-row label {
+      margin: 0;
+      font-weight: normal;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+
     button {
-      padding: 12px 18px;
-      margin: 12px 5px 8px 0;
       border: 0;
-      border-radius: 7px;
-      background: #1456c0;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary { background: #444; }
-    .result {
-      margin-top: 20px;
-      padding: 18px;
       border-radius: 8px;
-      background: #eef4ff;
-      display: none;
-    }
-    .numbers {
-      font-size: 25px;
+      padding: 12px 18px;
+      font-size: 15px;
       font-weight: bold;
-      color: #1456c0;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      margin: 5px 5px 5px 0;
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .result-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .result-heading {
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    #results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .number {
+      background: white;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 9px;
+      min-width: 55px;
+      padding: 12px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: bold;
       overflow-wrap: anywhere;
     }
-    .status { min-height: 24px; }
-    .error { color: #c62828; }
+
+    #status {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .error { color: #dc2626; }
+
+    .success { color: #15803d; }
+
+    .note {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
     footer {
       text-align: center;
-      padding: 25px 12px;
-      background: #e8edf5;
-      margin-top: 30px;
+      padding: 25px 15px;
+      color: #64748b;
+      font-size: 14px;
     }
-    footer a { color: #1456c0; text-decoration: none; }
-    @media(max-width:600px) {
-      main { padding: 12px; }
-      .tool, .content { padding: 16px; }
-      button { width: 100%; margin: 5px 0; }
+
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    @media(max-width: 600px) {
+      .hero, .tool, .content { padding: 18px; }
+      h1 { font-size: 24px; }
+      .settings { grid-template-columns: 1fr; }
     }
   </style>
 </head>
+
 <body>
 
 <header>
-  <h1><a href="index.html">EverydayTools</a></h1>
-  <p>Free online tools for everyday tasks</p>
+  <div class="header-inner">
+    <a class="brand" href="index.html">EverydayTools</a>
+    <a href="index.html">All Tools</a>
+  </div>
 </header>
 
 <main>
+
+  <section class="hero">
+    <h1>Random Number Generator</h1>
+    <p>Generate random numbers within any range. Choose how many numbers you need and optionally prevent duplicate results.</p>
+    <p class="muted">Free online tool · No registration · Works on mobile and desktop</p>
+  </section>
+
   <section class="tool">
-    <h2>Random Number Generator</h2>
-    <p>Choose your number range and generate one or more random numbers instantly.</p>
+    <h2>Generate Random Numbers</h2>
 
-    <label for="minimum">Minimum Number</label>
-    <input type="number" id="minimum" value="1" step="1">
+    <div class="settings">
+      <div>
+        <label for="minimum">Minimum number</label>
+        <input type="number" id="minimum" value="1" step="1">
+      </div>
 
-    <label for="maximum">Maximum Number</label>
-    <input type="number" id="maximum" value="100" step="1">
-
-    <label for="count">How Many Numbers?</label>
-    <input type="number" id="count" value="1" min="1" max="1000" step="1">
-
-    <label class="check">
-      <input type="checkbox" id="unique">
-      Do not allow duplicate numbers
-    </label>
-
-    <button onclick="generateNumbers()">Generate Numbers</button>
-    <button class="secondary" onclick="clearResult()">Clear Results</button>
-
-    <div class="result" id="resultBox" aria-live="polite">
-      <h3>Your Random Numbers</h3>
-      <div class="numbers" id="numbers"></div>
-      <p id="summary"></p>
-      <button onclick="copyNumbers()">Copy Numbers</button>
+      <div>
+        <label for="maximum">Maximum number</label>
+        <input type="number" id="maximum" value="100" step="1">
+      </div>
     </div>
 
-    <p id="status" class="status" aria-live="polite"></p>
+    <label for="quantity">How many numbers?</label>
+    <input type="number" id="quantity" value="1" min="1" max="1000" step="1">
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="unique">
+      <label for="unique">Do not allow duplicate numbers</label>
+    </div>
+
+    <button id="generateBtn" type="button">Generate Numbers</button>
+    <button id="clearBtn" type="button" class="secondary">Clear</button>
+
+    <div class="result-box" aria-live="polite">
+      <div class="result-heading">Your Random Numbers</div>
+      <div id="results">
+        <span class="muted">Your results will appear here.</span>
+      </div>
+    </div>
+
+    <button id="copyBtn" type="button" class="secondary" disabled>Copy Results</button>
+
+    <div id="status" role="status"></div>
   </section>
 
   <section class="content">
-    <h2>What Is a Random Number Generator?</h2>
-    <p>A random number generator creates numbers within a selected range. It can be useful for games, classroom activities, giveaways, simple selections, and everyday tasks.</p>
+    <h2>How to Use the Random Number Generator</h2>
 
-    <h2>How to Use This Tool</h2>
     <ol>
-      <li>Enter the minimum number.</li>
+      <li>Enter the minimum number in your range.</li>
       <li>Enter the maximum number.</li>
-      <li>Choose how many numbers you want.</li>
-      <li>Enable the no-duplicates option if needed.</li>
-      <li>Click Generate Numbers.</li>
+      <li>Choose how many random numbers you want.</li>
+      <li>Enable the no-duplicates option if you need unique results.</li>
+      <li>Tap Generate Numbers to see your results.</li>
+      <li>Use Copy Results to copy the numbers.</li>
     </ol>
+
+    <h2>Features of This Random Number Generator</h2>
+
+    <ul>
+      <li>Generate numbers between a custom minimum and maximum.</li>
+      <li>Generate between 1 and 1,000 numbers at a time.</li>
+      <li>Optionally generate unique numbers without repetition.</li>
+      <li>Copy generated results with one tap.</li>
+      <li>Works directly in your browser.</li>
+      <li>Free to use without registration.</li>
+    </ul>
+
+    <h2>Example</h2>
+
+    <p>Suppose you enter a minimum of 1, a maximum of 100 and a quantity of 5. The tool generates five random integers within that range.</p>
+
+    <p>If you enable the no-duplicates option, all five results will be different.</p>
+
+    <h2>Where Can You Use Random Numbers?</h2>
+
+    <ul>
+      <li>Picking a random winner for a small giveaway.</li>
+      <li>Choosing a number for a classroom activity.</li>
+      <li>Creating random practice questions.</li>
+      <li>Playing games that require random numbers.</li>
+      <li>Generating sample numbers for testing.</li>
+    </ul>
 
     <h2>Frequently Asked Questions</h2>
 
-    <h3>Is this random number generator free?</h3>
-    <p>Yes. You can generate random numbers without registration or payment.</p>
+    <h3>1. Is this random number generator free?</h3>
+    <p>Yes. It is free to use, and no registration is required.</p>
 
-    <h3>Can I generate multiple random numbers?</h3>
-    <p>Yes. You can generate up to 1,000 numbers in one request, depending on the selected range.</p>
+    <h3>2. Can I generate multiple random numbers?</h3>
+    <p>Yes. You can generate between 1 and 1,000 numbers in one request.</p>
 
-    <h3>Can I prevent duplicate numbers?</h3>
-    <p>Yes. Enable the no-duplicates option to ensure each generated number is different.</p>
+    <h3>3. Can I avoid duplicate numbers?</h3>
+    <p>Yes. Select the no-duplicates option to make sure every generated number is unique.</p>
 
-    <h3>Are the numbers generated randomly?</h3>
-    <p>This tool uses your browser's cryptographic random number generator when available, with a standard random fallback.</p>
+    <h3>4. Are the minimum and maximum numbers included?</h3>
+    <p>Yes. Both the minimum and maximum values are included in the possible results.</p>
 
-    <h3>Can I use this for security-sensitive lottery drawings?</h3>
-    <p>This is a general-purpose utility. For regulated lotteries, official prize drawings, or audited selection processes, use an approved and independently verifiable system.</p>
+    <h3>5. Are negative numbers supported?</h3>
+    <p>Yes. You can enter negative integers as the minimum or maximum value.</p>
+
+    <h3>6. Are the results generated on my device?</h3>
+    <p>Yes. Number generation happens in your browser. Your entered range is not sent to our server.</p>
+
+    <h3>7. Is this suitable for official lotteries or security purposes?</h3>
+    <p>This tool is intended for everyday random selection and general use. Do not use it as a certified lottery drawing system or a substitute for a formally audited random selection process.</p>
   </section>
+
 </main>
 
 <footer>
-  <p>© 2026 EverydayTools. Free tools for everyone.</p>
-  <p>Simple tools to make everyday tasks easier.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="index.html">Home</a>
-  </p>
+  <p>© 2026 EverydayTools. Free tools for everyday use.</p>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="contact.html">Contact</a>
 </footer>
 
 <script>
-  function secureRandomInt(min, max) {
-    const range = max - min + 1;
+  const minimumInput = document.getElementById("minimum");
+  const maximumInput = document.getElementById("maximum");
+  const quantityInput = document.getElementById("quantity");
+  const uniqueInput = document.getElementById("unique");
+  const resultsBox = document.getElementById("results");
+  const statusBox = document.getElementById("status");
+  const copyBtn = document.getElementById("copyBtn");
+
+  let generatedNumbers = [];
+
+  function randomBelow(limit) {
+    if (limit <= 0 || !Number.isSafeInteger(limit)) {
+      throw new Error("Invalid random number range.");
+    }
 
     if (window.crypto && window.crypto.getRandomValues) {
-      const maxUint = 4294967296;
-      const limit = Math.floor(maxUint / range) * range;
+      const range = 4294967296;
+      const cutoff = Math.floor(range / limit) * limit;
       const array = new Uint32Array(1);
+
       let value;
 
       do {
         window.crypto.getRandomValues(array);
         value = array[0];
-      } while (value >= limit);
+      } while (value >= cutoff);
 
-      return min + (value % range);
+      return value % limit;
     }
 
-    return min + Math.floor(Math.random() * range);
+    return Math.floor(Math.random() * limit);
+  }
+
+  function randomInteger(min, max) {
+    const range = max - min + 1;
+    return min + randomBelow(range);
   }
 
   function generateNumbers() {
-    const min = Number(document.getElementById("minimum").value);
-    const max = Number(document.getElementById("maximum").value);
-    const count = Number(document.getElementById("count").value);
-    const unique = document.getElementById("unique").checked;
-    const status = document.getElementById("status");
-    const resultBox = document.getElementById("resultBox");
+    const min = Number(minimumInput.value);
+    const max = Number(maximumInput.value);
+    const quantity = Number(quantityInput.value);
+    const unique = uniqueInput.checked;
 
-    status.textContent = "";
-    status.className = "status";
-    resultBox.style.display = "none";
+    statusBox.textContent = "";
+    statusBox.className = "";
 
-    if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max)) {
-      status.textContent = "Please enter valid whole numbers.";
-      status.className = "status error";
+    if (
+      minimumInput.value.trim() === "" ||
+      maximumInput.value.trim() === "" ||
+      !Number.isSafeInteger(min) ||
+      !Number.isSafeInteger(max)
+    ) {
+      statusBox.textContent = "Please enter valid whole numbers for the minimum and maximum.";
+      statusBox.className = "error";
       return;
     }
 
     if (min > max) {
-      status.textContent = "Minimum number cannot be greater than maximum.";
-      status.className = "status error";
+      statusBox.textContent = "Minimum number cannot be greater than maximum number.";
+      statusBox.className = "error";
       return;
     }
 
-    if (!Number.isSafeInteger(count) || count < 1 || count > 1000) {
-      status.textContent = "Please enter a count between 1 and 1,000.";
-      status.className = "status error";
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 1000) {
+      statusBox.textContent = "Enter a quantity between 1 and 1,000.";
+      statusBox.className = "error";
       return;
     }
 
     const range = max - min + 1;
 
-    if (!Number.isSafeInteger(range) || range < 1) {
-      status.textContent = "The selected range is too large.";
-      status.className = "status error";
+    if (!Number.isSafeInteger(range) || range <= 0) {
+      statusBox.textContent = "The selected range is too large. Please choose a smaller range.";
+      statusBox.className = "error";
       return;
     }
 
-    if (unique && count > range) {
-      status.textContent = "You cannot generate more unique numbers than the available range.";
-      status.className = "status error";
+    if (unique && quantity > range) {
+      statusBox.textContent = "There are not enough unique numbers in this range. Increase the range or reduce the quantity.";
+      statusBox.className = "error";
       return;
     }
 
-    const results = [];
+    try {
+      generatedNumbers = [];
 
-    if (unique) {
-      const pool = [];
-      for (let i = min; i <= max; i++) {
-        pool.push(i);
+      if (unique) {
+        const pool = [];
+
+        for (let i = min; i <= max; i++) {
+          pool.push(i);
+        }
+
+        for (let i = 0; i < quantity; i++) {
+          const index = i + randomBelow(pool.length - i);
+          [pool[i], pool[index]] = [pool[index], pool[i]];
+          generatedNumbers.push(pool[i]);
+        }
+      } else {
+        for (let i = 0; i < quantity; i++) {
+          generatedNumbers.push(randomInteger(min, max));
+        }
       }
 
-      for (let i = 0; i < count; i++) {
-        const index = secureRandomInt(0, pool.length - 1);
-        results.push(pool[index]);
-        pool.splice(index, 1);
-      }
-    } else {
-      for (let i = 0; i < count; i++) {
-        results.push(secureRandomInt(min, max));
-      }
+      resultsBox.innerHTML = "";
+
+      generatedNumbers.forEach(number => {
+        const item = document.createElement("div");
+        item.className = "number";
+        item.textContent = number;
+        resultsBox.appendChild(item);
+      });
+
+      copyBtn.disabled = false;
+
+      statusBox.textContent = "Generated " + quantity + " random number(s) successfully.";
+      statusBox.className = "success";
+
+    } catch (error) {
+      generatedNumbers = [];
+      resultsBox.textContent = "Unable to generate numbers.";
+      copyBtn.disabled = true;
+      statusBox.textContent = "Something went wrong. Please try again.";
+      statusBox.className = "error";
     }
-
-    document.getElementById("numbers").textContent = results.join(", ");
-    document.getElementById("summary").textContent =
-      "Generated " + count + " number(s) between " + min + " and " + max + ".";
-
-    resultBox.style.display = "block";
   }
 
-  async function copyNumbers() {
-    const text = document.getElementById("numbers").textContent;
-    const status = document.getElementById("status");
+  document.getElementById("generateBtn").addEventListener("click", generateNumbers);
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    minimumInput.value = "1";
+    maximumInput.value = "100";
+    quantityInput.value = "1";
+    uniqueInput.checked = false;
+    generatedNumbers = [];
+
+    resultsBox.innerHTML = '<span class="muted">Your results will appear here.</span>';
+    statusBox.textContent = "";
+    copyBtn.disabled = true;
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    if (generatedNumbers.length === 0) return;
+
+    const text = generatedNumbers.join(", ");
 
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = "Numbers copied successfully!";
-      status.className = "status";
+      statusBox.textContent = "Results copied to clipboard.";
+      statusBox.className = "success";
     } catch (error) {
-      status.textContent = "Copy is unavailable in this browser. Please select the results manually.";
-      status.className = "status error";
+      statusBox.textContent = "Clipboard access is unavailable in this browser. Please select and copy the results manually.";
+      statusBox.className = "error";
     }
-  }
-
-  function clearResult() {
-    document.getElementById("resultBox").style.display = "none";
-    document.getElementById("status").textContent = "";
-  }
+  });
 </script>
 
 </body>
