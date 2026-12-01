@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free Character Counter - Count Characters Online | EverydayTools</title>
+<meta name="description" content="Count characters, letters, numbers, spaces, words and lines instantly with our free online Character Counter.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/character-counter.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:900px;margin:35px auto;padding:20px}
+.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#526174}
+textarea{width:100%;min-height:230px;padding:15px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;line-height:1.6;resize:vertical;font-family:Arial,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{background:#eef3ff;padding:17px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#2147a5;margin-bottom:5px}
+.stat span{font-size:13px;color:#526174}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;cursor:pointer;margin-top:15px;margin-right:8px}
+.secondary{background:#64748b}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:550px){main{padding:12px}h1{font-size:25px}.card,section{padding:19px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools Character Counter",
+ "url":"https://agupta732-cyber.github.io/everydaytools/character-counter.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "description":"Free online character counter for counting characters, letters, numbers, spaces and words."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free Online Character Counter</h1>
+
+<p>Count characters, letters, numbers, spaces and words instantly. Type or paste your text below to see live results.</p>
+
+<label for="textInput"><strong>Enter or paste your text</strong></label>
+<textarea id="textInput" placeholder="Start typing or paste your text here..." oninput="countCharacters()"></textarea>
+
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span>Total Characters</span></div>
+<div class="stat"><strong id="withoutSpaces">0</strong><span>Characters Without Spaces</span></div>
+<div class="stat"><strong id="words">0</strong><span>Words</span></div>
+<div class="stat"><strong id="letters">0</strong><span>Letters</span></div>
+<div class="stat"><strong id="numbers">0</strong><span>Numbers</span></div>
+<div class="stat"><strong id="spaces">0</strong><span>Whitespace Characters</span></div>
+<div class="stat"><strong id="lines">0</strong><span>Lines</span></div>
+</div>
+
+<button onclick="copyText()">Copy Text</button>
+<button class="secondary" onclick="clearText()">Clear Text</button>
+<p id="message" aria-live="polite"></p>
+</div>
+
+<section>
+<h2>How to Use the Character Counter</h2>
+<ol>
+<li>Type or paste your text into the text box.</li>
+<li>View the character count and other statistics instantly.</li>
+<li>Check letters, numbers, words, spaces and lines.</li>
+<li>Copy your text or clear the box when finished.</li>
+</ol>
+</section>
+
+<section>
+<h2>What Does This Character Counter Measure?</h2>
+
+<h3>Total Characters</h3>
+<p>Counts every Unicode character in your text, including letters, numbers, punctuation, spaces and line breaks.</p>
+
+<h3>Characters Without Spaces</h3>
+<p>Counts all characters after removing whitespace such as spaces, tabs and line breaks.</p>
+
+<h3>Word Count</h3>
+<p>Counts groups of text separated by whitespace.</p>
+
+<h3>Letters and Numbers</h3>
+<p>Shows the number of Unicode letters and decimal digits in your text.</p>
+
+<h3>Whitespace Characters</h3>
+<p>Counts spaces, tabs and line breaks.</p>
+
+<h3>Line Count</h3>
+<p>Counts the number of lines in your text, including empty lines.</p>
+</section>
+
+<section>
+<h2>Who Can Use This Character Counter?</h2>
+<p>This free tool is useful for students, writers, bloggers, social media managers, content creators and professionals.</p>
+<p>Use it to check character limits for social media posts, messages, essays, website descriptions, titles and other written content.</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this Character Counter free?</h3>
+<p>Yes. You can use it for free without registration.</p>
+
+<h3>Does it count spaces?</h3>
+<p>Yes. It displays total characters and a separate count without whitespace.</p>
+
+<h3>Does it work while typing?</h3>
+<p>Yes. All statistics update automatically as you type or paste text.</p>
+
+<h3>Does it count emojis?</h3>
+<p>It counts Unicode code points. Some emojis made from multiple code points may count as more than one character.</p>
+
+<h3>Is my text uploaded to a server?</h3>
+<p>No. The character counting feature processes your text directly in your browser.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> to explore free calculators, converters and productivity tools.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+function countCharacters(){
+const text=document.getElementById("textInput").value;
+const chars=Array.from(text);
+
+const total=chars.length;
+const withoutSpaces=Array.from(text.replace(/\s/gu,"")).length;
+const words=text.trim()===""?0:text.trim().split(/\s+/u).length;
+const letters=(text.match(/\p{L}/gu)||[]).length;
+const numbers=(text.match(/\p{Nd}/gu)||[]).length;
+const spaces=(text.match(/\s/gu)||[]).length;
+const lines=text.length===0?0:text.split(/\r\n|\r|\n/).length;
+
+const format=n=>n.toLocaleString("en-IN");
+
+document.getElementById("total").textContent=format(total);
+document.getElementById("withoutSpaces").textContent=format(withoutSpaces);
+document.getElementById("words").textContent=format(words);
+document.getElementById("letters").textContent=format(letters);
+document.getElementById("numbers").textContent=format(numbers);
+document.getElementById("spaces").textContent=format(spaces);
+document.getElementById("lines").textContent=format(lines);
+}
+
+async function copyText(){
+const text=document.getElementById("textInput").value;
+const message=document.getElementById("message");
+
+if(!text){
+message.textContent="There is no text to copy.";
+return;
+}
+
+try{
+await navigator.clipboard.writeText(text);
+message.textContent="Text copied successfully!";
+}catch(error){
+message.textContent="Copy was blocked by your browser. Please select and copy manually.";
+}
+}
+
+function clearText(){
+document.getElementById("textInput").value="";
+document.getElementById("message").textContent="";
+countCharacters();
+}
+
+countCharacters();
+</script>
+
+</body>
+</html>
