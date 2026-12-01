@@ -1,175 +1,267 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Free Discount Calculator - Calculate Sale Price & Savings | EverydayTools</title>
-<meta name="description" content="Calculate discounts, savings and final sale prices instantly with our free online Discount Calculator. Find out how much you save during a sale.">
+<title>Free Discount Calculator – Calculate Sale Price & Savings</title>
+<meta name="description" content="Calculate discounts and sale prices instantly with our free discount calculator. Find your final price, discount amount and savings for shopping.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/discount-calculator.html">
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
-header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
-.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
-.logo span{color:#17243b}
-main{max-width:850px;margin:35px auto;padding:20px}
-.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
-h1{font-size:30px;margin-top:0}
-p{line-height:1.7;color:#526174}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
-button{background:#315bea;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;cursor:pointer;margin-top:18px}
-button:hover{background:#2347c5}
-.result{display:none;background:#eef3ff;padding:20px;border-radius:10px;margin-top:20px;line-height:1.9}
-.result h2{color:#2147a5}
-.result strong{color:#173b9c}
-a{color:#315bea}
-footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
-@media(max-width:550px){main{padding:12px}h1{font-size:25px}.card,section{padding:19px}}
-</style>
-
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"EverydayTools Discount Calculator",
- "url":"https://agupta732-cyber.github.io/everydaytools/discount-calculator.html",
- "applicationCategory":"UtilitiesApplication",
- "operatingSystem":"Any",
- "description":"Free online calculator to calculate discounts, savings and final sale prices."
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Free Online Discount Calculator",
+  "url":"https://agupta732-cyber.github.io/everydaytools/discount-calculator.html",
+  "description":"Calculate discounted prices, discount amounts and shopping savings.",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }
 </script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.7}
+header{background:#1456c0;color:white;text-align:center;padding:22px 15px}
+header a{color:white;text-decoration:none}
+main{max-width:900px;margin:25px auto;padding:16px}
+.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:22px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+label{display:block;font-weight:bold;margin:14px 0 5px}
+input,select{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:7px;font-size:16px;background:white}
+button{background:#1456c0;color:white;border:0;border-radius:7px;padding:13px 24px;font-size:16px;cursor:pointer;margin-top:18px}
+button:hover{background:#0e4195}
+.result{display:none;margin-top:22px;background:#edf4ff;padding:20px;border-radius:10px}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.result-item{background:white;padding:14px;border-radius:8px}
+.result-item span{display:block;color:#555;font-size:14px}
+.result-item strong{font-size:23px;color:#1456c0;overflow-wrap:anywhere}
+.error{color:#b3261e;margin-top:12px}
+.content h2{color:#1456c0;margin-top:28px}
+.content h2:first-child{margin-top:0}
+.content h3{margin-top:22px}
+.example{background:#f1f5ff;border-left:4px solid #1456c0;padding:12px 16px;margin:15px 0;border-radius:5px}
+footer{text-align:center;padding:25px 12px;background:#e8edf5;margin-top:30px}
+footer a{color:#1456c0;text-decoration:none}
+@media(max-width:600px){main{padding:12px}.tool,.content{padding:17px}.result-item strong{font-size:19px}}
+</style>
 </head>
 
 <body>
 
 <header>
-<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+<h1><a href="index.html">EverydayTools</a></h1>
+<p>Free online tools for everyday tasks</p>
 </header>
 
 <main>
 
-<div class="card">
-<h1>Free Online Discount Calculator</h1>
-
-<p>Find out how much money you save during a sale. Enter the original price and discount percentage to calculate your discount amount and final price instantly.</p>
+<section class="tool">
+<h2>Free Online Discount Calculator</h2>
+<p>Enter the original price and discount percentage to calculate your savings and final sale price.</p>
 
 <label for="price">Original Price</label>
-<input id="price" type="number" min="0" step="any" placeholder="Example: 2000">
+<input type="number" id="price" placeholder="Example: 2000" min="0" step="any">
 
 <label for="discount">Discount Percentage (%)</label>
-<input id="discount" type="number" min="0" max="100" step="any" placeholder="Example: 25">
+<input type="number" id="discount" placeholder="Example: 25" min="0" max="100" step="any">
+
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="₹">Indian Rupee (₹)</option>
+<option value="$">US Dollar ($)</option>
+<option value="€">Euro (€)</option>
+<option value="£">British Pound (£)</option>
+<option value="¥">Japanese Yen (¥)</option>
+</select>
 
 <button onclick="calculateDiscount()">Calculate Discount</button>
 
+<p id="error" class="error" aria-live="polite"></p>
+
 <div class="result" id="result" aria-live="polite">
-<h2>Your Discount Results</h2>
-<div id="answer"></div>
-</div>
+<h3>Your Discount Result</h3>
+
+<div class="result-grid">
+<div class="result-item">
+<span>Original Price</span>
+<strong id="original"></strong>
 </div>
 
-<section>
-<h2>How to Use the Discount Calculator</h2>
+<div class="result-item">
+<span>You Save</span>
+<strong id="saving"></strong>
+</div>
+
+<div class="result-item">
+<span>Discount</span>
+<strong id="rate"></strong>
+</div>
+
+<div class="result-item">
+<span>Final Price</span>
+<strong id="final"></strong>
+</div>
+</div>
+</div>
+</section>
+
+<section class="content">
+
+<h2>What Is a Discount Calculator?</h2>
+
+<p>A discount calculator is an online tool that helps you find the amount saved when a product or service is offered at a reduced price. Enter the original price and discount percentage to calculate the discount amount and final price.</p>
+
+<p>This free discount calculator is useful when shopping online, comparing sale prices, checking store offers or planning your budget.</p>
+
+<h2>How to Use This Discount Calculator</h2>
+
 <ol>
 <li>Enter the original price of the product.</li>
 <li>Enter the discount percentage offered by the seller.</li>
+<li>Select your preferred currency symbol.</li>
 <li>Click Calculate Discount.</li>
-<li>See your discount amount, savings and final price.</li>
+<li>View the discount amount, savings and final price.</li>
 </ol>
-</section>
 
-<section>
-<h2>Discount Calculation Formula</h2>
-<p>You can calculate a discount using this simple formula:</p>
+<h2>How Is a Discount Calculated?</h2>
 
-<p><strong>Discount Amount = Original Price × Discount Percentage ÷ 100</strong></p>
+<p>A discount is the amount subtracted from the original price. The discount percentage tells you how much of the original price is reduced.</p>
 
-<p><strong>Final Price = Original Price − Discount Amount</strong></p>
+<h3>Discount Amount Formula</h3>
+<div class="example">
+<strong>Discount Amount = Original Price × Discount Percentage ÷ 100</strong>
+</div>
 
-<h3>Example</h3>
-<p>If a product costs ₹2,000 and has a 25% discount:</p>
+<h3>Final Sale Price Formula</h3>
+<div class="example">
+<strong>Final Price = Original Price − Discount Amount</strong>
+</div>
+
+<h2>Discount Calculation Example</h2>
+
+<p>Suppose a pair of shoes costs ₹2,000 and the shop offers a 25% discount.</p>
+
+<div class="example">
+Original price = ₹2,000<br>
+Discount = 25%<br>
+Discount amount = ₹2,000 × 25 ÷ 100 = ₹500<br>
+Final price = ₹2,000 − ₹500 = ₹1,500
+</div>
+
+<p>You save ₹500 and pay ₹1,500 before any additional charges.</p>
+
+<h2>Common Discount Percentages</h2>
+
 <ul>
-<li>Original price: ₹2,000</li>
-<li>Discount: 25%</li>
-<li>Money saved: ₹500</li>
-<li>Final price: ₹1,500</li>
+<li><strong>10% discount:</strong> Save ₹10 for every ₹100 of original price.</li>
+<li><strong>20% discount:</strong> Save ₹20 for every ₹100 of original price.</li>
+<li><strong>25% discount:</strong> Save ₹25 for every ₹100 of original price.</li>
+<li><strong>30% discount:</strong> Save ₹30 for every ₹100 of original price.</li>
+<li><strong>50% discount:</strong> Save half of the original price.</li>
 </ul>
-</section>
 
-<section>
-<h2>Why Use an Online Discount Calculator?</h2>
-<p>Shopping discounts can sometimes be confusing. This free calculator helps you understand the actual sale price before buying a product.</p>
-<p>Use it for clothing, electronics, groceries, furniture, online shopping, seasonal sales and other purchases.</p>
-</section>
+<h2>How to Compare Two Discount Offers</h2>
 
-<section>
+<p>When comparing shopping offers, calculate the final price of each product rather than looking only at the advertised discount percentage. A larger percentage discount does not always mean a lower final price.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+Product A: ₹1,000 with 20% off = ₹800<br>
+Product B: ₹1,200 with 30% off = ₹840<br><br>
+Product A has the lower final price, even though Product B has a bigger discount percentage.
+</div>
+
+<h2>Important Things to Remember</h2>
+
+<ul>
+<li>Check whether the discount applies to the full original price.</li>
+<li>Check delivery charges and other additional fees separately.</li>
+<li>Read the seller's offer conditions.</li>
+<li>Compare final prices before purchasing.</li>
+<li>Check whether taxes are already included in the displayed price.</li>
+</ul>
+
+<p>This calculator calculates a simple percentage discount. It does not automatically add taxes, shipping charges or other fees.</p>
+
 <h2>Frequently Asked Questions</h2>
+
+<h3>Is this discount calculator free?</h3>
+<p>Yes. You can use this calculator free of charge without registration.</p>
 
 <h3>How do I calculate a 20% discount?</h3>
 <p>Multiply the original price by 20 and divide by 100. Subtract the result from the original price to find the final price.</p>
 
-<h3>What is the final price after a 25% discount on ₹2,000?</h3>
-<p>The discount is ₹500, so the final price is ₹1,500.</p>
+<h3>What is the discount on ₹1,000 at 10%?</h3>
+<p>The discount amount is ₹100, so the final price is ₹900.</p>
 
 <h3>Can I calculate a 50% discount?</h3>
-<p>Yes. Enter 50 in the discount percentage field to calculate the savings and final price.</p>
+<p>Yes. Enter 50 in the discount percentage field to calculate half of the original price as savings.</p>
 
-<h3>Is this Discount Calculator free?</h3>
-<p>Yes. It is free to use and does not require registration.</p>
+<h3>Can I use this calculator for different currencies?</h3>
+<p>Yes. You can select the displayed currency symbol from the available options. The calculator does not perform currency conversion.</p>
 
-<h3>Does this calculator include GST?</h3>
-<p>No. This calculator calculates discounts based on the price you enter. It does not separately add or remove GST.</p>
+<h3>Does the calculator include GST or other taxes?</h3>
+<p>No. It calculates the percentage discount only. Taxes and additional charges must be calculated separately.</p>
+
+<h3>Can I use the calculator on my phone?</h3>
+<p>Yes. The calculator works on mobile phones, tablets and desktop computers.</p>
+
 </section>
-
-<section>
-<h2>Explore More Free Tools</h2>
-<p>Visit <a href="index.html">EverydayTools</a> to explore free calculators, converters and productivity tools.</p>
-</section>
-
 </main>
 
 <footer>
 <p>© 2026 EverydayTools. Free tools for everyone.</p>
-<a href="index.html">Home</a> |
+<p>Simple tools to make everyday tasks easier.</p>
+<p>
 <a href="about.html">About Us</a> |
 <a href="privacy.html">Privacy Policy</a> |
-<a href="contact.html">Contact Us</a>
+<a href="contact.html">Contact Us</a> |
+<a href="index.html">Home</a>
+</p>
 </footer>
 
 <script>
 function calculateDiscount(){
-const priceInput=document.getElementById("price").value;
-const discountInput=document.getElementById("discount").value;
+  const priceInput=document.getElementById("price");
+  const discountInput=document.getElementById("discount");
+  const price=Number(priceInput.value);
+  const discount=Number(discountInput.value);
+  const currency=document.getElementById("currency").value;
+  const error=document.getElementById("error");
+  const result=document.getElementById("result");
 
-if(priceInput===""||discountInput===""){
-alert("Please enter both the original price and discount percentage.");
-return;
-}
+  error.textContent="";
+  result.style.display="none";
 
-const price=Number(priceInput);
-const discount=Number(discountInput);
+  if(priceInput.value.trim()===""||discountInput.value.trim()===""){
+    error.textContent="Please enter both the original price and discount percentage.";
+    return;
+  }
 
-if(!Number.isFinite(price)||!Number.isFinite(discount)||price<0||discount<0||discount>100){
-alert("Enter a valid price and a discount between 0 and 100.");
-return;
-}
+  if(!Number.isFinite(price)||!Number.isFinite(discount)||price<0||discount<0||discount>100){
+    error.textContent="Enter a valid price and a discount between 0 and 100%.";
+    return;
+  }
 
-const saved=price*discount/100;
-const finalPrice=price-saved;
+  const savings=price*discount/100;
+  const finalPrice=price-savings;
 
-const format=n=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
+  function money(value){
+    return currency+value.toLocaleString("en-IN",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    });
+  }
 
-document.getElementById("answer").innerHTML=
-"Original Price: <strong>"+format(price)+"</strong><br>"+
-"Discount: <strong>"+discount+"%</strong><br>"+
-"Money Saved: <strong>"+format(saved)+"</strong><br>"+
-"Final Price: <strong>"+format(finalPrice)+"</strong>";
+  document.getElementById("original").textContent=money(price);
+  document.getElementById("saving").textContent=money(savings);
+  document.getElementById("rate").textContent=discount+"%";
+  document.getElementById("final").textContent=money(finalPrice);
 
-document.getElementById("result").style.display="block";
+  result.style.display="block";
 }
 </script>
 
