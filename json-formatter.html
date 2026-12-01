@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Formatter & Validator - Free Online Tool | EverydayTools</title>
+  <meta name="description" content="Format, beautify, and validate JSON online for free. Fix JSON indentation, check syntax errors, and copy or download formatted JSON instantly.">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/json-formatter.html">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JSON Formatter and Validator",
+    "url": "https://agupta732-cyber.github.io/everydaytools/json-formatter.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #1456c0;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+    header a { color: white; text-decoration: none; }
+    main {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .tool, .content {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: monospace;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    button {
+      padding: 12px 18px;
+      margin: 8px 5px 8px 0;
+      border: 0;
+      border-radius: 7px;
+      background: #1456c0;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary { background: #444; }
+    button:hover { opacity: .9; }
+    select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      margin: 5px 0 10px;
+    }
+    .status { min-height: 24px; font-weight: bold; }
+    .success { color: #16803c; }
+    .error { color: #c62828; }
+    footer {
+      text-align: center;
+      padding: 25px 12px;
+      background: #e8edf5;
+      margin-top: 30px;
+    }
+    footer a { color: #1456c0; text-decoration: none; }
+    @media(max-width:600px) {
+      main { padding: 12px; }
+      .tool, .content { padding: 16px; }
+      button { width: 100%; margin: 5px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><a href="index.html">EverydayTools</a></h1>
+  <p>Free online tools for everyday tasks</p>
+</header>
+
+<main>
+  <section class="tool">
+    <h2>JSON Formatter & Validator</h2>
+    <p>Paste your JSON data below to format it neatly or check whether it contains valid JSON syntax.</p>
+
+    <label for="indent"><strong>Indentation:</strong></label><br>
+    <select id="indent">
+      <option value="2">2 spaces</option>
+      <option value="4">4 spaces</option>
+      <option value="tab">Tab</option>
+    </select>
+
+    <h3>Input JSON</h3>
+    <textarea id="inputJson" spellcheck="false" placeholder='Paste JSON here, for example: {"name":"John","age":25}'></textarea>
+
+    <button onclick="formatJSON()">Format JSON</button>
+    <button onclick="minifyJSON()">Minify JSON</button>
+    <button class="secondary" onclick="validateJSON()">Validate JSON</button>
+    <button class="secondary" onclick="loadExample()">Load Example</button>
+    <button class="secondary" onclick="clearAll()">Clear</button>
+
+    <h3>Formatted Result</h3>
+    <textarea id="outputJson" spellcheck="false" placeholder="Your formatted JSON will appear here..." readonly></textarea>
+
+    <button onclick="copyResult()">Copy Result</button>
+    <button onclick="downloadResult()">Download JSON</button>
+
+    <p id="status" class="status" aria-live="polite"></p>
+  </section>
+
+  <section class="content">
+    <h2>What Is a JSON Formatter?</h2>
+    <p>A JSON formatter organizes JSON data with proper indentation and line breaks, making it easier to read, understand, and debug.</p>
+
+    <h2>What Is JSON Validation?</h2>
+    <p>JSON validation checks whether your data follows the correct JSON syntax. It helps identify problems such as missing commas, incorrect quotation marks, and invalid brackets.</p>
+
+    <h2>How to Use This JSON Tool</h2>
+    <ol>
+      <li>Paste your JSON data into the input box.</li>
+      <li>Choose your preferred indentation.</li>
+      <li>Click Format JSON to make it readable.</li>
+      <li>Click Minify JSON to remove unnecessary whitespace.</li>
+      <li>Copy or download your result.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is this JSON formatter free?</h3>
+    <p>Yes. EverydayTools provides this JSON formatter and validator free of charge.</p>
+
+    <h3>What does minifying JSON mean?</h3>
+    <p>Minifying JSON removes unnecessary spaces and line breaks while preserving the data structure.</p>
+
+    <h3>Does this tool upload my JSON data?</h3>
+    <p>No. JSON formatting and validation are performed directly in your browser. This tool does not send your JSON input to our server.</p>
+
+    <h3>Can this tool fix invalid JSON automatically?</h3>
+    <p>The tool identifies invalid JSON syntax but does not automatically repair every error. Check the error message and correct the input before formatting again.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 EverydayTools. Free tools for everyone.</p>
+  <p>Simple tools to make everyday tasks easier.</p>
+  <p>
+    <a href="about.html">About Us</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="index.html">Home</a>
+  </p>
+</footer>
+
+<script>
+  function getIndent() {
+    const value = document.getElementById("indent").value;
+    return value === "tab" ? "\t" : Number(value);
+  }
+
+  function parseInput() {
+    const input = document.getElementById("inputJson").value.trim();
+    if (!input) throw new Error("Please enter JSON data first.");
+    return JSON.parse(input);
+  }
+
+  function showStatus(message, type) {
+    const status = document.getElementById("status");
+    status.textContent = message;
+    status.className = "status " + type;
+  }
+
+  function formatJSON() {
+    try {
+      const data = parseInput();
+      const result = JSON.stringify(data, null, getIndent());
+      document.getElementById("outputJson").value = result;
+      showStatus("Valid JSON! Formatting completed successfully.", "success");
+    } catch (error) {
+      showStatus("Error: " + error.message, "error");
+    }
+  }
+
+  function minifyJSON() {
+    try {
+      const data = parseInput();
+      document.getElementById("outputJson").value = JSON.stringify(data);
+      showStatus("JSON minified successfully.", "success");
+    } catch (error) {
+      showStatus("Error: " + error.message, "error");
+    }
+  }
+
+  function validateJSON() {
+    try {
+      parseInput();
+      showStatus("Success! Your JSON is valid.", "success");
+    } catch (error) {
+      showStatus("Invalid JSON: " + error.message, "error");
+    }
+  }
+
+  function loadExample() {
+    document.getElementById("inputJson").value =
+      '{"name":"EverydayTools","type":"Online Tools","free":true,"tools":["Calculator","JSON Formatter","URL Encoder"],"visitors":{"country":"India","active":true}}';
+    document.getElementById("outputJson").value = "";
+    showStatus("Example JSON loaded. Click Format JSON to continue.", "success");
+  }
+
+  function clearAll() {
+    document.getElementById("inputJson").value = "";
+    document.getElementById("outputJson").value = "";
+    showStatus("", "");
+  }
+
+  async function copyResult() {
+    const output = document.getElementById("outputJson").value;
+    if (!output) {
+      showStatus("There is no result to copy.", "error");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(output);
+      showStatus("Result copied to clipboard!", "success");
+    } catch (error) {
+      const field = document.getElementById("outputJson");
+      field.readOnly = false;
+      field.select();
+      document.execCommand("copy");
+      field.readOnly = true;
+      showStatus("Result copied!", "success");
+    }
+  }
+
+  function downloadResult() {
+    const output = document.getElementById("outputJson").value;
+    if (!output) {
+      showStatus("Please format or minify JSON first.", "error");
+      return;
+    }
+
+    const blob = new Blob([output], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "formatted.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    showStatus("JSON file download started.", "success");
+  }
+</script>
+
+</body>
+</html>
