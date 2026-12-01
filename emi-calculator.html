@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free Loan EMI Calculator - Home, Car & Personal Loan | EverydayTools</title>
+<meta name="description" content="Calculate your monthly loan EMI, total interest and repayment amount with our free EMI Calculator. Calculate home loan, car loan and personal loan EMI instantly.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/emi-calculator.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:900px;margin:35px auto;padding:20px}
+.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#526174}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;cursor:pointer;margin-top:18px}
+button:hover{background:#2347c5}
+.result{display:none;background:#eef3ff;padding:20px;border-radius:10px;margin-top:20px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.item{background:white;padding:15px;border-radius:9px;text-align:center}
+.item strong{display:block;font-size:21px;color:#315bea;overflow-wrap:anywhere}
+.item span{font-size:13px;color:#64748b}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{padding:12px;border-bottom:1px solid #dbe3ee;text-align:left}
+th{background:#f1f5f9}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:600px){
+main{padding:12px}
+h1{font-size:25px}
+.card,section{padding:19px}
+.summary{grid-template-columns:1fr}
+table{font-size:13px}
+}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools Loan EMI Calculator",
+ "url":"https://agupta732-cyber.github.io/everydaytools/emi-calculator.html",
+ "applicationCategory":"FinanceApplication",
+ "operatingSystem":"Any",
+ "description":"Free online loan EMI calculator for home, car and personal loans."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free Loan EMI Calculator</h1>
+
+<p>Calculate your monthly loan EMI, total interest payable and total repayment amount. Use this free calculator for home loans, car loans and personal loans.</p>
+
+<label for="loanType">Loan Type</label>
+<select id="loanType">
+<option>Home Loan</option>
+<option>Personal Loan</option>
+<option>Car Loan</option>
+<option>Other Loan</option>
+</select>
+
+<label for="amount">Loan Amount (₹)</label>
+<input type="number" id="amount" min="1" step="any" placeholder="Example: 1000000">
+
+<label for="rate">Annual Interest Rate (%)</label>
+<input type="number" id="rate" min="0" step="any" placeholder="Example: 8.5">
+
+<label for="years">Loan Duration (Years)</label>
+<input type="number" id="years" min="0" step="any" placeholder="Example: 20">
+
+<label for="months">Additional Months (Optional)</label>
+<input type="number" id="months" min="0" max="11" step="1" value="0">
+
+<button onclick="calculateEMI()">Calculate EMI</button>
+
+<div class="result" id="result" aria-live="polite">
+<h2>Your Loan Summary</h2>
+
+<div class="summary">
+<div class="item"><strong id="emi"></strong><span>Monthly EMI</span></div>
+<div class="item"><strong id="interest"></strong><span>Total Interest</span></div>
+<div class="item"><strong id="payment"></strong><span>Total Payment</span></div>
+</div>
+
+<table>
+<tr><th>Details</th><th>Amount</th></tr>
+<tr><td>Loan Amount</td><td id="principal"></td></tr>
+<tr><td>Loan Duration</td><td id="duration"></td></tr>
+<tr><td>Interest Rate</td><td id="interestRate"></td></tr>
+</table>
+
+<h3>Principal vs Interest</h3>
+<p id="breakdown"></p>
+</div>
+</div>
+
+<section>
+<h2>What Is EMI?</h2>
+<p>EMI stands for Equated Monthly Instalment. It is the fixed monthly payment a borrower makes towards repaying a loan. An EMI generally includes both principal and interest.</p>
+
+<h2>How Is Loan EMI Calculated?</h2>
+<p>The standard reducing-balance EMI formula is:</p>
+<p><strong>EMI = P × r × (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1)</strong></p>
+<p>Where:</p>
+<ul>
+<li>P = Loan principal amount</li>
+<li>r = Monthly interest rate (annual rate divided by 12 and 100)</li>
+<li>n = Total number of monthly instalments</li>
+</ul>
+<p>For a zero-interest loan, the EMI is simply the principal divided by the number of months.</p>
+</section>
+
+<section>
+<h2>How to Use This EMI Calculator</h2>
+<ol>
+<li>Select your loan type.</li>
+<li>Enter the loan amount.</li>
+<li>Enter the annual interest rate.</li>
+<li>Enter the loan duration in years and optional additional months.</li>
+<li>Click Calculate EMI to see your estimated monthly payment and total interest.</li>
+</ol>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this EMI Calculator free?</h3>
+<p>Yes. You can calculate your loan EMI for free without registration.</p>
+
+<h3>Can I calculate home loan EMI?</h3>
+<p>Yes. Enter your home loan amount, annual interest rate and repayment duration to estimate your EMI.</p>
+
+<h3>Does EMI include principal and interest?</h3>
+<p>Yes. A standard loan EMI includes a principal repayment component and an interest component.</p>
+
+<h3>Does a longer loan tenure reduce EMI?</h3>
+<p>Generally, a longer tenure reduces the monthly EMI but may increase the total interest paid over the loan period.</p>
+
+<h3>Are the results exact bank quotations?</h3>
+<p>No. This calculator provides estimates using a standard monthly reducing-balance calculation. Actual lender calculations may differ due to fees, rate changes, payment dates and loan terms.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> to use our free Age Calculator, GST Calculator and other online tools.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+function calculateEMI(){
+
+const amount=Number(document.getElementById("amount").value);
+const annualRate=Number(document.getElementById("rate").value);
+const years=Number(document.getElementById("years").value);
+const extraMonths=Number(document.getElementById("months").value);
+
+if(!Number.isFinite(amount)||amount<=0){
+ alert("Please enter a valid loan amount.");
+ return;
+}
+
+if(!Number.isFinite(annualRate)||annualRate<0){
+ alert("Please enter a valid annual interest rate.");
+ return;
+}
+
+if(!Number.isFinite(years)||years<0||!Number.isInteger(extraMonths)||extraMonths<0||extraMonths>11){
+ alert("Please enter a valid loan duration.");
+ return;
+}
+
+const n=Math.round(years*12)+extraMonths;
+
+if(n<1||n>1200){
+ alert("Loan duration must be between 1 and 1200 months.");
+ return;
+}
+
+const monthlyRate=annualRate/12/100;
+
+let emi;
+
+if(monthlyRate===0){
+ emi=amount/n;
+}else{
+ const factor=Math.pow(1+monthlyRate,n);
+ emi=amount*monthlyRate*factor/(factor-1);
+}
+
+const totalPayment=emi*n;
+const totalInterest=totalPayment-amount;
+
+const money=value=>"₹"+value.toLocaleString("en-IN",{
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+});
+
+document.getElementById("emi").textContent=money(emi);
+document.getElementById("interest").textContent=money(totalInterest);
+document.getElementById("payment").textContent=money(totalPayment);
+document.getElementById("principal").textContent=money(amount);
+document.getElementById("duration").textContent=n+" months";
+document.getElementById("interestRate").textContent=annualRate+"% per year";
+
+const principalPercent=amount/totalPayment*100;
+const interestPercent=totalInterest/totalPayment*100;
+
+document.getElementById("breakdown").textContent=
+"Principal: "+principalPercent.toFixed(1)+"% | Interest: "+interestPercent.toFixed(1)+"% of total repayment.";
+
+document.getElementById("result").style.display="block";
+document.getElementById("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+</script>
+
+</body>
+</html>
