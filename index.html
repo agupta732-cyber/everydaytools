@@ -34,13 +34,14 @@ label{display:block;font-weight:bold;font-size:14px;margin-top:12px}
 .tool{display:none;background:white;border:1px solid #e5eaf1;border-radius:15px;padding:24px;margin-top:20px}
 .result{background:#eef3ff;color:#2147a5;padding:15px;border-radius:9px;margin-top:15px;overflow-wrap:anywhere;line-height:1.7}
 footer{text-align:center;padding:30px;background:white;color:#64748b;margin-top:40px}
+footer a{color:#315bea;text-decoration:none;margin:0 5px}
+footer a:hover{text-decoration:underline}
 #qrcode{display:flex;justify-content:center;margin:20px}
 .small{font-size:12px;color:#64748b}
 @media(max-width:600px){header{padding:15px}.logo{font-size:21px}.grid{grid-template-columns:1fr}.tool{padding:17px}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">Everyday<span>Tools</span></div>
 <nav><a href="#tools">Free Tools</a></nav>
@@ -71,6 +72,11 @@ footer{text-align:center;padding:30px;background:white;color:#64748b;margin-top:
 <footer>
 <p>© 2026 EverydayTools. Free tools for everyone.</p>
 <p>Simple tools to make everyday tasks easier.</p>
+<p>
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</p>
 </footer>
 
 <script>
@@ -187,7 +193,6 @@ if(val("a")===""||val("b")==="")return show("Enter both numbers.");
 a=num("a");b=num("b");r=val("op");
 if(r==="/"&&b===0)return show("Cannot divide by zero.");
 show("Result: "+(r==="+"?a+b:r==="-"?a-b:r==="*"?a*b:a/b));break;
-
 case "age":
 if(!val("a"))return show("Select your birth date.");
 a=new Date(val("a")+"T00:00:00");
@@ -197,7 +202,6 @@ let age=ageParts(a);show(`Your age: ${age.y} years, ${age.m} months and ${age.d}
 case "percentage":
 if(val("a")===""||val("b")==="")return show("Enter both numbers.");
 show("Result: "+(num("a")*num("b")/100));break;
-
 case "discount":
 if(val("a")===""||val("b")==="")return show("Enter both values.");
 a=num("a");b=num("b");if(a<0||b<0||b>100)return show("Enter a valid price and discount.");
@@ -207,13 +211,11 @@ case "gst":
 if(val("a")==="")return show("Enter price.");
 a=num("a");b=num("b");if(a<0)return show("Enter a valid price.");
 show("GST: "+(a*b/100).toFixed(2)+" | Total: "+(a*(1+b/100)).toFixed(2));break;
-
 case "emi":
 if(!val("a")||!val("b")||!val("c"))return show("Fill all fields.");
 a=num("a");b=num("b");c=num("c");if(a<=0||b<0||c<=0)return show("Enter valid values.");
 let rate=b/1200,n=c*12,e=rate===0?a/n:a*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1);
 show("Monthly EMI: "+e.toFixed(2)+" | Total payment: "+(e*n).toFixed(2)+" | Interest: "+(e*n-a).toFixed(2));break;
-
 case "words":
 a=val("a").trim();show("Word count: "+(a?a.split(/\s+/).length:0));break;
 case "characters":
@@ -224,19 +226,16 @@ if(val("a")==="")return show("Enter a temperature.");
 a=num("a");r=val("op");b=r==="cf"?a*9/5+32:r==="fc"?(a-32)*5/9:r==="ck"?a+273.15:a-273.15;
 if((r==="ck"||r==="kc")&&b<0)return show("Temperature cannot be below absolute zero.");
 show("Converted temperature: "+b.toFixed(2));break;
-
 case "days":
 if(!val("a")||!val("b"))return show("Select both dates.");
 a=new Date(val("a")+"T00:00:00");b=new Date(val("b")+"T00:00:00");
 show("Days between dates: "+Math.abs((b-a)/86400000));break;
-
 case "qr":
 a=val("a").trim();if(!a)return show("Enter text or a URL.");
 document.getElementById("qrcode").innerHTML="";
 new QRCode(document.getElementById("qrcode"),{text:a,width:num("size"),height:num("size")});
 show("QR code generated!");
 document.getElementById("downloadArea").innerHTML='<button onclick="downloadQR()">Download QR Code</button>';break;
-
 case "image":{
 let file=document.getElementById("file").files[0];if(!file)return show("Select an image.");
 let img=new Image(),u=URL.createObjectURL(file);
@@ -252,7 +251,6 @@ document.getElementById("imgdown").onclick=()=>download(blob,"compressed-image.j
 };
 img.onerror=()=>{URL.revokeObjectURL(u);show("Could not read image.")};img.src=u;
 break;}
-
 case "pdf":{
 let files=[...document.getElementById("files").files];if(files.length<2)return show("Select at least two PDFs.");
 show("Merging PDFs...");
@@ -262,20 +260,17 @@ let blob=new Blob([await merged.save()],{type:"application/pdf"});
 show("Successfully merged "+files.length+" PDFs.");
 document.getElementById("downloadArea").innerHTML='<button id="pdfdown">Download Merged PDF</button>';
 document.getElementById("pdfdown").onclick=()=>download(blob,"merged.pdf");break;}
-
 case "case":
 a=val("a");r=val("op");
 b=r==="upper"?a.toUpperCase():r==="lower"?a.toLowerCase():r==="title"?a.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()):a.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,x=>x.toUpperCase());
 show(b);document.getElementById("downloadArea").innerHTML='<button onclick="copyText(document.getElementById(\'caseCopy\').value)">Copy Text</button><textarea id="caseCopy"></textarea>';
 document.getElementById("caseCopy").value=b;break;
-
 case "duplicate":
 a=val("a");if(!a.trim())return show("Enter some lines.");
 b=[...new Set(a.split(/\r?\n/))].join("\n");
 show("Original lines: "+a.split(/\r?\n/).length+" | Unique lines: "+b.split("\n").length);
 document.getElementById("downloadArea").innerHTML='<textarea id="clean" rows="7"></textarea><button onclick="copyText(document.getElementById(\'clean\').value)">Copy Clean Text</button>';
 document.getElementById("clean").value=b;break;
-
 case "password":{
 let chars="";
 if(document.getElementById("upper").checked)chars+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -288,7 +283,6 @@ let arr=new Uint32Array(len);crypto.getRandomValues(arr);
 b=Array.from(arr,x=>chars[x%chars.length]).join("");
 show("Your generated password: "+b);
 document.getElementById("downloadArea").innerHTML='<button onclick="copyText('+JSON.stringify(b)+')">Copy Password</button>';break;}
-
 case "unit":{
 if(val("a")==="")return show("Enter a value.");
 a=num("a");let cat=val("category"),from=val("from"),to=val("to");
@@ -298,7 +292,6 @@ weight:{Kilograms:1,Grams:.001,Milligrams:.000001,Pounds:.45359237,Ounces:.02834
 volume:{Liters:1,Milliliters:.001,"US Gallons":3.78541,Cups:.236588}
 };
 b=a*factors[cat][from]/factors[cat][to];show(a+" "+from+" = "+Number(b.toFixed(8))+" "+to);break;}
-
 case "tip":
 if(val("a")===""||val("b")===""||val("c")==="")return show("Fill all fields.");
 a=num("a");b=num("b");c=num("c");
@@ -307,17 +300,14 @@ show("Tip: "+(a*b/100).toFixed(2)+" | Total bill: "+(a*(1+b/100)).toFixed(2)+" |
 
 case "url":
 a=val("a");show(encodeURIComponent(a));break;
-
 case "json":
 a=val("a");try{b=JSON.stringify(JSON.parse(a),null,2);show("Valid JSON!");document.getElementById("downloadArea").innerHTML='<textarea id="jsonout" rows="10"></textarea><button onclick="copyText(document.getElementById(\'jsonout\').value)">Copy JSON</button>';document.getElementById("jsonout").value=b;}catch(e){show("Invalid JSON. Check your brackets, commas and quotation marks.");}break;
-
 case "agediff":
 if(!val("a")||!val("b"))return show("Select both birth dates.");
 a=new Date(val("a")+"T00:00:00");b=new Date(val("b")+"T00:00:00");
 if(a>new Date()||b>new Date())return show("Birth dates cannot be in the future.");
 let diff=Math.abs(a-b),days=Math.floor(diff/86400000),older=a<b?"First person":"Second person";
 show("Age difference: "+days+" days (approximately "+(days/365.2425).toFixed(2)+" years). "+older+" is older.");break;
-
 case "imgpdf":{
 let files=[...document.getElementById("files").files];if(!files.length)return show("Select at least one image.");
 show("Creating PDF...");
@@ -334,7 +324,6 @@ let blob=new Blob([await pdf.save()],{type:"application/pdf"});
 show("PDF created successfully with "+files.length+" image(s).");
 document.getElementById("downloadArea").innerHTML='<button id="imgpdfdown">Download PDF</button>';
 document.getElementById("imgpdfdown").onclick=()=>download(blob,"images.pdf");break;}
-
 case "random":
 if(val("a")===""||val("b")==="")return show("Enter minimum and maximum.");
 a=num("a");b=num("b");
@@ -359,7 +348,6 @@ document.getElementById("from").innerHTML=opts;
 document.getElementById("to").innerHTML=opts;
 document.getElementById("to").selectedIndex=1;
 }
-
 function decodeURL(){
 try{show(decodeURIComponent(val("a")));}catch(e){show("Invalid encoded URL or text.");}
 }
@@ -368,7 +356,6 @@ let c=document.querySelector("#qrcode canvas");
 if(c)c.toBlob(b=>download(b,"qrcode.png"));
 else{let im=document.querySelector("#qrcode img");if(im)fetch(im.src).then(x=>x.blob()).then(b=>download(b,"qrcode.png"));}
 }
-
 function formatTime(ms){
 let t=Math.floor(ms/100),h=Math.floor(t/36000),m=Math.floor(t/600)%60,s=Math.floor(t/10)%60,d=t%10;
 return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+d;
@@ -380,7 +367,6 @@ watchInterval=setInterval(()=>{elapsed=Date.now()-start;document.getElementById(
 function pauseWatch(){watchRunning=false;clearInterval(watchInterval);}
 function resetWatch(){pauseWatch();elapsed=0;document.getElementById("watchDisplay").textContent="00:00:00.0";}
 function stopWatchForNavigation(){pauseWatch();}
-
 function timerDisplay(){
 let h=Math.floor(remaining/3600),m=Math.floor(remaining%3600/60),s=remaining%60;
 document.getElementById("timerDisplay").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
@@ -402,7 +388,6 @@ if(remaining<=0){pauseTimer();alert("Countdown finished!");}
 function pauseTimer(){timerRunning=false;clearInterval(timerInterval);}
 function resetTimer(){pauseTimer();remaining=0;document.getElementById("timerDisplay").textContent="00:00:00";}
 function stopTimerForNavigation(){pauseTimer();}
-
 function closeTool(){
 pauseWatch();pauseTimer();
 document.getElementById("tool").style.display="none";
