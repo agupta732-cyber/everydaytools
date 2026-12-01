@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free Image Compressor Online - Reduce Image Size | EverydayTools</title>
+<meta name="description" content="Compress JPG, PNG and WebP images online for free. Reduce image file size, adjust quality and download compressed images directly in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/image-compressor.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:850px;margin:35px auto;padding:20px}
+.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#526174}
+label{display:block;font-weight:bold;margin:16px 0 8px}
+input[type=file]{width:100%;padding:12px;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc}
+input[type=range]{width:100%;margin:12px 0}
+select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;cursor:pointer;margin-top:18px}
+button:hover{background:#2347c5}
+button:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none;background:#eef3ff;padding:20px;border-radius:10px;margin-top:22px}
+.preview{max-width:100%;max-height:300px;display:block;margin:15px auto;border-radius:8px}
+.stats{line-height:2}
+.download{display:inline-block;background:#16834a;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;margin-top:15px}
+.note{font-size:13px;color:#64748b}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:550px){main{padding:12px}h1{font-size:25px}.card,section{padding:19px}}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools Image Compressor",
+ "url":"https://agupta732-cyber.github.io/everydaytools/image-compressor.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "description":"Free browser-based image compressor for reducing image file size."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free Online Image Compressor</h1>
+
+<p>Reduce image file size quickly with our free online Image Compressor. Choose an image, adjust compression quality and download the smaller image. Your image is processed directly in your browser.</p>
+
+<label for="imageInput">Choose an Image</label>
+<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+
+<p class="note">Supported formats: JPG, JPEG, PNG and WebP. Maximum file size: 15 MB.</p>
+
+<label for="quality">Image Quality: <span id="qualityValue">70%</span></label>
+<input type="range" id="quality" min="10" max="95" value="70" oninput="updateQuality()">
+
+<label for="format">Output Format</label>
+<select id="format">
+<option value="image/jpeg">JPG (Recommended)</option>
+<option value="image/webp">WebP</option>
+<option value="image/png">PNG (Lossless)</option>
+</select>
+
+<button id="compressButton" onclick="compressImage()">Compress Image</button>
+
+<div class="result" id="result" aria-live="polite">
+<h2>Compression Result</h2>
+<img id="preview" class="preview" alt="Compressed image preview">
+
+<div class="stats">
+<div>Original Size: <strong id="originalSize"></strong></div>
+<div>Compressed Size: <strong id="compressedSize"></strong></div>
+<div>Size Reduction: <strong id="reduction"></strong></div>
+<div>Image Dimensions: <strong id="dimensions"></strong></div>
+</div>
+
+<a id="downloadLink" class="download" download="compressed-image.jpg">Download Compressed Image</a>
+<p id="status"></p>
+</div>
+</div>
+
+<section>
+<h2>How to Compress an Image Online</h2>
+<ol>
+<li>Select a JPG, PNG or WebP image from your device.</li>
+<li>Choose your preferred image quality.</li>
+<li>Select JPG, WebP or PNG output format.</li>
+<li>Click Compress Image.</li>
+<li>Preview the result and download your compressed image.</li>
+</ol>
+</section>
+
+<section>
+<h2>Why Compress Images?</h2>
+<p>Large images can take longer to upload, share and display on websites. Compressing images can help reduce file size and save storage space.</p>
+<ul>
+<li>Make website images smaller.</li>
+<li>Reduce image file sizes for email attachments.</li>
+<li>Save storage space on your device.</li>
+<li>Prepare images for blogs and online stores.</li>
+<li>Make images easier to share online.</li>
+</ul>
+</section>
+
+<section>
+<h2>Which Image Format Should You Choose?</h2>
+
+<h3>JPG</h3>
+<p>JPG is suitable for photographs and everyday images. It uses lossy compression, which means some image information is discarded to reduce file size.</p>
+
+<h3>WebP</h3>
+<p>WebP is a modern image format that can provide good image quality at smaller file sizes. Browser and application support may vary.</p>
+
+<h3>PNG</h3>
+<p>PNG uses lossless compression and supports transparency. It is useful for logos, graphics and images that need transparent backgrounds. PNG files may be larger than JPG or WebP files.</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this Image Compressor free?</h3>
+<p>Yes. You can compress images without registration or payment.</p>
+
+<h3>Does this tool upload my images?</h3>
+<p>No. Image processing happens locally in your browser. The image is not sent to our server by this tool.</p>
+
+<h3>Can I compress PNG images?</h3>
+<p>Yes. You can select PNG images and choose JPG, WebP or PNG as the output format.</p>
+
+<h3>Will compression reduce image quality?</h3>
+<p>JPG and WebP compression can reduce image quality depending on the selected settings. PNG output uses lossless encoding, although converting from another format may still change image details.</p>
+
+<h3>Does this tool change image dimensions?</h3>
+<p>No. This version compresses images without resizing their original dimensions.</p>
+
+<h3>What is the maximum supported file size?</h3>
+<p>The maximum input file size is 15 MB. Very large images may also depend on the memory available in your browser.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> to explore free calculators, converters and productivity tools.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+let compressedBlob=null;
+let previewURL=null;
+
+const imageInput=document.getElementById("imageInput");
+
+function updateQuality(){
+document.getElementById("qualityValue").textContent=
+document.getElementById("quality").value+"%";
+}
+
+function formatSize(bytes){
+if(bytes<1024)return bytes+" bytes";
+if(bytes<1024*1024)return (bytes/1024).toFixed(2)+" KB";
+return (bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+imageInput.addEventListener("change",function(){
+const file=this.files[0];
+document.getElementById("result").style.display="none";
+compressedBlob=null;
+
+if(previewURL){
+URL.revokeObjectURL(previewURL);
+previewURL=null;
+}
+
+if(!file)return;
+
+const allowed=["image/jpeg","image/png","image/webp"];
+
+if(!allowed.includes(file.type)){
+alert("Please select a JPG, PNG or WebP image.");
+this.value="";
+return;
+}
+
+if(file.size>15*1024*1024){
+alert("Image size must be 15 MB or smaller.");
+this.value="";
+return;
+}
+
+if(file.size===0){
+alert("The selected image is empty.");
+this.value="";
+return;
+}
+});
+
+function compressImage(){
+const file=imageInput.files[0];
+
+if(!file){
+alert("Please select an image first.");
+return;
+}
+
+const button=document.getElementById("compressButton");
+button.disabled=true;
+button.textContent="Compressing...";
+
+const reader=new FileReader();
+
+reader.onerror=function(){
+alert("Could not read the selected image.");
+button.disabled=false;
+button.textContent="Compress Image";
+};
+
+reader.onload=function(event){
+const img=new Image();
+
+img.onerror=function(){
+alert("Could not open this image. Please try another file.");
+button.disabled=false;
+button.textContent="Compress Image";
+};
+
+img.onload=function(){
+const canvas=document.createElement("canvas");
+canvas.width=img.naturalWidth;
+canvas.height=img.naturalHeight;
+
+const ctx=canvas.getContext("2d");
+
+if(!ctx){
+alert("Your browser could not process this image.");
+button.disabled=false;
+button.textContent="Compress Image";
+return;
+}
+
+const outputFormat=document.getElementById("format").value;
+const quality=Number(document.getElementById("quality").value)/100;
+
+if(outputFormat==="image/jpeg"){
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+ctx.drawImage(img,0,0);
+
+const actualQuality=outputFormat==="image/png"?undefined:quality;
+
+canvas.toBlob(function(blob){
+button.disabled=false;
+button.textContent="Compress Image";
+
+if(!blob){
+alert("Compression failed. Please try another format.");
+return;
+}
+
+if(previewURL)URL.revokeObjectURL(previewURL);
+
+compressedBlob=blob;
+previewURL=URL.createObjectURL(blob);
+
+document.getElementById("preview").src=previewURL;
+document.getElementById("originalSize").textContent=formatSize(file.size);
+document.getElementById("compressedSize").textContent=formatSize(blob.size);
+
+const saved=(1-blob.size/file.size)*100;
+document.getElementById("reduction").textContent=
+saved>0?saved.toFixed(2)+"% smaller":
+saved<0?Math.abs(saved).toFixed(2)+"% larger":
+"No size change";
+
+document.getElementById("dimensions").textContent=
+canvas.width+" × "+canvas.height+" pixels";
+
+const extension=outputFormat==="image/png"?"png":
+outputFormat==="image/webp"?"webp":"jpg";
+
+const link=document.getElementById("downloadLink");
+link.href=previewURL;
+link.download="compressed-image."+extension;
+
+document.getElementById("status").textContent=
+blob.size<file.size
+?"Your image was compressed successfully."
+:"The selected output is not smaller. Try a different format or quality setting.";
+
+document.getElementById("result").style.display="block";
+
+},outputFormat,actualQuality);
+};
+
+img.src=event.target.result;
+};
+
+reader.readAsDataURL(file);
+}
+
+window.addEventListener("beforeunload",function(){
+if(previewURL)URL.revokeObjectURL(previewURL);
+});
+</script>
+
+</body>
+</html>
