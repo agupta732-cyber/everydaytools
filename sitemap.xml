@@ -1,21 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/</loc>
-  </url>
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/about.html</loc>
-  </url>
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/privacy.html</loc>
-  </url>
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/contact.html</loc>
-  </url>
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/how-to-use.html</loc>
-  </url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/about.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/privacy.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/contact.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/how-to-use.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/disclaimer.html</loc></url>
 
   <url><loc>https://agupta732-cyber.github.io/everydaytools/basic-calculator.html</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/age-calculator.html</loc></url>
