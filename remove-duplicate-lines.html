@@ -1,125 +1,161 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Remove Duplicate Lines Online Free | EverydayTools</title>
-<meta name="description" content="Remove duplicate lines from text online for free. Clean lists, remove repeated words or names, and keep unique lines instantly.">
-<meta name="robots" content="index, follow">
+<title>Remove Duplicate Lines Online – Free Text Cleaner</title>
+<meta name="description" content="Remove duplicate lines from text online for free. Clean lists, remove repeated entries, ignore letter case and delete blank lines instantly.">
 <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/remove-duplicate-lines.html">
+<meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Remove Duplicate Lines",
-  "url":"https://agupta732-cyber.github.io/everydaytools/remove-duplicate-lines.html",
-  "applicationCategory":"UtilitiesApplication",
-  "operatingSystem":"Any",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Remove Duplicate Lines Online",
+ "url":"https://agupta732-cyber.github.io/everydaytools/remove-duplicate-lines.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}
 }
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
-header{background:#0759c7;color:white;text-align:center;padding:22px 15px}
-header h1{margin:0;font-size:27px}
-header p{margin:5px 0 0}
-.container{max-width:850px;margin:25px auto;padding:15px}
-.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0000000c}
-h2{color:#0759c7;margin-top:0}
-textarea{width:100%;min-height:180px;padding:14px;border:1px solid #bbb;border-radius:8px;font:16px Arial;resize:vertical}
-button{border:0;border-radius:7px;padding:12px 16px;background:#0759c7;color:white;font-size:14px;cursor:pointer;margin:7px 5px 0 0}
-button:hover{background:#06469b}
-.secondary{background:#555}
-label{display:block;margin:12px 0}
-.stats{background:#eef5ff;padding:12px;border-radius:7px;margin:12px 0;font-size:14px}
-#status{font-weight:bold}
-footer{text-align:center;padding:22px;background:#e8eef7;font-size:14px}
-a{color:#0759c7}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f7fb;color:#202938;line-height:1.6}
+header{background:#1769e0;color:white;padding:22px 15px;text-align:center}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0000000d;margin-bottom:20px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:21px;color:#1769e0;line-height:1.3}
+textarea{width:100%;min-height:180px;padding:14px;border:1px solid #ccd5e2;border-radius:8px;font-size:15px;resize:vertical;line-height:1.5}
+textarea:focus{outline:2px solid #1769e0;border-color:#1769e0}
+label{display:block;margin:12px 0;font-size:15px}
+input[type=checkbox]{margin-right:8px;transform:scale(1.1)}
+button{border:0;border-radius:7px;padding:11px 16px;margin:5px 5px 5px 0;background:#1769e0;color:white;font-size:14px;cursor:pointer}
+button.secondary{background:#526174}
+button:hover{opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stat{background:#edf4ff;padding:13px;border-radius:8px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#1769e0}
+.stat span{font-size:13px;color:#526174}
+.note{font-size:14px;color:#64748b}
+.faq{border-bottom:1px solid #e3e8ef;padding:12px 0}
+.faq:last-child{border:0}
+footer{text-align:center;padding:22px 12px;color:#64748b;font-size:14px}
+footer a{color:#1769e0;text-decoration:none;margin:0 5px}
+@media(max-width:520px){h1{font-size:23px}.card{padding:17px}.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>Remove Duplicate Lines Online</h1>
-<p>Find and remove repeated lines from your text instantly</p>
+<a href="index.html"><strong>EverydayTools</strong></a>
+<p>Free online tools for everyday tasks</p>
 </header>
 
-<main class="container">
+<main>
+<section class="card">
+<h1>Free Remove Duplicate Lines Tool</h1>
+<p>Paste your text below to remove repeated lines and create a cleaner list. Choose whether to ignore letter case, trim extra spaces or remove blank lines.</p>
 
-<section class="tool">
-<h2>Enter Your Text</h2>
-<textarea id="inputText" placeholder="Paste your list here. Put each item on a separate line..."></textarea>
+<label for="inputText"><strong>Enter Your Text</strong></label>
+<textarea id="inputText" placeholder="Paste your list here. Put each entry on a separate line..."></textarea>
 
-<label>
-<input type="checkbox" id="ignoreCase">
-Ignore uppercase and lowercase differences
-</label>
+<h2>Cleaning Options</h2>
+<label><input type="checkbox" id="ignoreCase"> Ignore uppercase and lowercase differences</label>
+<label><input type="checkbox" id="trimLines" checked> Trim spaces at the beginning and end of each line</label>
+<label><input type="checkbox" id="removeEmpty" checked> Remove empty lines</label>
 
-<label>
-<input type="checkbox" id="trimLines" checked>
-Ignore extra spaces at the beginning and end of lines
-</label>
+<button onclick="removeDuplicates()">Remove Duplicate Lines</button>
+<button class="secondary" onclick="clearAll()">Clear All</button>
 
-<label>
-<input type="checkbox" id="removeEmpty" checked>
-Remove empty lines
-</label>
+<div class="stats">
+<div class="stat"><strong id="originalCount">0</strong><span>Original Lines</span></div>
+<div class="stat"><strong id="resultCount">0</strong><span>Remaining Lines</span></div>
+<div class="stat"><strong id="removedCount">0</strong><span>Duplicates Removed</span></div>
+</div>
 
-<button id="removeBtn">Remove Duplicate Lines</button>
-<button class="secondary" id="copyBtn">Copy Result</button>
-<button class="secondary" id="downloadBtn">Download TXT</button>
-<button class="secondary" id="clearBtn">Clear All</button>
-
-<div class="stats" id="stats">Original lines: 0 | Unique lines: 0 | Duplicates removed: 0</div>
-
-<h2>Cleaned Text</h2>
+<label for="outputText"><strong>Cleaned Text</strong></label>
 <textarea id="outputText" placeholder="Your cleaned text will appear here..." readonly></textarea>
-<p id="status" aria-live="polite"></p>
+
+<button onclick="copyResult()">Copy Result</button>
+<button class="secondary" onclick="downloadResult()">Download TXT</button>
+
+<p class="note" id="message">Your text is processed locally in your browser.</p>
 </section>
 
-<section class="content">
+<section class="card">
+<h2>What Does Removing Duplicate Lines Mean?</h2>
+<p>Duplicate lines are repeated entries that appear more than once in a list or block of text. This tool identifies repeated lines and keeps the first occurrence of each unique line.</p>
+<p>It is useful for cleaning email lists, names, product lists, keywords, data exports and other text-based information.</p>
+
 <h2>How to Remove Duplicate Lines</h2>
 <ol>
-<li>Paste your text into the input box.</li>
-<li>Choose whether to ignore letter case, extra spaces, or empty lines.</li>
-<li>Click Remove Duplicate Lines.</li>
-<li>Copy or download your cleaned list.</li>
+<li>Paste your text into the input box, with each entry on a separate line.</li>
+<li>Choose the cleaning options you want.</li>
+<li>Tap Remove Duplicate Lines.</li>
+<li>Review the original, remaining and removed line counts.</li>
+<li>Copy or download your cleaned text.</li>
 </ol>
 
-<h2>Who Can Use This Tool?</h2>
+<h2>Understanding the Options</h2>
 <ul>
-<li>Students cleaning lists and notes.</li>
-<li>Website owners cleaning keyword lists.</li>
-<li>Business users organizing customer names.</li>
-<li>Researchers cleaning text data.</li>
-<li>Anyone who wants to remove repeated lines.</li>
+<li><strong>Ignore case:</strong> Treats entries such as Apple and apple as duplicates.</li>
+<li><strong>Trim spaces:</strong> Removes spaces at the start and end of each line before comparing.</li>
+<li><strong>Remove empty lines:</strong> Excludes blank lines from the final result.</li>
 </ul>
 
-<h2>Frequently Asked Questions</h2>
+<h2>Example</h2>
+<p>Original list:</p>
+<p><strong>Apple<br>Banana<br>Apple<br>Orange<br>Banana</strong></p>
+<p>Cleaned list:</p>
+<p><strong>Apple<br>Banana<br>Orange</strong></p>
+<p>Two duplicate lines have been removed.</p>
 
-<h3>Is this duplicate line remover free?</h3>
-<p>Yes. It is free to use without registration.</p>
+<h2>Common Uses</h2>
+<ul>
+<li>Cleaning repeated names and contact lists.</li>
+<li>Removing duplicate keywords.</li>
+<li>Organizing product and inventory lists.</li>
+<li>Cleaning copied spreadsheet data.</li>
+<li>Removing repeated entries from text files.</li>
+<li>Preparing unique lists for reports and documents.</li>
+</ul>
 
-<h3>Does it preserve the original order?</h3>
-<p>Yes. The first occurrence of each unique line is kept in its original position.</p>
-
-<h3>Can it ignore uppercase and lowercase differences?</h3>
-<p>Yes. Enable the Ignore uppercase and lowercase differences option to treat words such as Apple and apple as duplicates.</p>
-
-<h3>Are my texts uploaded?</h3>
-<p>No. The tool processes your text locally in your browser.</p>
-
-<h3>Can I download the cleaned text?</h3>
-<p>Yes. Click Download TXT to save the result as a text file.</p>
+<h2>Important Note</h2>
+<p>This tool compares complete lines. It does not identify similar sentences or correct spelling. Review the output before using it, especially when entries contain important differences.</p>
 </section>
 
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<div class="faq">
+<strong>1. Is this duplicate line remover free?</strong>
+<p>Yes. You can use it without registration or payment.</p>
+</div>
+<div class="faq">
+<strong>2. Does it keep the first occurrence?</strong>
+<p>Yes. The first occurrence of each unique line is kept, and later duplicates are removed.</p>
+</div>
+<div class="faq">
+<strong>3. Can it ignore uppercase and lowercase?</strong>
+<p>Yes. Select Ignore uppercase and lowercase differences to treat entries such as APPLE and apple as duplicates.</p>
+</div>
+<div class="faq">
+<strong>4. Can I keep blank lines?</strong>
+<p>Yes. Uncheck Remove empty lines if you want to preserve blank lines in the output.</p>
+</div>
+<div class="faq">
+<strong>5. Does it remove similar lines?</strong>
+<p>No. It removes exact duplicate lines according to your selected comparison options. It does not detect similar wording.</p>
+</div>
+<div class="faq">
+<strong>6. Is my text uploaded?</strong>
+<p>No. The tool processes your text locally in your browser.</p>
+</div>
+</section>
 </main>
 
 <footer>
 <p>© 2026 EverydayTools. Free tools for everyone.</p>
-<p>Simple tools to make everyday tasks easier.</p>
 <p>
 <a href="index.html">Home</a> |
 <a href="about.html">About Us</a> |
@@ -129,85 +165,85 @@ Remove empty lines
 </footer>
 
 <script>
-const input=document.getElementById("inputText");
-const output=document.getElementById("outputText");
-const stats=document.getElementById("stats");
-const statusBox=document.getElementById("status");
+function removeDuplicates(){
+ const input=document.getElementById("inputText").value;
+ const ignoreCase=document.getElementById("ignoreCase").checked;
+ const trimLines=document.getElementById("trimLines").checked;
+ const removeEmpty=document.getElementById("removeEmpty").checked;
 
-let cleanedLines=[];
+ const lines=input.split(/\r\n|\r|\n/);
+ const seen=new Set();
+ const result=[];
 
-document.getElementById("removeBtn").addEventListener("click",()=>{
-  const original=input.value.split(/\r\n|\r|\n/);
-  const ignoreCase=document.getElementById("ignoreCase").checked;
-  const trimLines=document.getElementById("trimLines").checked;
-  const removeEmpty=document.getElementById("removeEmpty").checked;
+ for(let line of lines){
+  const cleaned=trimLines?line.trim():line;
+  if(removeEmpty && cleaned.trim()==="")continue;
 
-  const seen=new Set();
-  cleanedLines=[];
-  let duplicates=0;
+  const key=ignoreCase?cleaned.toLowerCase():cleaned;
 
-  for(let line of original){
-    if(trimLines)line=line.trim();
-
-    if(removeEmpty&&line.trim()===""){
-      duplicates++;
-      continue;
-    }
-
-    const key=ignoreCase?line.toLocaleLowerCase():line;
-
-    if(seen.has(key)){
-      duplicates++;
-    }else{
-      seen.add(key);
-      cleanedLines.push(line);
-    }
+  if(!seen.has(key)){
+   seen.add(key);
+   result.push(cleaned);
   }
+ }
 
-  output.value=cleanedLines.join("\n");
-  stats.textContent="Original lines: "+original.length+
-    " | Unique lines: "+cleanedLines.length+
-    " | Duplicates/empty lines removed: "+duplicates;
+ document.getElementById("outputText").value=result.join("\n");
+ document.getElementById("originalCount").textContent=lines.length;
+ document.getElementById("resultCount").textContent=result.length;
+ document.getElementById("removedCount").textContent=lines.length-result.length;
 
-  statusBox.textContent="Finished! Your cleaned text is ready.";
-});
+ document.getElementById("message").textContent=
+  "Finished! "+(lines.length-result.length)+" line(s) removed.";
+}
 
-document.getElementById("copyBtn").addEventListener("click",async()=>{
-  if(!output.value){
-    statusBox.textContent="Please remove duplicates first.";
-    return;
-  }
-  try{
-    await navigator.clipboard.writeText(output.value);
-    statusBox.textContent="Cleaned text copied.";
-  }catch(error){
-    output.select();
-    statusBox.textContent="Select the result and copy it manually.";
-  }
-});
+async function copyResult(){
+ const output=document.getElementById("outputText");
+ const message=document.getElementById("message");
 
-document.getElementById("downloadBtn").addEventListener("click",()=>{
-  if(!output.value){
-    statusBox.textContent="Please remove duplicates first.";
-    return;
-  }
-  const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-  link.href=url;
-  link.download="cleaned-unique-lines.txt";
-  link.click();
-  URL.revokeObjectURL(url);
-  statusBox.textContent="Text file downloaded.";
-});
+ if(!output.value){
+  message.textContent="There is no cleaned text to copy.";
+  return;
+ }
 
-document.getElementById("clearBtn").addEventListener("click",()=>{
-  input.value="";
-  output.value="";
-  cleanedLines=[];
-  stats.textContent="Original lines: 0 | Unique lines: 0 | Duplicates removed: 0";
-  statusBox.textContent="All text cleared.";
-});
+ try{
+  await navigator.clipboard.writeText(output.value);
+  message.textContent="Cleaned text copied successfully.";
+ }catch(error){
+  output.select();
+  document.execCommand("copy");
+  message.textContent="Cleaned text copied.";
+ }
+}
+
+function downloadResult(){
+ const output=document.getElementById("outputText");
+ const message=document.getElementById("message");
+
+ if(!output.value){
+  message.textContent="There is no cleaned text to download.";
+  return;
+ }
+
+ const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="cleaned-text.txt";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ message.textContent="Cleaned text downloaded.";
+}
+
+function clearAll(){
+ document.getElementById("inputText").value="";
+ document.getElementById("outputText").value="";
+ document.getElementById("originalCount").textContent="0";
+ document.getElementById("resultCount").textContent="0";
+ document.getElementById("removedCount").textContent="0";
+ document.getElementById("message").textContent="All text cleared.";
+}
 </script>
 </body>
 </html>
