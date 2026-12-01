@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free Online Word Counter - Count Words & Characters | EverydayTools</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs instantly with our free online Word Counter. Check reading time and analyze your text as you type.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/word-counter.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:900px;margin:35px auto;padding:20px}
+.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#526174}
+textarea{width:100%;min-height:230px;padding:15px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;line-height:1.6;resize:vertical;font-family:Arial,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{background:#eef3ff;padding:17px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#2147a5;margin-bottom:5px}
+.stat span{font-size:13px;color:#526174}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;cursor:pointer;margin-top:15px;margin-right:8px}
+button:hover{background:#2347c5}
+.secondary{background:#64748b}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:550px){main{padding:12px}h1{font-size:25px}.card,section{padding:19px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools Word Counter",
+ "url":"https://agupta732-cyber.github.io/everydaytools/word-counter.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "description":"Free online tool to count words, characters, sentences, paragraphs and estimated reading time."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free Online Word Counter</h1>
+
+<p>Count words, characters, sentences and paragraphs instantly. Paste or type your text below to see live statistics and estimated reading time. No registration required.</p>
+
+<label for="textInput"><strong>Enter or paste your text</strong></label>
+<textarea id="textInput" placeholder="Start typing or paste your text here..." oninput="countText()"></textarea>
+
+<div class="stats">
+<div class="stat"><strong id="words">0</strong><span>Words</span></div>
+<div class="stat"><strong id="characters">0</strong><span>Characters</span></div>
+<div class="stat"><strong id="noSpaces">0</strong><span>Characters without spaces</span></div>
+<div class="stat"><strong id="sentences">0</strong><span>Sentences</span></div>
+<div class="stat"><strong id="paragraphs">0</strong><span>Paragraphs</span></div>
+<div class="stat"><strong id="reading">0 min</strong><span>Reading time</span></div>
+</div>
+
+<button onclick="copyText()">Copy Text</button>
+<button class="secondary" onclick="clearText()">Clear Text</button>
+<p id="message" aria-live="polite"></p>
+</div>
+
+<section>
+<h2>How to Use the Word Counter</h2>
+<ol>
+<li>Type your text or paste it into the text box.</li>
+<li>View the word and character counts instantly.</li>
+<li>Check sentence count, paragraph count and estimated reading time.</li>
+<li>Copy your text or clear the box when finished.</li>
+</ol>
+</section>
+
+<section>
+<h2>What Does This Word Counter Measure?</h2>
+
+<h3>Word Count</h3>
+<p>Counts groups of letters or numbers separated by whitespace. This is useful for essays, articles, blog posts and assignments.</p>
+
+<h3>Character Count</h3>
+<p>Counts every character in your text, including letters, numbers, spaces and punctuation.</p>
+
+<h3>Characters Without Spaces</h3>
+<p>Counts characters after removing whitespace, including spaces, tabs and line breaks.</p>
+
+<h3>Sentence Count</h3>
+<p>Estimates sentences by counting groups of text ending in periods, question marks or exclamation marks.</p>
+
+<h3>Paragraph Count</h3>
+<p>Counts non-empty blocks of text separated by blank lines.</p>
+
+<h3>Reading Time</h3>
+<p>Estimates reading time using an average reading speed of 200 words per minute. Actual reading time varies by person and content.</p>
+</section>
+
+<section>
+<h2>Who Can Use This Word Counter?</h2>
+<p>This free tool is useful for students, teachers, writers, bloggers, content creators, professionals and anyone who needs to check text length.</p>
+<p>Use it to check school assignments, articles, social media posts, emails, essays and website content.</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this Word Counter free?</h3>
+<p>Yes. You can use it for free without creating an account.</p>
+
+<h3>Does the Word Counter work while typing?</h3>
+<p>Yes. Statistics update automatically as you type or paste text.</p>
+
+<h3>Does it count spaces?</h3>
+<p>It shows both total characters, including spaces, and characters without whitespace.</p>
+
+<h3>How is reading time calculated?</h3>
+<p>Reading time is estimated at 200 words per minute and rounded up to the nearest minute for non-empty text.</p>
+
+<h3>Is my text uploaded to a server?</h3>
+<p>This tool processes text directly in your browser. The counting feature does not send your text to a server.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> for free calculators, converters, PDF tools and more.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+function countText(){
+const text=document.getElementById("textInput").value;
+
+const words=text.trim()===""
+?0
+:text.trim().split(/\s+/u).length;
+
+const characters=Array.from(text).length;
+const noSpaces=Array.from(text.replace(/\s/gu,"")).length;
+
+const sentences=text.trim()===""
+?0
+:(text.match(/[^.!?]+[.!?]+|[^.!?]+$/gu)||[])
+.filter(s=>s.trim().length>0).length;
+
+const paragraphs=text.trim()===""
+?0
+:text.split(/\n\s*\n/u).filter(p=>p.trim().length>0).length;
+
+const reading=words===0?0:Math.ceil(words/200);
+
+document.getElementById("words").textContent=words.toLocaleString("en-IN");
+document.getElementById("characters").textContent=characters.toLocaleString("en-IN");
+document.getElementById("noSpaces").textContent=noSpaces.toLocaleString("en-IN");
+document.getElementById("sentences").textContent=sentences.toLocaleString("en-IN");
+document.getElementById("paragraphs").textContent=paragraphs.toLocaleString("en-IN");
+document.getElementById("reading").textContent=reading+" min";
+}
+
+async function copyText(){
+const text=document.getElementById("textInput").value;
+const message=document.getElementById("message");
+
+if(!text){
+message.textContent="There is no text to copy.";
+return;
+}
+
+try{
+await navigator.clipboard.writeText(text);
+message.textContent="Text copied successfully!";
+}catch(error){
+message.textContent="Copy was blocked by your browser. Please select and copy the text manually.";
+}
+}
+
+function clearText(){
+document.getElementById("textInput").value="";
+document.getElementById("message").textContent="";
+countText();
+}
+
+countText();
+</script>
+
+</body>
+</html>
