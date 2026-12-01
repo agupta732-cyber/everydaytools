@@ -1,13 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image to PDF Converter - Free Online Tool | EverydayTools</title>
-  <meta name="description" content="Convert JPG and PNG images into a single PDF online for free. Choose page size and orientation, arrange images and download your PDF.">
-  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/image-to-pdf.html">
+  <title>Image to PDF Converter Online – JPG and PNG to PDF | EverydayTools</title>
+  <meta name="description" content="Convert JPG and PNG images into a PDF online for free. Arrange images, choose A4 or Letter size, select orientation and download your PDF.">
+  <meta name="keywords" content="image to PDF, JPG to PDF, PNG to PDF, convert image to PDF online, free PDF converter">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/image-to-pdf.html">
+  <meta name="theme-color" content="#2563eb">
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,378 +24,529 @@
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
-    }
+    },
+    "description": "Convert JPG and PNG images into a PDF document online for free."
   }
   </script>
+
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f4f7fb;
-      color: #222;
+      color: #1f2937;
       line-height: 1.6;
     }
     header {
-      background: #1456c0;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
+      background: #ffffff;
+      padding: 17px 20px;
+      border-bottom: 1px solid #e5e7eb;
     }
-    header a { color: white; text-decoration: none; }
+    .header-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .brand { font-size: 21px; }
     main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 20px;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 16px;
     }
-    .tool, .content {
+    .hero, .tool, .content {
       background: white;
-      padding: 22px;
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 24px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      box-shadow: 0 3px 14px rgba(0,0,0,.05);
     }
-    input, select {
+    h1 { margin-top: 0; font-size: 29px; line-height: 1.3; }
+    h2 { font-size: 22px; margin-top: 0; }
+    h3 { font-size: 17px; margin-bottom: 6px; }
+    .muted { color: #64748b; font-size: 14px; }
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 14px 0 6px;
+    }
+    input[type="file"], select {
       width: 100%;
       padding: 12px;
-      margin: 8px 0 15px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       background: white;
+      font-size: 15px;
     }
     button {
-      padding: 12px 18px;
-      margin: 8px 5px 8px 0;
       border: 0;
-      border-radius: 7px;
-      background: #1456c0;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary { background: #444; }
-    button:disabled { opacity: .6; cursor: not-allowed; }
-    #preview {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 12px;
-      margin-top: 15px;
-    }
-    .image-card {
-      border: 1px solid #ddd;
       border-radius: 8px;
-      padding: 8px;
-      text-align: center;
-      overflow: hidden;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 5px 5px 5px 0;
+      background: #2563eb;
+      color: white;
     }
-    .image-card img {
-      width: 100%;
-      height: 100px;
-      object-fit: contain;
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
     }
-    .image-card p {
-      font-size: 12px;
+    .secondary { background: #e2e8f0; color: #1e293b; }
+    .danger { background: #dc2626; }
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .image-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+      min-width: 0;
+    }
+    .image-item img {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+    .image-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .image-name {
+      font-weight: bold;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    .image-actions { flex-shrink: 0; }
+    .image-actions button {
+      padding: 8px 10px;
+      margin: 2px;
+    }
+    #status {
+      margin-top: 15px;
+      font-weight: bold;
       overflow-wrap: anywhere;
     }
-    .image-card button {
-      width: 100%;
-      margin: 3px 0;
-      padding: 7px;
-      font-size: 12px;
+    .success { color: #15803d; }
+    .error { color: #dc2626; }
+    .note {
+      background: #eff6ff;
+      padding: 12px;
+      border-radius: 8px;
+      color: #1e40af;
+      font-size: 14px;
     }
-    .status { min-height: 24px; }
-    .error { color: #c62828; }
-    .success { color: #16803c; }
     footer {
       text-align: center;
-      padding: 25px 12px;
-      background: #e8edf5;
-      margin-top: 30px;
+      padding: 25px 15px;
+      color: #64748b;
+      font-size: 14px;
     }
-    footer a { color: #1456c0; text-decoration: none; }
-    @media(max-width:600px) {
-      main { padding: 12px; }
-      .tool, .content { padding: 16px; }
-      button { width: 100%; margin: 5px 0; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 7px; }
+    @media(max-width: 600px) {
+      .hero, .tool, .content { padding: 18px; }
+      h1 { font-size: 24px; }
+      .settings { grid-template-columns: 1fr; }
+      .image-item { flex-wrap: wrap; }
+      .image-actions { width: 100%; }
     }
   </style>
 </head>
-<body>
 
+<body>
 <header>
-  <h1><a href="index.html">EverydayTools</a></h1>
-  <p>Free online tools for everyday tasks</p>
+  <div class="header-inner">
+    <a class="brand" href="index.html">EverydayTools</a>
+    <a href="index.html">All Tools</a>
+  </div>
 </header>
 
 <main>
+  <section class="hero">
+    <h1>Image to PDF Converter</h1>
+    <p>Convert your JPG and PNG images into a PDF document for free. Arrange your images, choose a page size and download your PDF.</p>
+    <p class="muted">Free online tool · No registration · Images processed in your browser</p>
+  </section>
+
   <section class="tool">
-    <h2>Image to PDF Converter</h2>
-    <p>Select one or more JPG or PNG images and combine them into a PDF document.</p>
+    <h2>Convert Images to PDF</h2>
 
-    <label for="images"><strong>Select Images</strong></label>
-    <input type="file" id="images" accept="image/jpeg,image/png" multiple>
+    <label for="imageFiles">Select JPG or PNG images</label>
+    <input type="file" id="imageFiles" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
+    <p class="muted">You can select up to 30 images. Each image will appear on a separate PDF page.</p>
 
-    <label for="pageSize"><strong>PDF Page Size</strong></label>
-    <select id="pageSize">
-      <option value="a4">A4</option>
-      <option value="letter">Letter</option>
-      <option value="fit">Fit to Image</option>
-    </select>
+    <div id="imageList" aria-live="polite">
+      <p class="muted">No images selected yet.</p>
+    </div>
 
-    <label for="orientation"><strong>Page Orientation</strong></label>
-    <select id="orientation">
-      <option value="portrait">Portrait</option>
-      <option value="landscape">Landscape</option>
-    </select>
+    <div class="settings">
+      <div>
+        <label for="pageSize">PDF page size</label>
+        <select id="pageSize">
+          <option value="a4">A4</option>
+          <option value="letter">Letter</option>
+          <option value="fit">Fit to Image</option>
+        </select>
+      </div>
+      <div>
+        <label for="orientation">Page orientation</label>
+        <select id="orientation">
+          <option value="auto">Auto</option>
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </div>
+    </div>
 
-    <h3>Selected Images</h3>
-    <p>Use the arrows to change image order before creating your PDF.</p>
-    <div id="preview"></div>
+    <p class="note">Your images are processed locally in your browser. They are not uploaded to our server. Keep this page open while creating the PDF.</p>
 
-    <button id="convertBtn" onclick="convertPDF()">Convert to PDF</button>
-    <button class="secondary" onclick="clearImages()">Clear All</button>
+    <button id="convertBtn" type="button">Convert to PDF</button>
+    <button id="clearBtn" type="button" class="secondary">Clear All</button>
 
-    <p id="status" class="status" aria-live="polite"></p>
+    <div id="status" role="status" aria-live="polite"></div>
   </section>
 
   <section class="content">
-    <h2>What Is an Image to PDF Converter?</h2>
-    <p>An image to PDF converter turns image files into PDF pages. It is useful for creating documents, sharing scanned pages, combining photographs, and preparing printable files.</p>
-
     <h2>How to Convert Images to PDF</h2>
     <ol>
-      <li>Select JPG or PNG images from your device.</li>
-      <li>Choose A4, Letter, or Fit to Image page size.</li>
-      <li>Select portrait or landscape orientation.</li>
-      <li>Arrange your images using the arrow buttons.</li>
-      <li>Click Convert to PDF to download your document.</li>
+      <li>Tap the image selection button and choose JPG or PNG files.</li>
+      <li>Use the up and down buttons to arrange your images.</li>
+      <li>Choose A4, Letter or Fit to Image page size.</li>
+      <li>Select Auto, Portrait or Landscape orientation.</li>
+      <li>Tap Convert to PDF and download your document.</li>
     </ol>
+
+    <h2>Why Use This Image to PDF Tool?</h2>
+    <ul>
+      <li>Convert multiple images into one PDF file.</li>
+      <li>Arrange images in your preferred order.</li>
+      <li>Choose common PDF page sizes.</li>
+      <li>Preserve image proportions without stretching or cropping.</li>
+      <li>Use the tool on mobile phones, tablets and computers.</li>
+      <li>No account or registration required.</li>
+    </ul>
+
+    <h2>Example</h2>
+    <p>If you select three JPG photographs and one PNG image, the converter creates one PDF with four pages. You can change their order before creating the file.</p>
 
     <h2>Frequently Asked Questions</h2>
 
-    <h3>Can I convert multiple images into one PDF?</h3>
-    <p>Yes. Select multiple supported images and this tool will place each image on a separate PDF page.</p>
+    <h3>1. Is this image to PDF converter free?</h3>
+    <p>Yes. You can use this tool for free without creating an account.</p>
 
-    <h3>Which image formats are supported?</h3>
-    <p>This tool supports JPG, JPEG, and PNG images.</p>
+    <h3>2. Which image formats are supported?</h3>
+    <p>The tool supports JPG, JPEG and PNG images.</p>
 
-    <h3>Is this image to PDF converter free?</h3>
-    <p>Yes. You can convert images into PDF files without registration or payment.</p>
+    <h3>3. Can I convert multiple images at once?</h3>
+    <p>Yes. You can select up to 30 images and combine them into one PDF document.</p>
 
-    <h3>Are my images uploaded to a server?</h3>
-    <p>The conversion is performed in your browser. Your selected image files are not uploaded to our server by this tool. The PDF library is loaded from a third-party CDN.</p>
+    <h3>4. Can I change the image order?</h3>
+    <p>Yes. Use the up and down buttons next to each image before converting.</p>
+
+    <h3>5. What does Fit to Image mean?</h3>
+    <p>Fit to Image creates a PDF page based on the dimensions of each selected image.</p>
+
+    <h3>6. Are my images uploaded online?</h3>
+    <p>No. Image processing takes place in your browser. The PDF library is loaded from an external content delivery network.</p>
+
+    <h3>7. Why is PDF creation not working?</h3>
+    <p>Check your internet connection because the PDF library must load first. Also make sure your selected files are valid JPG or PNG images.</p>
   </section>
 </main>
 
 <footer>
-  <p>© 2026 EverydayTools. Free tools for everyone.</p>
-  <p>Simple tools to make everyday tasks easier.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="index.html">Home</a>
-  </p>
+  <p>© 2026 EverydayTools. Free tools for everyday use.</p>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="contact.html">Contact</a>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-
 <script>
-  let selectedImages = [];
+  const fileInput = document.getElementById("imageFiles");
+  const imageList = document.getElementById("imageList");
+  const convertBtn = document.getElementById("convertBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const statusBox = document.getElementById("status");
 
-  const imageInput = document.getElementById("images");
+  let images = [];
 
-  imageInput.addEventListener("change", function() {
-    const files = Array.from(this.files);
-    const status = document.getElementById("status");
+  function showStatus(message, type = "") {
+    statusBox.textContent = message;
+    statusBox.className = type;
+  }
 
-    const validFiles = files.filter(file =>
-      ["image/jpeg", "image/png"].includes(file.type)
-    );
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
 
-    if (validFiles.length !== files.length) {
-      status.textContent = "Some files were skipped. Only JPG and PNG images are supported.";
-      status.className = "status error";
-    } else {
-      status.textContent = "";
+  function isSupportedImage(file) {
+    const name = file.name.toLowerCase();
+    return file.type === "image/jpeg" ||
+      file.type === "image/png" ||
+      /\.(jpg|jpeg|png)$/.test(name);
+  }
+
+  function renderImages() {
+    imageList.innerHTML = "";
+
+    if (images.length === 0) {
+      imageList.innerHTML = '<p class="muted">No images selected yet.</p>';
+      convertBtn.disabled = true;
+      return;
     }
 
-    const maxSize = 15 * 1024 * 1024;
-    const oversized = validFiles.filter(file => file.size > maxSize);
+    convertBtn.disabled = false;
 
-    if (oversized.length > 0) {
-      status.textContent = "Some images exceed the 15 MB per-image limit and were skipped.";
-      status.className = "status error";
-    }
+    images.forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "image-item";
 
-    const accepted = validFiles.filter(file => file.size <= maxSize);
-    selectedImages.push(...accepted);
-    renderPreview();
-    imageInput.value = "";
-  });
+      const preview = document.createElement("img");
+      preview.src = item.url;
+      preview.alt = "Preview of " + item.file.name;
 
-  function renderPreview() {
-    const preview = document.getElementById("preview");
-    preview.innerHTML = "";
+      const info = document.createElement("div");
+      info.className = "image-info";
 
-    selectedImages.forEach((file, index) => {
-      const card = document.createElement("div");
-      card.className = "image-card";
+      const name = document.createElement("div");
+      name.className = "image-name";
+      name.textContent = (index + 1) + ". " + item.file.name;
 
-      const img = document.createElement("img");
-      img.alt = file.name;
-      const objectUrl = URL.createObjectURL(file);
-      img.src = objectUrl;
-      img.onload = () => URL.revokeObjectURL(objectUrl);
+      const size = document.createElement("div");
+      size.className = "muted";
+      size.textContent = formatSize(item.file.size);
 
-      const name = document.createElement("p");
-      name.textContent = (index + 1) + ". " + file.name;
+      info.append(name, size);
+
+      const actions = document.createElement("div");
+      actions.className = "image-actions";
 
       const up = document.createElement("button");
-      up.textContent = "Move Up";
+      up.type = "button";
       up.className = "secondary";
+      up.textContent = "↑";
+      up.title = "Move image up";
+      up.setAttribute("aria-label", "Move " + item.file.name + " up");
       up.disabled = index === 0;
-      up.onclick = () => moveImage(index, -1);
+      up.addEventListener("click", () => moveImage(index, -1));
 
       const down = document.createElement("button");
-      down.textContent = "Move Down";
+      down.type = "button";
       down.className = "secondary";
-      down.disabled = index === selectedImages.length - 1;
-      down.onclick = () => moveImage(index, 1);
+      down.textContent = "↓";
+      down.title = "Move image down";
+      down.setAttribute("aria-label", "Move " + item.file.name + " down");
+      down.disabled = index === images.length - 1;
+      down.addEventListener("click", () => moveImage(index, 1));
 
       const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "danger";
       remove.textContent = "Remove";
-      remove.className = "secondary";
-      remove.onclick = () => {
-        selectedImages.splice(index, 1);
-        renderPreview();
-      };
+      remove.addEventListener("click", () => removeImage(index));
 
-      card.append(img, name, up, down, remove);
-      preview.appendChild(card);
+      actions.append(up, down, remove);
+      row.append(preview, info, actions);
+      imageList.appendChild(row);
     });
   }
 
   function moveImage(index, direction) {
     const newIndex = index + direction;
-    if (newIndex < 0 || newIndex >= selectedImages.length) return;
+    if (newIndex < 0 || newIndex >= images.length) return;
 
-    [selectedImages[index], selectedImages[newIndex]] =
-      [selectedImages[newIndex], selectedImages[index]];
-
-    renderPreview();
+    [images[index], images[newIndex]] = [images[newIndex], images[index]];
+    renderImages();
   }
 
-  function clearImages() {
-    selectedImages = [];
-    renderPreview();
-    document.getElementById("images").value = "";
-    document.getElementById("status").textContent = "";
+  function removeImage(index) {
+    URL.revokeObjectURL(images[index].url);
+    images.splice(index, 1);
+    renderImages();
+    showStatus("Image removed.");
   }
 
-  async function convertPDF() {
-    const status = document.getElementById("status");
-    const button = document.getElementById("convertBtn");
+  fileInput.addEventListener("change", () => {
+    const selected = Array.from(fileInput.files);
+    let added = 0;
+    let rejected = 0;
 
-    if (selectedImages.length === 0) {
-      status.textContent = "Please select at least one image.";
-      status.className = "status error";
+    selected.forEach(file => {
+      if (!isSupportedImage(file)) {
+        rejected++;
+        return;
+      }
+
+      if (images.length >= 30) {
+        rejected++;
+        return;
+      }
+
+      images.push({
+        file,
+        url: URL.createObjectURL(file)
+      });
+      added++;
+    });
+
+    fileInput.value = "";
+    renderImages();
+
+    if (added > 0 && rejected === 0) {
+      showStatus(added + " image(s) added.", "success");
+    } else if (added > 0) {
+      showStatus(added + " image(s) added. " + rejected + " file(s) skipped.", "error");
+    } else if (rejected > 0) {
+      showStatus("No supported images added. Choose JPG or PNG files. Maximum 30 images.", "error");
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    images.forEach(item => URL.revokeObjectURL(item.url));
+    images = [];
+    fileInput.value = "";
+    renderImages();
+    showStatus("All images cleared.");
+  });
+
+  function getPageDimensions(imageWidth, imageHeight, pageSize, orientation) {
+    if (pageSize === "fit") {
+      return {
+        width: imageWidth * 0.75,
+        height: imageHeight * 0.75
+      };
+    }
+
+    let width, height;
+
+    if (pageSize === "letter") {
+      width = 612;
+      height = 792;
+    } else {
+      width = 595.28;
+      height = 841.89;
+    }
+
+    if (orientation === "auto") {
+      if (imageWidth > imageHeight) {
+        [width, height] = [height, width];
+      }
+    } else if (orientation === "landscape") {
+      if (height > width) [width, height] = [height, width];
+    } else {
+      if (width > height) [width, height] = [height, width];
+    }
+
+    return { width, height };
+  }
+
+  convertBtn.addEventListener("click", async () => {
+    if (images.length === 0) {
+      showStatus("Please select at least one image.", "error");
       return;
     }
 
     if (!window.PDFLib) {
-      status.textContent = "PDF library could not load. Please refresh and try again.";
-      status.className = "status error";
+      showStatus("PDF library could not load. Check your internet connection and refresh the page.", "error");
       return;
     }
 
-    button.disabled = true;
-    status.textContent = "Creating your PDF...";
-    status.className = "status";
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    showStatus("Creating your PDF. Please wait...");
 
     try {
-      const { PDFDocument } = PDFLib;
-      const pdf = await PDFDocument.create();
+      const { PDFDocument } = window.PDFLib;
+      const pdfDoc = await PDFDocument.create();
 
       const pageSize = document.getElementById("pageSize").value;
       const orientation = document.getElementById("orientation").value;
 
-      for (const file of selectedImages) {
+      for (let i = 0; i < images.length; i++) {
+        showStatus("Processing image " + (i + 1) + " of " + images.length + "...");
+
+        const file = images[i].file;
         const bytes = await file.arrayBuffer();
-        let image;
+        const type = file.type || "";
 
-        if (file.type === "image/png") {
-          image = await pdf.embedPng(bytes);
+        let embeddedImage;
+
+        if (type === "image/png" || /\.png$/i.test(file.name)) {
+          embeddedImage = await pdfDoc.embedPng(bytes);
         } else {
-          image = await pdf.embedJpg(bytes);
+          embeddedImage = await pdfDoc.embedJpg(bytes);
         }
 
-        let pageWidth, pageHeight;
-
-        if (pageSize === "fit") {
-          pageWidth = image.width;
-          pageHeight = image.height;
-        } else {
-          if (pageSize === "a4") {
-            pageWidth = 595.28;
-            pageHeight = 841.89;
-          } else {
-            pageWidth = 612;
-            pageHeight = 792;
-          }
-
-          if (orientation === "landscape") {
-            [pageWidth, pageHeight] = [pageHeight, pageWidth];
-          }
-        }
-
-        const page = pdf.addPage([pageWidth, pageHeight]);
-
-        const margin = pageSize === "fit" ? 0 : 20;
-        const availableWidth = pageWidth - margin * 2;
-        const availableHeight = pageHeight - margin * 2;
-
-        const scale = Math.min(
-          availableWidth / image.width,
-          availableHeight / image.height
+        const dimensions = getPageDimensions(
+          embeddedImage.width,
+          embeddedImage.height,
+          pageSize,
+          orientation
         );
 
-        const width = image.width * scale;
-        const height = image.height * scale;
+        const page = pdfDoc.addPage([dimensions.width, dimensions.height]);
 
-        page.drawImage(image, {
-          x: (pageWidth - width) / 2,
-          y: (pageHeight - height) / 2,
-          width,
-          height
+        const scale = Math.min(
+          dimensions.width / embeddedImage.width,
+          dimensions.height / embeddedImage.height
+        );
+
+        const drawWidth = embeddedImage.width * scale;
+        const drawHeight = embeddedImage.height * scale;
+
+        page.drawImage(embeddedImage, {
+          x: (dimensions.width - drawWidth) / 2,
+          y: (dimensions.height - drawHeight) / 2,
+          width: drawWidth,
+          height: drawHeight
         });
       }
 
-      const pdfBytes = await pdf.save();
+      const pdfBytes = await pdfDoc.save();
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
+      const downloadUrl = URL.createObjectURL(blob);
 
       const link = document.createElement("a");
-      link.href = url;
+      link.href = downloadUrl;
       link.download = "everydaytools-images.pdf";
       document.body.appendChild(link);
       link.click();
       link.remove();
 
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
 
-      status.textContent = "PDF created successfully! Your download should begin shortly.";
-      status.className = "status success";
-
+      showStatus("Success! Your PDF has been created and downloaded.", "success");
     } catch (error) {
-      status.textContent = "Unable to create PDF. Please check your images and try again.";
-      status.className = "status error";
+      console.error(error);
+      showStatus("Could not create the PDF. Check that your images are valid JPG or PNG files and try again.", "error");
     } finally {
-      button.disabled = false;
+      convertBtn.disabled = images.length === 0;
+      clearBtn.disabled = false;
     }
-  }
-</script>
+  });
 
+  renderImages();
+</script>
 </body>
 </html>
