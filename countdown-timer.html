@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Countdown Timer | EverydayTools</title>
+<meta name="description" content="Set a free online countdown timer for hours, minutes and seconds. Start, pause, resume and reset your timer easily on any device.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/countdown-timer.html">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Free Online Countdown Timer",
+  "url":"https://agupta732-cyber.github.io/everydaytools/countdown-timer.html",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
+header{background:#0759c7;color:white;text-align:center;padding:22px 15px}
+header h1{margin:0;font-size:27px}
+header p{margin:5px 0 0}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0000000c}
+h2{color:#0759c7;margin-top:0}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+label{display:block;font-weight:bold;margin-bottom:5px}
+input{width:100%;padding:13px;border:1px solid #bbb;border-radius:7px;font-size:18px;text-align:center}
+.timer{background:#eef5ff;padding:25px 10px;border-radius:12px;text-align:center;margin:20px 0}
+#display{font-size:clamp(40px,10vw,65px);font-weight:bold;color:#0759c7;font-variant-numeric:tabular-nums}
+#status{text-align:center;color:#555}
+.buttons{text-align:center}
+button{border:0;border-radius:7px;padding:13px 20px;background:#0759c7;color:white;font-size:15px;cursor:pointer;margin:7px 5px}
+button:hover{background:#06469b}
+.secondary{background:#555}
+button:disabled{opacity:.5;cursor:not-allowed}
+footer{text-align:center;padding:22px;background:#e8eef7;font-size:14px}
+a{color:#0759c7}
+@media(max-width:450px){.inputs{gap:7px}.tool,.content{padding:17px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Free Online Countdown Timer</h1>
+<p>Set a timer for work, study, cooking and everyday tasks</p>
+</header>
+
+<main class="container">
+
+<section class="tool">
+<h2>Set Your Countdown</h2>
+
+<div class="inputs">
+<div>
+<label for="hours">Hours</label>
+<input type="number" id="hours" min="0" max="99" value="0">
+</div>
+<div>
+<label for="minutes">Minutes</label>
+<input type="number" id="minutes" min="0" max="59" value="5">
+</div>
+<div>
+<label for="seconds">Seconds</label>
+<input type="number" id="seconds" min="0" max="59" value="0">
+</div>
+</div>
+
+<div class="timer">
+<div id="display" role="timer" aria-live="off">00:05:00</div>
+<p id="status" aria-live="polite">Ready to start</p>
+</div>
+
+<div class="buttons">
+<button id="startBtn">Start</button>
+<button id="pauseBtn" class="secondary" disabled>Pause</button>
+<button id="resetBtn" class="secondary">Reset</button>
+</div>
+</section>
+
+<section class="content">
+<h2>How to Use the Countdown Timer</h2>
+<ol>
+<li>Enter the hours, minutes and seconds.</li>
+<li>Click Start to begin the countdown.</li>
+<li>Click Pause to temporarily stop the timer.</li>
+<li>Click Start again to resume.</li>
+<li>Click Reset to return to your original time.</li>
+</ol>
+
+<h2>Where Can You Use a Countdown Timer?</h2>
+<ul>
+<li>Study sessions and productivity breaks.</li>
+<li>Cooking and kitchen activities.</li>
+<li>Exercise and workout sessions.</li>
+<li>Meetings and presentations.</li>
+<li>Daily tasks and time management.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this countdown timer free?</h3>
+<p>Yes. You can use it for free without registration.</p>
+
+<h3>Can I pause and resume the timer?</h3>
+<p>Yes. Use Pause to stop the countdown temporarily and Start to continue.</p>
+
+<h3>Will the timer alert me when it finishes?</h3>
+<p>Yes. The page displays a completion message and attempts to play a short sound. Your browser may require interaction before audio can play.</p>
+
+<h3>Does the timer work on mobile?</h3>
+<p>Yes. It works in modern mobile and desktop browsers while the page remains open.</p>
+
+<h3>Will it continue if I close the page?</h3>
+<p>No. Keep the page open while using the timer. Closing the page stops the countdown.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<p>Simple tools to make everyday tasks easier.</p>
+<p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</p>
+</footer>
+
+<script>
+const hoursInput=document.getElementById("hours");
+const minutesInput=document.getElementById("minutes");
+const secondsInput=document.getElementById("seconds");
+const display=document.getElementById("display");
+const statusText=document.getElementById("status");
+const startBtn=document.getElementById("startBtn");
+const pauseBtn=document.getElementById("pauseBtn");
+const resetBtn=document.getElementById("resetBtn");
+
+let remaining=300;
+let original=300;
+let endTime=0;
+let running=false;
+let interval=null;
+let audioContext=null;
+
+function getInputSeconds(){
+  const h=Number(hoursInput.value);
+  const m=Number(minutesInput.value);
+  const s=Number(secondsInput.value);
+
+  if(hoursInput.value.trim()===""||minutesInput.value.trim()===""||secondsInput.value.trim()===""||
+     !Number.isInteger(h)||!Number.isInteger(m)||!Number.isInteger(s)||
+     h<0||h>99||m<0||m>59||s<0||s>59){
+    return null;
+  }
+
+  return h*3600+m*60+s;
+}
+
+function formatTime(total){
+  total=Math.max(0,Math.ceil(total));
+  const h=Math.floor(total/3600);
+  const m=Math.floor((total%3600)/60);
+  const s=total%60;
+
+  return String(h).padStart(2,"0")+":"+
+    String(m).padStart(2,"0")+":"+
+    String(s).padStart(2,"0");
+}
+
+function showTime(){
+  display.textContent=formatTime(remaining);
+}
+
+function stopInterval(){
+  if(interval!==null){
+    clearInterval(interval);
+    interval=null;
+  }
+}
+
+function playAlert(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+
+    audioContext=audioContext||new AudioCtx();
+    if(audioContext.state==="suspended")audioContext.resume();
+
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    oscillator.type="sine";
+    oscillator.frequency.value=880;
+    gain.gain.value=0.15;
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+
+    gain.gain.setTargetAtTime(0,audioContext.currentTime+0.5,0.1);
+    oscillator.stop(audioContext.currentTime+1);
+  }catch(error){
+    console.log("Audio alert unavailable.");
+  }
+}
+
+function finish(){
+  running=false;
+  remaining=0;
+  stopInterval();
+  showTime();
+  startBtn.disabled=false;
+  pauseBtn.disabled=true;
+  statusText.textContent="Time is up!";
+  playAlert();
+}
+
+function update(){
+  if(!running)return;
+
+  remaining=Math.max(0,(endTime-Date.now())/1000);
+
+  if(remaining<=0){
+    finish();
+  }else{
+    showTime();
+  }
+}
+
+function start(){
+  if(running)return;
+
+  if(remaining<=0){
+    const inputSeconds=getInputSeconds();
+    if(inputSeconds===null||inputSeconds===0){
+      statusText.textContent="Enter a valid time greater than zero.";
+      return;
+    }
+    remaining=inputSeconds;
+    original=inputSeconds;
+  }
+
+  endTime=Date.now()+remaining*1000;
+  running=true;
+  startBtn.disabled=true;
+  pauseBtn.disabled=false;
+  statusText.textContent="Countdown running";
+
+  if(audioContext&&audioContext.state==="suspended"){
+    audioContext.resume();
+  }
+
+  stopInterval();
+  interval=setInterval(update,200);
+  update();
+}
+
+function pause(){
+  if(!running)return;
+
+  remaining=Math.max(0,(endTime-Date.now())/1000);
+  running=false;
+  stopInterval();
+  showTime();
+  startBtn.disabled=false;
+  pauseBtn.disabled=true;
+  statusText.textContent="Countdown paused";
+
+  if(remaining<=0)finish();
+}
+
+function reset(){
+  running=false;
+  stopInterval();
+
+  const inputSeconds=getInputSeconds();
+  if(inputSeconds===null){
+    remaining=0;
+    original=0;
+    statusText.textContent="Enter valid hours, minutes and seconds.";
+  }else{
+    remaining=inputSeconds;
+    original=inputSeconds;
+    statusText.textContent="Timer reset";
+  }
+
+  showTime();
+  startBtn.disabled=false;
+  pauseBtn.disabled=true;
+}
+
+startBtn.addEventListener("click",start);
+pauseBtn.addEventListener("click",pause);
+resetBtn.addEventListener("click",reset);
+
+[hoursInput,minutesInput,secondsInput].forEach(input=>{
+  input.addEventListener("input",()=>{
+    if(!running)reset();
+  });
+});
+
+showTime();
+</script>
+
+</body>
+</html>
