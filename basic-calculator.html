@@ -2,458 +2,241 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Free Online Basic Calculator – Add, Subtract, Multiply & Divide</title>
-
-<meta name="description" content="Use our free online basic calculator for addition, subtraction, multiplication, division and percentages. Easy calculator for everyday maths on mobile and desktop.">
-
+<title>Free Online Basic Calculator - EverydayTools</title>
+<meta name="description" content="Use this free online basic calculator for addition, subtraction, multiplication and division. Calculate quickly on your phone or computer.">
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/basic-calculator.html">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Free Online Basic Calculator",
-  "url": "https://agupta732-cyber.github.io/everydaytools/basic-calculator.html",
-  "description": "A free online calculator for addition, subtraction, multiplication, division and percentage calculations.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-</script>
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f7fb;
-  color:#222;
-  line-height:1.7;
-}
-header{
-  background:#1456c0;
-  color:white;
-  text-align:center;
-  padding:22px 15px;
-}
-header a{
-  color:white;
-  text-decoration:none;
-}
-main{
-  max-width:900px;
-  margin:25px auto;
-  padding:16px;
-}
-.tool,.content{
-  background:white;
-  padding:24px;
-  border-radius:12px;
-  margin-bottom:22px;
-  box-shadow:0 2px 10px rgba(0,0,0,.05);
-}
-.calculator{
-  max-width:390px;
-  margin:20px auto;
-  background:#202938;
-  padding:15px;
-  border-radius:14px;
-}
-#display{
-  width:100%;
-  height:75px;
-  padding:15px;
-  margin-bottom:12px;
-  border:0;
-  border-radius:8px;
-  background:#f7f9fc;
-  color:#172033;
-  font-size:27px;
-  text-align:right;
-}
-.keys{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-}
-.keys button{
-  height:60px;
-  border:0;
-  border-radius:8px;
-  font-size:21px;
-  background:#e7ebf2;
-  color:#172033;
-  cursor:pointer;
-}
-.keys button.operator{
-  background:#dce8ff;
-  color:#1456c0;
-  font-weight:bold;
-}
-.keys button.equal{
-  background:#1456c0;
-  color:white;
-}
-.keys button.clear{
-  background:#f8dddd;
-  color:#b3261e;
-}
-.keys button:active{opacity:.75}
-.hint{
-  color:#667085;
-  font-size:13px;
-  text-align:center;
-}
-.status{
-  text-align:center;
-  min-height:24px;
-  color:#b3261e;
-}
-.content h2{color:#1456c0;margin-top:28px}
-.content h2:first-child{margin-top:0}
-.content h3{margin-top:22px}
-.content li{margin-bottom:7px}
-.example{
-  background:#f1f5ff;
-  border-left:4px solid #1456c0;
-  padding:12px 16px;
-  margin:15px 0;
-  border-radius:5px;
-}
-footer{
-  text-align:center;
-  padding:25px 12px;
-  background:#e8edf5;
-  margin-top:30px;
-}
-footer a{
-  color:#1456c0;
-  text-decoration:none;
-}
-@media(max-width:600px){
-  main{padding:12px}
-  .tool,.content{padding:17px}
-  .keys button{height:56px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#263244;line-height:1.7}
+header{background:#172554;color:white;text-align:center;padding:24px 15px}
+header h1{margin:0;font-size:28px}
+header p{margin:5px 0 0;color:#dbeafe}
+main{max-width:850px;margin:auto;padding:22px 15px}
+.card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:22px;margin-bottom:20px}
+h2{color:#172554;font-size:21px;margin-top:0}
+h3{color:#1d4ed8;font-size:17px}
+.calculator{max-width:390px;margin:auto;background:#172554;padding:16px;border-radius:14px}
+.display{width:100%;height:75px;border:0;border-radius:8px;margin-bottom:12px;padding:12px;text-align:right;font-size:30px;background:#f8fafc;color:#172554}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.keys button{height:58px;border:0;border-radius:8px;font-size:21px;font-weight:bold;background:#e2e8f0;color:#172554;cursor:pointer}
+.keys button:hover{background:#cbd5e1}
+.keys .operator{background:#bfdbfe;color:#1e40af}
+.keys .clear{background:#fecaca;color:#991b1b}
+.keys .equal{background:#2563eb;color:white}
+.keys .zero{grid-column:span 2}
+.info{color:#475569;font-size:15px}
+.links a{color:#2563eb;text-decoration:none;margin-right:12px}
+.links a:hover{text-decoration:underline}
+footer{background:#172554;color:white;text-align:center;padding:22px 12px;margin-top:25px}
+footer a{color:white;text-decoration:none;margin:0 7px;font-size:14px}
+footer p{color:#dbeafe;font-size:14px}
+@media(max-width:420px){.keys button{height:54px}.card{padding:17px}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1><a href="index.html">EverydayTools</a></h1>
-  <p>Free online tools for everyday tasks</p>
+<h1>Basic Calculator</h1>
+<p>Free Online Calculator for Everyday Mathematics</p>
 </header>
 
 <main>
 
-<section class="tool">
-  <h2>Free Online Basic Calculator</h2>
-  <p>Perform everyday maths calculations quickly and easily. Use the buttons or your keyboard to add, subtract, multiply, divide and calculate percentages.</p>
+<section class="card">
+<h2>Online Basic Calculator</h2>
+<p class="info">
+Perform addition, subtraction, multiplication and division
+using this simple online calculator. Enter numbers by
+tapping the buttons or using your keyboard.
+</p>
 
-  <div class="calculator">
-    <input type="text" id="display" value="0" readonly aria-label="Calculator display">
+<div class="calculator">
+<input id="display" class="display" type="text" value="0"
+aria-label="Calculator display" readonly>
 
-    <div class="keys">
-      <button class="clear" onclick="clearDisplay()">AC</button>
-      <button class="operator" onclick="deleteLast()">DEL</button>
-      <button class="operator" onclick="percentage()">%</button>
-      <button class="operator" onclick="appendOperator('/')">÷</button>
+<div class="keys">
+<button class="clear" onclick="clearDisplay()">AC</button>
+<button onclick="deleteLast()">DEL</button>
+<button onclick="appendValue('%')">%</button>
+<button class="operator" onclick="appendValue('/')">÷</button>
 
-      <button onclick="appendNumber('7')">7</button>
-      <button onclick="appendNumber('8')">8</button>
-      <button onclick="appendNumber('9')">9</button>
-      <button class="operator" onclick="appendOperator('*')">×</button>
+<button onclick="appendValue('7')">7</button>
+<button onclick="appendValue('8')">8</button>
+<button onclick="appendValue('9')">9</button>
+<button class="operator" onclick="appendValue('*')">×</button>
 
-      <button onclick="appendNumber('4')">4</button>
-      <button onclick="appendNumber('5')">5</button>
-      <button onclick="appendNumber('6')">6</button>
-      <button class="operator" onclick="appendOperator('-')">−</button>
+<button onclick="appendValue('4')">4</button>
+<button onclick="appendValue('5')">5</button>
+<button onclick="appendValue('6')">6</button>
+<button class="operator" onclick="appendValue('-')">−</button>
 
-      <button onclick="appendNumber('1')">1</button>
-      <button onclick="appendNumber('2')">2</button>
-      <button onclick="appendNumber('3')">3</button>
-      <button class="operator" onclick="appendOperator('+')">+</button>
+<button onclick="appendValue('1')">1</button>
+<button onclick="appendValue('2')">2</button>
+<button onclick="appendValue('3')">3</button>
+<button class="operator" onclick="appendValue('+')">+</button>
 
-      <button onclick="toggleSign()">+/-</button>
-      <button onclick="appendNumber('0')">0</button>
-      <button onclick="appendDecimal()">.</button>
-      <button class="equal" onclick="calculate()">=</button>
-    </div>
-  </div>
-
-  <p class="hint">Keyboard support: numbers, +, -, *, /, Enter, Backspace and Escape.</p>
-  <p id="status" class="status" aria-live="polite"></p>
+<button class="zero" onclick="appendValue('0')">0</button>
+<button onclick="appendValue('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+</div>
 </section>
 
-<section class="content">
-
-<h2>What Is a Basic Calculator?</h2>
-
-<p>A basic calculator is a simple mathematical tool used to perform common arithmetic operations. It helps users calculate totals, differences, products, quotients and percentages without performing calculations manually.</p>
-
-<p>This free online calculator is designed for everyday use. You can use it for shopping calculations, household expenses, school mathematics, budgeting, checking prices and other routine calculations.</p>
-
-<h2>Basic Calculator Operations</h2>
-
-<h3>1. Addition (+)</h3>
-<p>Addition combines two or more numbers to find their total.</p>
-<div class="example">
-<strong>Example:</strong> 25 + 15 = 40
-</div>
-
-<h3>2. Subtraction (−)</h3>
-<p>Subtraction finds the difference between numbers by taking one number away from another.</p>
-<div class="example">
-<strong>Example:</strong> 100 − 35 = 65
-</div>
-
-<h3>3. Multiplication (×)</h3>
-<p>Multiplication is a faster way of adding the same number repeatedly.</p>
-<div class="example">
-<strong>Example:</strong> 12 × 5 = 60
-</div>
-
-<h3>4. Division (÷)</h3>
-<p>Division splits a number into equal parts or groups.</p>
-<div class="example">
-<strong>Example:</strong> 100 ÷ 4 = 25
-</div>
-
-<h3>5. Percentage (%)</h3>
-<p>The percentage button divides the current number by 100.</p>
-<div class="example">
-<strong>Example:</strong> 250 → % = 2.5
-</div>
-
-<h2>How to Use This Online Calculator</h2>
-
-<ol>
-<li>Open the calculator on this page.</li>
+<section class="card">
+<h2>How to Use This Calculator</h2>
+<ol class="info">
 <li>Enter the first number.</li>
-<li>Select an operation such as addition, subtraction, multiplication or division.</li>
-<li>Enter the next number.</li>
-<li>Press the equals button to display the answer.</li>
-<li>Press AC to clear the calculation and start again.</li>
+<li>Select an operation such as addition or multiplication.</li>
+<li>Enter the second number.</li>
+<li>Press the equals button to see the result.</li>
+<li>Use AC to clear the calculation and start again.</li>
 </ol>
+</section>
 
-<h2>Where Can You Use a Basic Calculator?</h2>
+<section class="card">
+<h2>Basic Mathematical Operations</h2>
 
-<ul>
-<li><strong>Shopping:</strong> Add product prices and calculate shopping totals.</li>
-<li><strong>Budgeting:</strong> Add monthly expenses and compare costs.</li>
-<li><strong>Education:</strong> Practise basic arithmetic and check maths answers.</li>
-<li><strong>Work:</strong> Calculate quantities, totals and simple figures.</li>
-<li><strong>Daily life:</strong> Split bills, calculate differences and work with decimal numbers.</li>
-</ul>
+<h3>Addition (+)</h3>
+<p class="info">Addition combines two or more numbers. Example: 15 + 5 = 20.</p>
 
-<h2>Benefits of Using an Online Calculator</h2>
+<h3>Subtraction (−)</h3>
+<p class="info">Subtraction finds the difference between numbers. Example: 20 − 8 = 12.</p>
 
-<p>An online calculator is convenient because it is available through a web browser without installing additional software. This calculator works on smartphones, tablets and desktop computers. It is free to use and does not require registration.</p>
+<h3>Multiplication (×)</h3>
+<p class="info">Multiplication calculates the product of numbers. Example: 6 × 4 = 24.</p>
 
-<p>The calculations are performed directly in your browser. You can use the tool whenever you need a quick answer to a basic arithmetic problem.</p>
+<h3>Division (÷)</h3>
+<p class="info">Division splits a number into equal parts. Example: 30 ÷ 5 = 6.</p>
+</section>
 
+<section class="card">
 <h2>Frequently Asked Questions</h2>
 
 <h3>Is this online calculator free?</h3>
-<p>Yes. EverydayTools provides this basic calculator free of charge. No registration or subscription is required.</p>
+<p class="info">Yes. You can use this basic calculator for free without creating an account.</p>
 
-<h3>Can I use this calculator on my mobile phone?</h3>
-<p>Yes. The calculator is designed for mobile phones, tablets and desktop computers.</p>
+<h3>Can I use it on my mobile phone?</h3>
+<p class="info">Yes. The calculator is designed to work on supported mobile phones, tablets and computers.</p>
 
-<h3>Does the calculator support decimal numbers?</h3>
-<p>Yes. You can enter decimal numbers and perform basic arithmetic with them.</p>
+<h3>What calculations can it perform?</h3>
+<p class="info">It supports addition, subtraction, multiplication, division and percentage calculations.</p>
 
-<h3>Can I calculate percentages?</h3>
-<p>Yes. The percentage button converts the currently entered number into its percentage value by dividing it by 100.</p>
+<h3>Can I use my keyboard?</h3>
+<p class="info">Yes. You can enter numbers and operators using your keyboard. Press Enter to calculate and Escape to clear.</p>
 
-<h3>Can I use my computer keyboard?</h3>
-<p>Yes. Enter numbers and arithmetic operators using your keyboard. Press Enter to calculate, Backspace to delete the last character and Escape to clear the calculator.</p>
+<h3>Does it require installation?</h3>
+<p class="info">No. Open this page in your web browser and start calculating.</p>
+</section>
 
-<h3>What happens if I divide by zero?</h3>
-<p>Division by zero is mathematically undefined. The calculator will display an error message instead of a numerical result.</p>
-
-<h3>Do I need to download an application?</h3>
-<p>No. Open this webpage in your browser and start calculating immediately.</p>
-
+<section class="card">
+<h2>Explore More Free Tools</h2>
+<p class="links">
+<a href="percentage-calculator.html">Percentage Calculator</a>
+<a href="discount-calculator.html">Discount Calculator</a>
+<a href="gst-calculator.html">GST Calculator</a>
+<a href="emi-calculator.html">EMI Calculator</a>
+<a href="index.html">All Tools</a>
+</p>
 </section>
 
 </main>
 
 <footer>
-  <p>© 2026 EverydayTools. Free tools for everyone.</p>
-  <p>Simple tools to make everyday tasks easier.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="index.html">Home</a>
-  </p>
+<p><strong>EverydayTools</strong></p>
+<p>Free and useful online tools for everyday tasks.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="how-to-use.html">How to Use</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="contact.html">Contact</a>
+</p>
+<p>© <span id="year"></span> EverydayTools. All rights reserved.</p>
 </footer>
 
 <script>
-const display=document.getElementById("display");
-const status=document.getElementById("status");
-let expression="";
-let justCalculated=false;
+const display = document.getElementById("display");
+let expression = "";
 
 function updateDisplay(){
-  display.value=expression||"0";
+display.value = expression || "0";
+}
+
+function appendValue(value){
+if(expression.length >= 40) return;
+
+if(value === "."){
+const current = expression.split(/[+\-*/%]/).pop();
+if(current.includes(".")) return;
+}
+
+if("+-*/%".includes(value)){
+if(!expression && value !== "-") return;
+if(/[+\-*/%]$/.test(expression)){
+expression = expression.slice(0,-1);
+}
+}
+
+expression += value;
+updateDisplay();
 }
 
 function clearDisplay(){
-  expression="";
-  justCalculated=false;
-  status.textContent="";
-  updateDisplay();
-}
-
-function appendNumber(number){
-  if(justCalculated){
-    expression="";
-    justCalculated=false;
-  }
-  if(expression.length>=100)return;
-  expression+=number;
-  updateDisplay();
-}
-
-function appendDecimal(){
-  if(justCalculated){
-    expression="";
-    justCalculated=false;
-  }
-  const current=expression.split(/[+\-*/]/).pop();
-  if(!current.includes(".")){
-    expression+=current===""?"0.":".";
-  }
-  updateDisplay();
-}
-
-function appendOperator(operator){
-  if(!expression){
-    if(operator==="-"){
-      expression="-";
-      updateDisplay();
-    }
-    return;
-  }
-
-  justCalculated=false;
-
-  if(/[+\-*/.]$/.test(expression)){
-    if(/[+\-*/]$/.test(expression)){
-      expression=expression.slice(0,-1)+operator;
-    }
-  }else{
-    expression+=operator;
-  }
-
-  updateDisplay();
+expression = "";
+updateDisplay();
 }
 
 function deleteLast(){
-  expression=expression.slice(0,-1);
-  justCalculated=false;
-  updateDisplay();
-}
-
-function toggleSign(){
-  if(!expression){
-    expression="-";
-    updateDisplay();
-    return;
-  }
-
-  if(/[+\-*/]$/.test(expression))return;
-
-  const match=expression.match(/(\d*\.?\d+)$/);
-  if(!match)return;
-
-  const start=match.index;
-  const previous=expression[start-1];
-
-  if(previous==="-"){
-    const beforeMinus=expression[start-2];
-
-    if(start-1===0||/[+\-*/]/.test(beforeMinus)){
-      expression=expression.slice(0,start-1)+expression.slice(start);
-    }else{
-      expression=expression.slice(0,start)+"-"+expression.slice(start);
-    }
-  }else{
-    expression=expression.slice(0,start)+"-"+expression.slice(start);
-  }
-
-  updateDisplay();
-}
-
-function percentage(){
-  if(!expression||/[+\-*/.]$/.test(expression))return;
-
-  const match=expression.match(/(\d*\.?\d+)$/);
-  if(!match)return;
-
-  const start=match.index;
-  const number=Number(match[0])/100;
-
-  expression=expression.slice(0,start)+String(number);
-  updateDisplay();
+expression = expression.slice(0,-1);
+updateDisplay();
 }
 
 function calculate(){
-  if(!expression)return;
+if(!expression) return;
 
-  if(/[+\-*/.]$/.test(expression)){
-    status.textContent="Please complete the calculation.";
-    return;
-  }
+if(!/^[0-9+\-*/%.() ]+$/.test(expression)){
+display.value = "Invalid input";
+expression = "";
+return;
+}
 
-  try{
-    if(!/^[0-9+\-*/. ]+$/.test(expression)){
-      throw new Error("Invalid calculation");
-    }
+try{
+const result = Function('"use strict"; return (' + expression + ')')();
 
-    const result=Function('"use strict";return ('+expression+')')();
+if(!Number.isFinite(result)){
+display.value = "Cannot calculate";
+expression = "";
+return;
+}
 
-    if(!Number.isFinite(result)){
-      throw new Error("Invalid result");
-    }
+expression = String(Number(result.toPrecision(12)));
+updateDisplay();
 
-    expression=String(Number(result.toPrecision(12)));
-    justCalculated=true;
-    status.textContent="";
-    updateDisplay();
-
-  }catch(error){
-    status.textContent="Invalid calculation. Please check your numbers.";
-  }
+}catch(error){
+display.value = "Invalid input";
+expression = "";
+}
 }
 
 document.addEventListener("keydown",function(event){
-  if(/^[0-9]$/.test(event.key)){
-    appendNumber(event.key);
-  }else if(["+","-","*","/"].includes(event.key)){
-    appendOperator(event.key);
-  }else if(event.key==="."){
-    appendDecimal();
-  }else if(event.key==="Enter"||event.key==="="){
-    event.preventDefault();
-    calculate();
-  }else if(event.key==="Backspace"){
-    deleteLast();
-  }else if(event.key==="Escape"){
-    clearDisplay();
-  }
+if(/^[0-9.+\-*/%]$/.test(event.key)){
+appendValue(event.key);
+}else if(event.key === "Enter"){
+event.preventDefault();
+calculate();
+}else if(event.key === "Backspace"){
+deleteLast();
+}else if(event.key === "Escape"){
+clearDisplay();
+}
 });
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
