@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free QR Code Generator Online - Create QR Codes | EverydayTools</title>
+<meta name="description" content="Create free QR codes online for website links, text, contact details and more. Generate and download QR code images instantly with EverydayTools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/qr-code-generator.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:850px;margin:35px auto;padding:20px}
+.card,section{background:white;padding:26px;border-radius:14px;border:1px solid #e5eaf1;margin-bottom:20px}
+h1{font-size:30px;margin-top:0}
+p{line-height:1.7;color:#526174}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+textarea,input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+textarea{min-height:110px;resize:vertical}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;cursor:pointer;margin-top:18px;margin-right:8px}
+button:hover{background:#2347c5}
+.secondary{background:#64748b}
+#qrArea{display:none;text-align:center;background:#f8fafc;padding:22px;border-radius:10px;margin-top:22px}
+#qrCanvas{max-width:100%;height:auto;border:10px solid white}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:550px){main{padding:12px}h1{font-size:25px}.card,section{padding:19px}}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools QR Code Generator",
+ "url":"https://agupta732-cyber.github.io/everydaytools/qr-code-generator.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "description":"Free online QR code generator for website links and text."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free Online QR Code Generator</h1>
+
+<p>Create QR codes instantly for website URLs, plain text, contact information and other content. Generate your QR code and download it as a PNG image.</p>
+
+<label for="qrType">Choose QR Code Type</label>
+<select id="qrType" onchange="updateInput()">
+<option value="url">Website URL</option>
+<option value="text">Plain Text</option>
+<option value="email">Email Address</option>
+<option value="phone">Phone Number</option>
+</select>
+
+<div id="inputArea">
+<label for="qrInput">Enter Website URL</label>
+<input id="qrInput" type="text" placeholder="https://example.com">
+</div>
+
+<button onclick="generateQR()">Generate QR Code</button>
+
+<div id="qrArea">
+<h2>Your QR Code</h2>
+<canvas id="qrCanvas" width="300" height="300"></canvas>
+<br>
+<button onclick="downloadQR()">Download QR Code</button>
+<button class="secondary" onclick="clearQR()">Clear</button>
+<p id="status" aria-live="polite"></p>
+</div>
+</div>
+
+<section>
+<h2>How to Use the QR Code Generator</h2>
+<ol>
+<li>Select the type of QR code you want to create.</li>
+<li>Enter your website link, text, email or phone number.</li>
+<li>Click Generate QR Code.</li>
+<li>Download the generated QR code as a PNG image.</li>
+<li>Scan it with a phone camera to test it.</li>
+</ol>
+</section>
+
+<section>
+<h2>What Is a QR Code?</h2>
+<p>A QR code is a two-dimensional barcode that stores information. A smartphone camera or QR scanning application can read the code and display its contents.</p>
+
+<h2>Where Can You Use QR Codes?</h2>
+<ul>
+<li>Website links and online stores</li>
+<li>Business cards and contact information</li>
+<li>Restaurant menus</li>
+<li>Product packaging</li>
+<li>Event invitations</li>
+<li>Printed advertisements and posters</li>
+</ul>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this QR Code Generator free?</h3>
+<p>Yes. You can generate and download QR codes without registration or payment.</p>
+
+<h3>Can I create a QR code for a website?</h3>
+<p>Yes. Select Website URL, enter your complete web address and generate the code.</p>
+
+<h3>Can I download my QR code?</h3>
+<p>Yes. You can download the generated code as a PNG image.</p>
+
+<h3>Do QR codes expire?</h3>
+<p>This generator creates static QR codes. They do not have an automatic expiry date, but the destination website or information may change or become unavailable.</p>
+
+<h3>Does the QR code generator work offline?</h3>
+<p>The page needs an internet connection to load its QR code library. After the library has loaded, QR generation happens in your browser.</p>
+
+<h3>Is my information uploaded?</h3>
+<p>The QR content is processed in your browser by the QR library. Avoid entering passwords or confidential information into QR codes.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> for free calculators, converters and productivity tools.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+let qrLibraryLoaded=false;
+
+function loadQRLibrary(){
+return new Promise((resolve,reject)=>{
+if(window.QRCode){
+resolve();
+return;
+}
+const script=document.createElement("script");
+script.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+script.onload=()=>resolve();
+script.onerror=()=>reject(new Error("Could not load QR code library."));
+document.head.appendChild(script);
+});
+}
+
+function updateInput(){
+const type=document.getElementById("qrType").value;
+const area=document.getElementById("inputArea");
+
+let label="";
+let placeholder="";
+
+if(type==="url"){
+label="Enter Website URL";
+placeholder="https://example.com";
+}else if(type==="text"){
+label="Enter Your Text";
+placeholder="Enter any text";
+}else if(type==="email"){
+label="Enter Email Address";
+placeholder="example@email.com";
+}else{
+label="Enter Phone Number";
+placeholder="+919876543210";
+}
+
+const inputType=type==="email"?"email":"text";
+
+area.innerHTML=`
+<label for="qrInput">${label}</label>
+${type==="text"
+?'<textarea id="qrInput" placeholder="'+placeholder+'"></textarea>'
+:'<input id="qrInput" type="'+inputType+'" placeholder="'+placeholder+'">'}
+`;
+
+document.getElementById("qrArea").style.display="none";
+}
+
+function generateQR(){
+const type=document.getElementById("qrType").value;
+const input=document.getElementById("qrInput").value.trim();
+
+if(!input){
+alert("Please enter some information.");
+return;
+}
+
+let content=input;
+
+if(type==="url"){
+try{
+const url=new URL(input);
+if(!["http:","https:"].includes(url.protocol)){
+throw new Error("Invalid protocol");
+}
+}catch(error){
+alert("Please enter a valid website URL starting with https:// or http://");
+return;
+}
+}
+else if(type==="email"){
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input)){
+alert("Please enter a valid email address.");
+return;
+}
+content="mailto:"+input;
+}
+else if(type==="phone"){
+if(!/^\+?[0-9\s().-]{7,20}$/.test(input)){
+alert("Please enter a valid phone number.");
+return;
+}
+content="tel:"+input.replace(/[\s().-]/g,"");
+}
+
+if(content.length>2000){
+alert("Please use shorter text (maximum 2,000 characters).");
+return;
+}
+
+const canvas=document.getElementById("qrCanvas");
+const ctx=canvas.getContext("2d");
+ctx.clearRect(0,0,300,300);
+
+loadQRLibrary().then(()=>{
+const holder=document.createElement("div");
+new QRCode(holder,{
+text:content,
+width:300,
+height:300,
+correctLevel:QRCode.CorrectLevel.M
+});
+
+const qrImage=holder.querySelector("img");
+const qrCanvas=holder.querySelector("canvas");
+
+function showImage(source){
+const img=new Image();
+img.onload=()=>{
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,300,300);
+ctx.drawImage(img,0,0,300,300);
+document.getElementById("qrArea").style.display="block";
+document.getElementById("status").textContent="QR code generated successfully!";
+};
+img.onerror=()=>{
+alert("Could not create QR image. Please try again.");
+};
+img.src=source;
+}
+
+if(qrImage&&qrImage.src){
+showImage(qrImage.src);
+}else if(qrCanvas){
+showImage(qrCanvas.toDataURL("image/png"));
+}else{
+alert("QR code generation failed. Please try again.");
+}
+}).catch(()=>{
+alert("Could not load the QR code library. Please check your internet connection and try again.");
+});
+}
+
+function downloadQR(){
+const canvas=document.getElementById("qrCanvas");
+if(!canvas.toDataURL){
+alert("Generate a QR code first.");
+return;
+}
+const link=document.createElement("a");
+link.download="everydaytools-qr-code.png";
+link.href=canvas.toDataURL("image/png");
+link.click();
+}
+
+function clearQR(){
+document.getElementById("qrArea").style.display="none";
+document.getElementById("status").textContent="";
+document.getElementById("qrInput").value="";
+}
+</script>
+
+</body>
+</html>
