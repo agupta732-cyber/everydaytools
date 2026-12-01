@@ -1,623 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EverydayTools - Free Online Calculators, Converters & Utilities</title>
+<meta name="description" content="Use free online everyday tools including calculators, converters, text tools, PDF tools, image tools and productivity utilities.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/">
+<meta property="og:title" content="EverydayTools - Free Online Tools">
+<meta property="og:description" content="Free calculators, converters, text tools, PDF utilities and more.">
+<meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/">
+<meta property="og:type" content="website">
 
-  <title>EverydayTools - Free Online Calculators, Converters & Utilities</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;color:#202938;line-height:1.6}
+header{background:#172554;color:white;padding:25px 16px 30px;text-align:center}
+header h1{margin:0 0 8px;font-size:32px}
+header p{margin:0;color:#dbeafe;font-size:15px}
+.container{max-width:1100px;margin:auto;padding:22px 16px}
+.search-box{margin:0 auto 20px;max-width:650px}
+.search-box input{width:100%;padding:15px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;outline:none;background:white}
+.search-box input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #dbeafe}
+.category-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:25px}
+.category-buttons button{border:1px solid #cbd5e1;background:white;color:#334155;padding:9px 15px;border-radius:25px;cursor:pointer;font-size:14px}
+.category-buttons button.active,.category-buttons button:hover{background:#2563eb;color:white;border-color:#2563eb}
+.section-title{font-size:23px;margin:25px 0 15px;color:#172554}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.tool-card{display:block;background:white;padding:19px;border-radius:12px;text-decoration:none;color:#202938;border:1px solid #e2e8f0;box-shadow:0 2px 7px rgba(0,0,0,.04);transition:transform .2s,box-shadow .2s}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.09);border-color:#93c5fd}
+.tool-icon{font-size:27px;display:block;margin-bottom:8px}
+.tool-card h3{margin:0 0 6px;font-size:17px;color:#1d4ed8}
+.tool-card p{margin:0;font-size:13px;color:#64748b}
+.no-results{display:none;text-align:center;padding:25px;color:#64748b;background:white;border-radius:10px}
+.info-section{background:white;margin-top:35px;padding:23px;border-radius:12px;border:1px solid #e2e8f0}
+.info-section h2{color:#172554;font-size:22px;margin-top:0}
+.info-section h3{color:#1e40af;font-size:17px;margin-bottom:5px}
+.info-section p{color:#475569;font-size:15px}
+.faq-item{border-bottom:1px solid #e2e8f0;padding:12px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-item h3{margin:0 0 5px}
+.faq-item p{margin:0}
+footer{background:#172554;color:white;text-align:center;padding:25px 15px;margin-top:35px}
+footer p{margin:5px 0;font-size:14px;color:#dbeafe}
+footer a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+footer a:hover{text-decoration:underline}
+@media(max-width:600px){
+header h1{font-size:27px}
+.container{padding:17px 12px}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool-card{padding:14px}
+.tool-card h3{font-size:15px}
+.tool-card p{font-size:12px}
+.tool-icon{font-size:24px}
+}
+@media(max-width:350px){.tools-grid{grid-template-columns:1fr}}
+</style>
 
-  <meta name="description" content="Use free online everyday tools including calculators, converters, text tools, PDF tools, image tools and productivity utilities. Fast, simple and easy to use.">
-
-  <meta name="keywords" content="free online tools, online calculator, age calculator, GST calculator, EMI calculator, word counter, PDF tools, image compressor, unit converter">
-
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/">
-
-  <meta property="og:title" content="EverydayTools - Free Online Tools">
-  <meta property="og:description" content="Free calculators, converters, text tools, PDF utilities and more.">
-  <meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/">
-  <meta property="og:type" content="website">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f5f7fb;
-      color: #202938;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #172554;
-      color: white;
-      padding: 25px 16px 30px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
-    }
-
-    header p {
-      margin: 0;
-      color: #dbeafe;
-      font-size: 15px;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 22px 16px;
-    }
-
-    .search-box {
-      margin: 0 auto 20px;
-      max-width: 650px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 16px;
-      outline: none;
-      background: white;
-    }
-
-    .search-box input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px #dbeafe;
-    }
-
-    .category-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 9px;
-      margin-bottom: 25px;
-    }
-
-    .category-buttons button {
-      border: 1px solid #cbd5e1;
-      background: white;
-      color: #334155;
-      padding: 9px 15px;
-      border-radius: 25px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .category-buttons button.active,
-    .category-buttons button:hover {
-      background: #2563eb;
-      color: white;
-      border-color: #2563eb;
-    }
-
-    .section-title {
-      font-size: 23px;
-      margin: 25px 0 15px;
-      color: #172554;
-    }
-
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
-
-    .tool-card {
-      display: block;
-      background: white;
-      padding: 19px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #202938;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 7px rgba(0,0,0,0.04);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .tool-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.09);
-      border-color: #93c5fd;
-    }
-
-    .tool-icon {
-      font-size: 27px;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .tool-card h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
-      color: #1d4ed8;
-    }
-
-    .tool-card p {
-      margin: 0;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    .no-results {
-      display: none;
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-      background: white;
-      border-radius: 10px;
-    }
-
-    .info-section {
-      background: white;
-      margin-top: 35px;
-      padding: 23px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .info-section h2 {
-      color: #172554;
-      font-size: 22px;
-      margin-top: 0;
-    }
-
-    .info-section h3 {
-      color: #1e40af;
-      font-size: 17px;
-      margin-bottom: 5px;
-    }
-
-    .info-section p {
-      color: #475569;
-      font-size: 15px;
-    }
-
-    .faq-item {
-      border-bottom: 1px solid #e2e8f0;
-      padding: 12px 0;
-    }
-
-    .faq-item:last-child {
-      border-bottom: none;
-    }
-
-    .faq-item h3 {
-      margin: 0 0 5px;
-    }
-
-    .faq-item p {
-      margin: 0;
-    }
-
-    footer {
-      background: #172554;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-      margin-top: 35px;
-    }
-
-    footer p {
-      margin: 5px 0;
-      font-size: 14px;
-      color: #dbeafe;
-    }
-
-    footer a {
-      color: white;
-      text-decoration: none;
-      margin: 0 9px;
-      font-size: 14px;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 27px;
-      }
-
-      .container {
-        padding: 17px 12px;
-      }
-
-      .tools-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .tool-card {
-        padding: 14px;
-      }
-
-      .tool-card h3 {
-        font-size: 15px;
-      }
-
-      .tool-card p {
-        font-size: 12px;
-      }
-
-      .tool-icon {
-        font-size: 24px;
-      }
-    }
-
-    @media (max-width: 350px) {
-      .tools-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "EverydayTools",
-    "url": "https://agupta732-cyber.github.io/everydaytools/",
-    "description": "Free online calculators, converters and everyday utility tools."
-  }
-  </script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebSite",
+ "name":"EverydayTools",
+ "url":"https://agupta732-cyber.github.io/everydaytools/",
+ "description":"Free online calculators, converters and everyday utility tools."
+}
+</script>
 </head>
 
 <body>
-
 <header>
-  <h1>EverydayTools</h1>
-  <p>Free Online Tools for Everyday Tasks</p>
+<h1>EverydayTools</h1>
+<p>Free Online Tools for Everyday Tasks</p>
 </header>
 
 <main class="container">
+<div class="search-box">
+<input type="search" id="toolSearch" placeholder="Search for a tool..." aria-label="Search tools">
+</div>
 
-  <div class="search-box">
-    <input
-      type="search"
-      id="toolSearch"
-      placeholder="Search for a tool..."
-      aria-label="Search tools"
-    >
-  </div>
+<div class="category-buttons" aria-label="Filter tools by category">
+<button class="active" data-category="all">All Tools</button>
+<button data-category="calculators">Calculators</button>
+<button data-category="text">Text Tools</button>
+<button data-category="files">PDF & Image</button>
+<button data-category="converters">Converters</button>
+<button data-category="productivity">Productivity</button>
+</div>
 
-  <div class="category-buttons" aria-label="Filter tools by category">
-    <button class="active" data-category="all">All Tools</button>
-    <button data-category="calculators">Calculators</button>
-    <button data-category="text">Text Tools</button>
-    <button data-category="files">PDF & Image</button>
-    <button data-category="converters">Converters</button>
-    <button data-category="productivity">Productivity</button>
-  </div>
+<h2 class="section-title">Explore Free Online Tools</h2>
 
-  <h2 class="section-title">Explore Free Online Tools</h2>
+<div class="tools-grid" id="toolsGrid">
 
-  <div class="tools-grid" id="toolsGrid">
+<a class="tool-card" data-category="calculators" href="basic-calculator.html"><span class="tool-icon">🧮</span><h3>Basic Calculator</h3><p>Perform addition, subtraction, multiplication and division.</p></a>
+<a class="tool-card" data-category="calculators" href="age-calculator.html"><span class="tool-icon">🎂</span><h3>Age Calculator</h3><p>Calculate your exact age in years, months and days.</p></a>
+<a class="tool-card" data-category="calculators" href="age-difference-calculator.html"><span class="tool-icon">📅</span><h3>Age Difference Calculator</h3><p>Find the age difference between two dates.</p></a>
+<a class="tool-card" data-category="calculators" href="percentage-calculator.html"><span class="tool-icon">💯</span><h3>Percentage Calculator</h3><p>Calculate percentages, increases and decreases.</p></a>
+<a class="tool-card" data-category="calculators" href="discount-calculator.html"><span class="tool-icon">🏷️</span><h3>Discount Calculator</h3><p>Calculate discounts, savings and final prices.</p></a>
+<a class="tool-card" data-category="calculators" href="gst-calculator.html"><span class="tool-icon">🧾</span><h3>GST Calculator</h3><p>Add or remove GST and calculate tax amounts.</p></a>
+<a class="tool-card" data-category="calculators" href="emi-calculator.html"><span class="tool-icon">🏦</span><h3>EMI Calculator</h3><p>Calculate monthly loan instalments and interest.</p></a>
+<a class="tool-card" data-category="calculators" href="tip-calculator.html"><span class="tool-icon">🍽️</span><h3>Tip Calculator</h3><p>Calculate tips and split bills between people.</p></a>
+<a class="tool-card" data-category="calculators" href="days-between-dates.html"><span class="tool-icon">🗓️</span><h3>Days Between Dates</h3><p>Find the number of days between two dates.</p></a>
+<a class="tool-card" data-category="calculators" href="random-number-generator.html"><span class="tool-icon">🎲</span><h3>Random Number Generator</h3><p>Generate random numbers within a chosen range.</p></a>
+<a class="tool-card" data-category="calculators" href="temperature-converter.html"><span class="tool-icon">🌡️</span><h3>Temperature Converter</h3><p>Convert Celsius, Fahrenheit and Kelvin.</p></a>
 
-    <!-- Calculators -->
-    <a class="tool-card" data-category="calculators" href="basic-calculator.html">
-      <span class="tool-icon">🧮</span>
-      <h3>Basic Calculator</h3>
-      <p>Perform addition, subtraction, multiplication and division.</p>
-    </a>
+<a class="tool-card" data-category="text" href="word-counter.html"><span class="tool-icon">📝</span><h3>Word Counter</h3><p>Count words, characters, sentences and paragraphs.</p></a>
+<a class="tool-card" data-category="text" href="character-counter.html"><span class="tool-icon">🔢</span><h3>Character Counter</h3><p>Count characters, letters, numbers and spaces.</p></a>
+<a class="tool-card" data-category="text" href="text-case-converter.html"><span class="tool-icon">🔠</span><h3>Text Case Converter</h3><p>Convert text to uppercase, lowercase and more.</p></a>
+<a class="tool-card" data-category="text" href="remove-duplicate-lines.html"><span class="tool-icon">🧹</span><h3>Remove Duplicate Lines</h3><p>Remove repeated lines from your text.</p></a>
+<a class="tool-card" data-category="text" href="password-generator.html"><span class="tool-icon">🔐</span><h3>Password Generator</h3><p>Create random passwords with custom options.</p></a>
+<a class="tool-card" data-category="text" href="json-formatter.html"><span class="tool-icon">📋</span><h3>JSON Formatter</h3><p>Format, minify and validate JSON data.</p></a>
+<a class="tool-card" data-category="text" href="url-encoder-decoder.html"><span class="tool-icon">🔗</span><h3>URL Encoder & Decoder</h3><p>Encode or decode text for use in URLs.</p></a>
 
-    <a class="tool-card" data-category="calculators" href="age-calculator.html">
-      <span class="tool-icon">🎂</span>
-      <h3>Age Calculator</h3>
-      <p>Calculate your exact age in years, months and days.</p>
-    </a>
+<a class="tool-card" data-category="files" href="qr-code-generator.html"><span class="tool-icon">📱</span><h3>QR Code Generator</h3><p>Create downloadable QR codes for links and text.</p></a>
+<a class="tool-card" data-category="files" href="image-compressor.html"><span class="tool-icon">🖼️</span><h3>Image Compressor</h3><p>Reduce image file sizes online.</p></a>
+<a class="tool-card" data-category="files" href="pdf-merger.html"><span class="tool-icon">📑</span><h3>PDF Merger</h3><p>Combine multiple PDF files into one document.</p></a>
+<a class="tool-card" data-category="files" href="image-to-pdf.html"><span class="tool-icon">📄</span><h3>Image to PDF</h3><p>Convert JPG and PNG images into a PDF file.</p></a>
 
-    <a class="tool-card" data-category="calculators" href="age-difference-calculator.html">
-      <span class="tool-icon">📅</span>
-      <h3>Age Difference Calculator</h3>
-      <p>Find the age difference between two dates.</p>
-    </a>
+<a class="tool-card" data-category="converters" href="unit-converter.html"><span class="tool-icon">📏</span><h3>Unit Converter</h3><p>Convert length, weight, volume and temperature units.</p></a>
 
-    <a class="tool-card" data-category="calculators" href="percentage-calculator.html">
-      <span class="tool-icon">💯</span>
-      <h3>Percentage Calculator</h3>
-      <p>Calculate percentages, increases and decreases.</p>
-    </a>
+<a class="tool-card" data-category="productivity" href="stopwatch.html"><span class="tool-icon">⏱️</span><h3>Stopwatch</h3><p>Measure elapsed time and record lap times.</p></a>
+<a class="tool-card" data-category="productivity" href="countdown-timer.html"><span class="tool-icon">⏳</span><h3>Countdown Timer</h3><p>Set a countdown for work, study or daily tasks.</p></a>
 
-    <a class="tool-card" data-category="calculators" href="discount-calculator.html">
-      <span class="tool-icon">🏷️</span>
-      <h3>Discount Calculator</h3>
-      <p>Calculate discounts, savings and final prices.</p>
-    </a>
+</div>
 
-    <a class="tool-card" data-category="calculators" href="gst-calculator.html">
-      <span class="tool-icon">🧾</span>
-      <h3>GST Calculator</h3>
-      <p>Add or remove GST and calculate tax amounts.</p>
-    </a>
+<div class="no-results" id="noResults">No tools found. Try another search.</div>
 
-    <a class="tool-card" data-category="calculators" href="emi-calculator.html">
-      <span class="tool-icon">🏦</span>
-      <h3>EMI Calculator</h3>
-      <p>Calculate monthly loan instalments and interest.</p>
-    </a>
+<section class="info-section">
+<h2>Free Online Tools for Everyday Use</h2>
+<p>EverydayTools provides a collection of simple and useful online tools designed to make everyday tasks easier. Calculate your age, work out percentages, convert measurements, count words, compress images or combine PDF documents.</p>
+<p>Our tools are designed to work on mobile phones, tablets and desktop computers. Many tools process your information directly in your browser, without requiring an account.</p>
 
-    <a class="tool-card" data-category="calculators" href="tip-calculator.html">
-      <span class="tool-icon">🍽️</span>
-      <h3>Tip Calculator</h3>
-      <p>Calculate tips and split bills between people.</p>
-    </a>
+<h3>Calculators for Everyday Mathematics</h3>
+<p>Use our calculators for GST, EMI, discounts, percentages, tips, dates and age.</p>
 
-    <a class="tool-card" data-category="calculators" href="days-between-dates.html">
-      <span class="tool-icon">🗓️</span>
-      <h3>Days Between Dates</h3>
-      <p>Find the number of days between two dates.</p>
-    </a>
+<h3>Text and Writing Tools</h3>
+<p>Count words and characters, change text case, remove duplicate lines, format JSON and create random passwords.</p>
 
-    <a class="tool-card" data-category="calculators" href="random-number-generator.html">
-      <span class="tool-icon">🎲</span>
-      <h3>Random Number Generator</h3>
-      <p>Generate random numbers within a chosen range.</p>
-    </a>
+<h3>PDF and Image Utilities</h3>
+<p>Generate QR codes, compress images, merge PDF documents and convert images into PDF files.</p>
 
-    <a class="tool-card" data-category="calculators" href="temperature-converter.html">
-      <span class="tool-icon">🌡️</span>
-      <h3>Temperature Converter</h3>
-      <p>Convert Celsius, Fahrenheit and Kelvin.</p>
-    </a>
+<h3>Converters and Productivity Tools</h3>
+<p>Convert common measurement units and temperatures, use a stopwatch or set a countdown timer.</p>
+</section>
 
-    <!-- Text Tools -->
-    <a class="tool-card" data-category="text" href="word-counter.html">
-      <span class="tool-icon">📝</span>
-      <h3>Word Counter</h3>
-      <p>Count words, characters, sentences and paragraphs.</p>
-    </a>
+<section class="info-section">
+<h2>Frequently Asked Questions</h2>
 
-    <a class="tool-card" data-category="text" href="character-counter.html">
-      <span class="tool-icon">🔢</span>
-      <h3>Character Counter</h3>
-      <p>Count characters, letters, numbers and spaces.</p>
-    </a>
-
-    <a class="tool-card" data-category="text" href="text-case-converter.html">
-      <span class="tool-icon">🔠</span>
-      <h3>Text Case Converter</h3>
-      <p>Convert text to uppercase, lowercase and more.</p>
-    </a>
-
-    <a class="tool-card" data-category="text" href="remove-duplicate-lines.html">
-      <span class="tool-icon">🧹</span>
-      <h3>Remove Duplicate Lines</h3>
-      <p>Remove repeated lines from your text.</p>
-    </a>
-
-    <a class="tool-card" data-category="text" href="password-generator.html">
-      <span class="tool-icon">🔐</span>
-      <h3>Password Generator</h3>
-      <p>Create random passwords with custom options.</p>
-    </a>
-
-    <a class="tool-card" data-category="text" href="json-formatter.html">
-      <span class="tool-icon">📋</span>
-      <h3>JSON Formatter</h3>
-      <p>Format, minify and validate JSON data.</p>
-    </a>
-
-    <a class="tool-card" data-category="text" href="url-encoder-decoder.html">
-      <span class="tool-icon">🔗</span>
-      <h3>URL Encoder & Decoder</h3>
-      <p>Encode or decode text for use in URLs.</p>
-    </a>
-
-    <!-- PDF and Image Tools -->
-    <a class="tool-card" data-category="files" href="qr-code-generator.html">
-      <span class="tool-icon">📱</span>
-      <h3>QR Code Generator</h3>
-      <p>Create downloadable QR codes for links and text.</p>
-    </a>
-
-    <a class="tool-card" data-category="files" href="image-compressor.html">
-      <span class="tool-icon">🖼️</span>
-      <h3>Image Compressor</h3>
-      <p>Reduce image file sizes online.</p>
-    </a>
-
-    <a class="tool-card" data-category="files" href="pdf-merger.html">
-      <span class="tool-icon">📑</span>
-      <h3>PDF Merger</h3>
-      <p>Combine multiple PDF files into one document.</p>
-    </a>
-
-    <a class="tool-card" data-category="files" href="image-to-pdf.html">
-      <span class="tool-icon">📄</span>
-      <h3>Image to PDF</h3>
-      <p>Convert JPG and PNG images into a PDF file.</p>
-    </a>
-
-    <!-- Productivity -->
-    <a class="tool-card" data-category="productivity" href="unit-converter.html">
-      <span class="tool-icon">📏</span>
-      <h3>Unit Converter</h3>
-      <p>Convert length, weight, volume and temperature units.</p>
-    </a>
-
-    <a class="tool-card" data-category="productivity" href="stopwatch.html">
-      <span class="tool-icon">⏱️</span>
-      <h3>Stopwatch</h3>
-      <p>Measure elapsed time and record lap times.</p>
-    </a>
-
-    <a class="tool-card" data-category="productivity" href="countdown-timer.html">
-      <span class="tool-icon">⏳</span>
-      <h3>Countdown Timer</h3>
-      <p>Set a countdown for work, study or daily tasks.</p>
-    </a>
-
-  </div>
-
-  <div class="no-results" id="noResults">
-    No tools found. Try another search.
-  </div>
-
-  <section class="info-section">
-    <h2>Free Online Tools for Everyday Use</h2>
-
-    <p>
-      EverydayTools provides a collection of simple and useful online tools
-      designed to make everyday tasks easier. Whether you need to calculate
-      your age, work out a percentage, convert measurements, count words,
-      compress an image or combine PDF documents, you can find a convenient
-      tool here.
-    </p>
-
-    <p>
-      Our tools are designed to work on mobile phones, tablets and desktop
-      computers. Many tools process your information directly in your browser,
-      without requiring you to create an account.
-    </p>
-
-    <h3>Calculators for Everyday Mathematics</h3>
-    <p>
-      Use our calculators for common calculations such as GST, EMI,
-      discounts, percentages, tips, dates and age. Enter your values and
-      get results quickly.
-    </p>
-
-    <h3>Text and Writing Tools</h3>
-    <p>
-      Count words and characters, change text case, remove duplicate lines,
-      format JSON and create random passwords using our text utilities.
-    </p>
-
-    <h3>PDF and Image Utilities</h3>
-    <p>
-      Generate QR codes, compress images, merge PDF documents and convert
-      images into PDF files with easy-to-use browser tools.
-    </p>
-
-    <h3>Converters and Productivity Tools</h3>
-    <p>
-      Convert common measurement units and temperatures, use a stopwatch,
-      or set a countdown timer to help manage everyday activities.
-    </p>
-  </section>
-
-  <section class="info-section">
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="faq-item">
-      <h3>Are the tools on EverydayTools free?</h3>
-      <p>
-        Yes. The tools on this website are available to use free of charge.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Do I need to create an account?</h3>
-      <p>
-        No account is required to use the tools.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Can I use these tools on my mobile phone?</h3>
-      <p>
-        Yes. The website is designed to work on mobile phones, tablets
-        and desktop computers.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Are my files uploaded to a server?</h3>
-      <p>
-        Many tools process information directly in your browser.
-        Check the individual tool page for details about its processing
-        method and any external services it uses.
-      </p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Can I use EverydayTools without installing an app?</h3>
-      <p>
-        Yes. Open the website in your browser and select the tool you need.
-        No app installation is required.
-      </p>
-    </div>
-  </section>
-
+<div class="faq-item"><h3>Are the tools on EverydayTools free?</h3><p>Yes. The tools on this website are available to use free of charge.</p></div>
+<div class="faq-item"><h3>Do I need to create an account?</h3><p>No account is required to use the tools.</p></div>
+<div class="faq-item"><h3>Can I use these tools on my mobile phone?</h3><p>Yes. The website is designed to work on mobile phones, tablets and desktop computers.</p></div>
+<div class="faq-item"><h3>Are my files uploaded to a server?</h3><p>Many tools process information directly in your browser. Check the individual tool page for details about its processing method and any external services it uses.</p></div>
+<div class="faq-item"><h3>Can I use EverydayTools without installing an app?</h3><p>Yes. Open the website in your browser and select the tool you need.</p></div>
+</section>
 </main>
 
 <footer>
-  <p><strong>EverydayTools</strong></p>
-  <p>Free and useful online tools for everyday tasks.</p>
-
-  <p>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="contact.html">Contact</a>
-  </p>
-
-  <p>© <span id="year"></span> EverydayTools. All rights reserved.</p>
+<p><strong>EverydayTools</strong></p>
+<p>Free and useful online tools for everyday tasks.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="how-to-use.html">How to Use</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="contact.html">Contact</a>
+</p>
+<p>© <span id="year"></span> EverydayTools. All rights reserved.</p>
 </footer>
 
 <script>
-  const searchInput = document.getElementById("toolSearch");
-  const cards = Array.from(document.querySelectorAll(".tool-card"));
-  const categoryButtons = document.querySelectorAll(".category-buttons button");
-  const noResults = document.getElementById("noResults");
+const searchInput=document.getElementById("toolSearch");
+const cards=Array.from(document.querySelectorAll(".tool-card"));
+const categoryButtons=document.querySelectorAll(".category-buttons button");
+const noResults=document.getElementById("noResults");
+let selectedCategory="all";
 
-  let selectedCategory = "all";
+function filterTools(){
+ const searchText=searchInput.value.toLowerCase().trim();
+ let visibleCount=0;
 
-  function filterTools() {
-    const searchText = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
+ cards.forEach(function(card){
+  const text=card.textContent.toLowerCase();
+  const category=card.dataset.category;
+  const matchesSearch=text.includes(searchText);
+  const matchesCategory=selectedCategory==="all"||category===selectedCategory;
+  const visible=matchesSearch&&matchesCategory;
+  card.style.display=visible?"block":"none";
+  if(visible)visibleCount++;
+ });
 
-    cards.forEach(function(card) {
-      const text = card.textContent.toLowerCase();
-      const category = card.dataset.category;
+ noResults.style.display=visibleCount===0?"block":"none";
+}
 
-      const matchesSearch = text.includes(searchText);
-      const matchesCategory =
-        selectedCategory === "all" || category === selectedCategory;
+searchInput.addEventListener("input",filterTools);
 
-      const visible = matchesSearch && matchesCategory;
-
-      card.style.display = visible ? "block" : "none";
-
-      if (visible) {
-        visibleCount++;
-      }
-    });
-
-    noResults.style.display = visibleCount === 0 ? "block" : "none";
-  }
-
-  searchInput.addEventListener("input", filterTools);
-
-  categoryButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-      selectedCategory = button.dataset.category;
-
-      categoryButtons.forEach(function(item) {
-        item.classList.remove("active");
-      });
-
-      button.classList.add("active");
-      filterTools();
-    });
-  });
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
+categoryButtons.forEach(function(button){
+ button.addEventListener("click",function(){
+  selectedCategory=button.dataset.category;
+  categoryButtons.forEach(function(item){item.classList.remove("active");});
+  button.classList.add("active");
   filterTools();
-</script>
+ });
+});
 
+document.getElementById("year").textContent=new Date().getFullYear();
+filterTools();
+</script>
 </body>
 </html>
