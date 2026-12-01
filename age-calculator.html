@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free Age Calculator - Calculate Your Exact Age | EverydayTools</title>
+<meta name="description" content="Calculate your exact age in years, months and days using our free online Age Calculator. Enter your date of birth to find your age instantly.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/age-calculator.html">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1e293b}
+header{background:white;padding:18px 6%;border-bottom:1px solid #eee}
+.logo{font-size:24px;font-weight:bold;color:#315bea;text-decoration:none}
+.logo span{color:#17243b}
+main{max-width:850px;margin:35px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:15px;border:1px solid #e5eaf1}
+h1{font-size:32px;margin-top:0}
+p{line-height:1.7;color:#526174}
+label{display:block;font-weight:bold;margin:20px 0 8px}
+input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{background:#315bea;color:white;border:0;border-radius:8px;padding:13px 22px;font-size:16px;cursor:pointer;margin-top:18px}
+button:hover{background:#2347c5}
+.result{display:none;background:#eef3ff;padding:20px;border-radius:10px;margin-top:22px;text-align:center}
+.result h2{color:#2147a5}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.result-item{background:white;padding:15px;border-radius:8px}
+.result-item strong{display:block;font-size:27px;color:#315bea}
+.result-item span{font-size:13px;color:#64748b}
+section{background:white;margin-top:22px;padding:24px;border-radius:12px;border:1px solid #e5eaf1;line-height:1.7}
+section h2{font-size:22px}
+a{color:#315bea}
+footer{text-align:center;padding:25px;background:white;color:#64748b;line-height:2}
+@media(max-width:550px){
+h1{font-size:27px}
+.card{padding:20px}
+.result-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"EverydayTools Age Calculator",
+ "url":"https://agupta732-cyber.github.io/everydaytools/age-calculator.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "description":"A free online calculator to calculate age in years, months and days."
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">Everyday<span>Tools</span></a>
+</header>
+
+<main>
+
+<div class="card">
+<h1>Free Online Age Calculator</h1>
+
+<p>Calculate your exact age in years, months and days. Enter your date of birth below to find out how old you are today.</p>
+
+<label for="dob">Enter your Date of Birth</label>
+<input type="date" id="dob">
+
+<button onclick="calculateAge()">Calculate My Age</button>
+
+<div class="result" id="result" aria-live="polite">
+<h2>Your Exact Age</h2>
+<div class="result-grid">
+<div class="result-item"><strong id="years">0</strong><span>Years</span></div>
+<div class="result-item"><strong id="months">0</strong><span>Months</span></div>
+<div class="result-item"><strong id="days">0</strong><span>Days</span></div>
+</div>
+<p id="extra"></p>
+</div>
+</div>
+
+<section>
+<h2>How to Calculate Your Age</h2>
+<p>Follow these simple steps:</p>
+<ol>
+<li>Select your date of birth using the date picker.</li>
+<li>Click the Calculate My Age button.</li>
+<li>Your age will appear in years, months and days.</li>
+</ol>
+<p>The calculator uses the current date on your device.</p>
+</section>
+
+<section>
+<h2>What Is an Age Calculator?</h2>
+<p>An age calculator is an online tool that calculates the time between your date of birth and a selected current date. It displays your age in years, months and days.</p>
+<p>You can use it to check your age for personal records, birthday planning, forms and everyday calculations.</p>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this Age Calculator free?</h3>
+<p>Yes. You can use this calculator for free without creating an account.</p>
+
+<h3>Can I calculate my age in days?</h3>
+<p>Yes. The calculator also displays the total number of days you have lived.</p>
+
+<h3>Is my date of birth uploaded?</h3>
+<p>No. This calculator performs the calculation directly in your browser. Your date of birth is not sent to an EverydayTools server by this page.</p>
+
+<h3>Does it account for leap years?</h3>
+<p>Yes. The calculator uses calendar dates, including leap years, when calculating your age.</p>
+</section>
+
+<section>
+<h2>Explore More Free Tools</h2>
+<p>Visit <a href="index.html">EverydayTools</a> to use free calculators, converters, PDF tools and more.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact Us</a>
+</footer>
+
+<script>
+function calculateAge(){
+ const input=document.getElementById("dob").value;
+ if(!input){
+  alert("Please select your date of birth.");
+  return;
+ }
+
+ const birth=new Date(input+"T00:00:00");
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ if(isNaN(birth.getTime()) || birth>today){
+  alert("Please enter a valid date of birth that is not in the future.");
+  return;
+ }
+
+ let years=today.getFullYear()-birth.getFullYear();
+ let months=today.getMonth()-birth.getMonth();
+ let days=today.getDate()-birth.getDate();
+
+ if(days<0){
+  months--;
+  const previousMonthDays=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+  days+=previousMonthDays;
+ }
+
+ if(months<0){
+  years--;
+  months+=12;
+ }
+
+ const totalDays=Math.floor((today-birth)/86400000);
+
+ document.getElementById("years").textContent=years;
+ document.getElementById("months").textContent=months;
+ document.getElementById("days").textContent=days;
+ document.getElementById("extra").textContent="You have lived approximately "+totalDays.toLocaleString()+" days.";
+
+ document.getElementById("result").style.display="block";
+}
+</script>
+
+</body>
+</html>
