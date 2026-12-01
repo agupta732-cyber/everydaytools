@@ -1,223 +1,222 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Online Stopwatch - Start, Pause and Lap Timer | EverydayTools</title>
+<title>Free Online Stopwatch – Start, Pause and Record Laps | EverydayTools</title>
 <meta name="description" content="Use this free online stopwatch to measure time accurately. Start, pause, reset and record lap times on your phone or computer.">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/stopwatch.html">
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Free Online Stopwatch",
-  "url":"https://agupta732-cyber.github.io/everydaytools/stopwatch.html",
-  "applicationCategory":"UtilitiesApplication",
-  "operatingSystem":"Any",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-}
-</script>
+<meta name="robots" content="index, follow">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
-header{background:#0759c7;color:white;text-align:center;padding:22px 15px}
-header h1{margin:0;font-size:27px}
-header p{margin:5px 0 0}
-.container{max-width:850px;margin:25px auto;padding:15px}
-.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0000000c}
-h2{color:#0759c7;margin-top:0}
-.timer{text-align:center;background:#eef5ff;padding:30px 10px;border-radius:12px;margin:15px 0}
-#display{font-size:clamp(38px,9vw,65px);font-weight:bold;color:#0759c7;font-variant-numeric:tabular-nums;letter-spacing:1px}
-.buttons{text-align:center}
-button{border:0;border-radius:7px;padding:13px 20px;background:#0759c7;color:white;font-size:15px;cursor:pointer;margin:7px 5px}
-button:hover{background:#06469b}
-.secondary{background:#555}
-#lapList{padding-left:25px}
-#lapList li{padding:7px;border-bottom:1px solid #eee;font-variant-numeric:tabular-nums}
-#status{text-align:center;color:#555}
-footer{text-align:center;padding:22px;background:#e8eef7;font-size:14px}
-a{color:#0759c7}
+header{background:#173b70;color:white;text-align:center;padding:22px 15px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0000000d;margin-bottom:20px}
+h1{font-size:28px}
+h2{font-size:21px}
+.timer{font-size:clamp(36px,9vw,58px);font-weight:bold;text-align:center;background:#eef3fa;padding:25px 10px;border-radius:10px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.controls{text-align:center;margin:15px 0}
+button{border:0;padding:12px 20px;border-radius:7px;background:#1769d2;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
+button.secondary{background:#526174}
+button:disabled{opacity:.45;cursor:not-allowed}
+#laps{padding-left:25px}
+#laps li{padding:8px;border-bottom:1px solid #eee;font-variant-numeric:tabular-nums}
+.note{color:#586579;font-size:14px}
+footer{text-align:center;padding:25px;background:#173b70;color:white}
+footer a{color:white;margin:0 8px}
 </style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Free Online Stopwatch",
+ "url":"https://agupta732-cyber.github.io/everydaytools/stopwatch.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"A free online stopwatch with start, pause, reset and lap recording features."
+}
+</script>
 </head>
 <body>
-
 <header>
-<h1>Free Online Stopwatch</h1>
-<p>Measure time, record laps and track activities</p>
+<a href="index.html"><strong>EverydayTools</strong></a>
+<p>Free and simple everyday online tools</p>
 </header>
 
-<main class="container">
+<main>
+<h1>Free Online Stopwatch</h1>
+<p>Measure elapsed time with this easy-to-use stopwatch. Start, pause, reset and record lap times whenever you need.</p>
 
-<section class="tool">
-<h2>Stopwatch Timer</h2>
+<section class="card">
+<h2>Stopwatch</h2>
+<div class="timer" id="display" role="timer" aria-live="off">00:00:00.00</div>
 
-<div class="timer">
-<div id="display" role="timer" aria-live="off">00:00:00.000</div>
-<p id="status">Ready to start</p>
-</div>
-
-<div class="buttons">
-<button id="startBtn">Start</button>
-<button id="lapBtn" class="secondary" disabled>Lap</button>
-<button id="pauseBtn" class="secondary" disabled>Pause</button>
-<button id="resetBtn" class="secondary">Reset</button>
+<div class="controls">
+<button id="startBtn" onclick="startStopwatch()">Start</button>
+<button id="pauseBtn" class="secondary" onclick="pauseStopwatch()" disabled>Pause</button>
+<button id="lapBtn" class="secondary" onclick="recordLap()" disabled>Lap</button>
+<button id="resetBtn" class="secondary" onclick="resetStopwatch()">Reset</button>
 </div>
 
 <h2>Lap Times</h2>
-<ol id="lapList">
-<li>No lap times recorded yet.</li>
+<ol id="laps">
+<li class="note">No laps recorded yet.</li>
 </ol>
+<p class="note">The stopwatch uses your browser's high-resolution clock for accurate elapsed-time measurement.</p>
 </section>
 
-<section class="content">
+<section class="card">
 <h2>How to Use the Stopwatch</h2>
 <ol>
-<li>Click Start to begin measuring time.</li>
-<li>Click Lap to record the current elapsed time.</li>
-<li>Click Pause to temporarily stop the timer.</li>
-<li>Click Start again to continue.</li>
-<li>Click Reset to return the stopwatch to zero.</li>
+<li>Press Start to begin measuring time.</li>
+<li>Press Lap to save the current lap time.</li>
+<li>Press Pause to temporarily stop the stopwatch.</li>
+<li>Press Start again to continue from where you paused.</li>
+<li>Press Reset to return the stopwatch to zero and clear lap records.</li>
 </ol>
-
-<h2>Features of Our Online Stopwatch</h2>
-<ul>
-<li>Simple and easy-to-use interface.</li>
-<li>Start, pause and reset controls.</li>
-<li>Record multiple lap times.</li>
-<li>Millisecond time display.</li>
-<li>Works on mobile phones, tablets and computers.</li>
-<li>No registration or installation required.</li>
-</ul>
-
-<h2>Frequently Asked Questions</h2>
-
-<h3>Is this stopwatch free?</h3>
-<p>Yes. You can use it for free without creating an account.</p>
-
-<h3>Can I record lap times?</h3>
-<p>Yes. Click the Lap button while the stopwatch is running to save the elapsed time.</p>
-
-<h3>Does the stopwatch continue after pausing?</h3>
-<p>Yes. Click Start again to resume from the paused time.</p>
-
-<h3>Does it work on mobile?</h3>
-<p>Yes. It works in modern mobile and desktop browsers.</p>
-
-<h3>Does the stopwatch need an internet connection?</h3>
-<p>Once this page has loaded, the stopwatch calculations run in your browser without requiring an ongoing connection.</p>
 </section>
 
+<section class="card">
+<h2>When Can You Use an Online Stopwatch?</h2>
+<ul>
+<li>Timing workouts, running and exercise sessions.</li>
+<li>Measuring cooking and preparation time.</li>
+<li>Tracking study sessions and focused work.</li>
+<li>Timing presentations, speeches and practice sessions.</li>
+<li>Recording lap times during sports activities.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>Is this stopwatch free?</h3>
+<p>Yes. This stopwatch is free to use and does not require registration.</p>
+
+<h3>Can I record lap times?</h3>
+<p>Yes. Press the Lap button while the stopwatch is running to record elapsed lap times.</p>
+
+<h3>Can I pause and resume the stopwatch?</h3>
+<p>Yes. Pause the stopwatch whenever you want and press Start to continue.</p>
+
+<h3>Does the stopwatch work on mobile?</h3>
+<p>Yes. You can use it on supported mobile phones, tablets and computers.</p>
+
+<h3>Does the stopwatch keep running if I switch tabs?</h3>
+<p>The elapsed time is calculated using timestamps, so it can account for time spent in another tab. However, browser and device restrictions may affect display updates while the page is in the background.</p>
+</section>
 </main>
 
 <footer>
-<p>© 2026 EverydayTools. Free tools for everyone.</p>
-<p>Simple tools to make everyday tasks easier.</p>
-<p>
-<a href="index.html">Home</a> |
-<a href="about.html">About Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="contact.html">Contact Us</a>
-</p>
+<p>© 2026 EverydayTools</p>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy</a>
+<a href="contact.html">Contact</a>
 </footer>
 
 <script>
+let running=false;
+let startTime=0;
+let elapsed=0;
+let animationFrame=null;
+let lastLapTime=0;
+let lapCount=0;
+
 const display=document.getElementById("display");
 const startBtn=document.getElementById("startBtn");
 const pauseBtn=document.getElementById("pauseBtn");
 const lapBtn=document.getElementById("lapBtn");
-const resetBtn=document.getElementById("resetBtn");
-const lapList=document.getElementById("lapList");
-const statusText=document.getElementById("status");
+const lapsList=document.getElementById("laps");
 
-let elapsed=0;
-let startedAt=0;
-let running=false;
-let frameId=null;
-let lapCount=0;
+function formatTime(milliseconds){
+const totalCentiseconds=Math.floor(milliseconds/10);
+const centiseconds=totalCentiseconds%100;
+const totalSeconds=Math.floor(totalCentiseconds/100);
+const seconds=totalSeconds%60;
+const minutes=Math.floor(totalSeconds/60)%60;
+const hours=Math.floor(totalSeconds/3600);
 
-function formatTime(ms){
-  const total=Math.max(0,Math.floor(ms));
-  const hours=Math.floor(total/3600000);
-  const minutes=Math.floor((total%3600000)/60000);
-  const seconds=Math.floor((total%60000)/1000);
-  const milliseconds=total%1000;
-
-  return String(hours).padStart(2,"0")+":"+
-    String(minutes).padStart(2,"0")+":"+
-    String(seconds).padStart(2,"0")+"."+
-    String(milliseconds).padStart(3,"0");
-}
-
-function currentTime(){
-  return elapsed+(running?performance.now()-startedAt:0);
+return String(hours).padStart(2,"0")+":"+
+String(minutes).padStart(2,"0")+":"+
+String(seconds).padStart(2,"0")+"."+
+String(centiseconds).padStart(2,"0");
 }
 
 function updateDisplay(){
-  display.textContent=formatTime(currentTime());
+const currentElapsed=elapsed+(running?performance.now()-startTime:0);
+display.textContent=formatTime(currentElapsed);
+
+if(running){
+animationFrame=requestAnimationFrame(updateDisplay);
+}
 }
 
-function tick(){
-  if(!running)return;
-  updateDisplay();
-  frameId=requestAnimationFrame(tick);
+function startStopwatch(){
+if(running)return;
+
+running=true;
+startTime=performance.now();
+
+startBtn.disabled=true;
+pauseBtn.disabled=false;
+lapBtn.disabled=false;
+
+cancelAnimationFrame(animationFrame);
+updateDisplay();
 }
 
-function start(){
-  if(running)return;
-  startedAt=performance.now();
-  running=true;
-  statusText.textContent="Stopwatch running";
-  startBtn.disabled=true;
-  pauseBtn.disabled=false;
-  lapBtn.disabled=false;
-  tick();
-}
+function pauseStopwatch(){
+if(!running)return;
 
-function pause(){
-  if(!running)return;
-  elapsed=currentTime();
-  running=false;
-  cancelAnimationFrame(frameId);
-  updateDisplay();
-  statusText.textContent="Stopwatch paused";
-  startBtn.disabled=false;
-  pauseBtn.disabled=true;
-  lapBtn.disabled=true;
+elapsed+=performance.now()-startTime;
+running=false;
+
+cancelAnimationFrame(animationFrame);
+display.textContent=formatTime(elapsed);
+
+startBtn.disabled=false;
+pauseBtn.disabled=true;
+lapBtn.disabled=true;
 }
 
 function recordLap(){
-  if(!running)return;
-  const time=currentTime();
-  lapCount++;
+if(!running)return;
 
-  if(lapCount===1)lapList.innerHTML="";
+const currentElapsed=elapsed+(performance.now()-startTime);
+const lapDuration=currentElapsed-lastLapTime;
 
-  const li=document.createElement("li");
-  li.textContent="Lap "+lapCount+" — "+formatTime(time);
-  lapList.prepend(li);
+lapCount++;
+lastLapTime=currentElapsed;
+
+if(lapCount===1){
+lapsList.innerHTML="";
 }
 
-function reset(){
-  running=false;
-  cancelAnimationFrame(frameId);
-  elapsed=0;
-  lapCount=0;
-  startedAt=0;
-  display.textContent="00:00:00.000";
-  lapList.innerHTML="<li>No lap times recorded yet.</li>";
-  statusText.textContent="Ready to start";
-  startBtn.disabled=false;
-  pauseBtn.disabled=true;
-  lapBtn.disabled=true;
+const item=document.createElement("li");
+item.textContent="Lap "+lapCount+" — "+formatTime(lapDuration)+
+" (Total: "+formatTime(currentElapsed)+")";
+
+lapsList.prepend(item);
 }
 
-startBtn.addEventListener("click",start);
-pauseBtn.addEventListener("click",pause);
-lapBtn.addEventListener("click",recordLap);
-resetBtn.addEventListener("click",reset);
+function resetStopwatch(){
+running=false;
+elapsed=0;
+startTime=0;
+lastLapTime=0;
+lapCount=0;
+
+cancelAnimationFrame(animationFrame);
+
+display.textContent="00:00:00.00";
+lapsList.innerHTML='<li class="note">No laps recorded yet.</li>';
+
+startBtn.disabled=false;
+pauseBtn.disabled=true;
+lapBtn.disabled=true;
+}
 </script>
-
 </body>
 </html>
