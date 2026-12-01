@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Number Generator - Free Online Tool | EverydayTools</title>
+  <meta name="description" content="Generate random numbers online for free. Choose a minimum and maximum value, generate multiple random numbers, and avoid duplicate results.">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/random-number-generator.html">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Random Number Generator",
+    "url": "https://agupta732-cyber.github.io/everydaytools/random-number-generator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #1456c0;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+    header a { color: white; text-decoration: none; }
+    main {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .tool, .content {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .check input { width: auto; margin: 0; }
+    button {
+      padding: 12px 18px;
+      margin: 12px 5px 8px 0;
+      border: 0;
+      border-radius: 7px;
+      background: #1456c0;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary { background: #444; }
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 8px;
+      background: #eef4ff;
+      display: none;
+    }
+    .numbers {
+      font-size: 25px;
+      font-weight: bold;
+      color: #1456c0;
+      overflow-wrap: anywhere;
+    }
+    .status { min-height: 24px; }
+    .error { color: #c62828; }
+    footer {
+      text-align: center;
+      padding: 25px 12px;
+      background: #e8edf5;
+      margin-top: 30px;
+    }
+    footer a { color: #1456c0; text-decoration: none; }
+    @media(max-width:600px) {
+      main { padding: 12px; }
+      .tool, .content { padding: 16px; }
+      button { width: 100%; margin: 5px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><a href="index.html">EverydayTools</a></h1>
+  <p>Free online tools for everyday tasks</p>
+</header>
+
+<main>
+  <section class="tool">
+    <h2>Random Number Generator</h2>
+    <p>Choose your number range and generate one or more random numbers instantly.</p>
+
+    <label for="minimum">Minimum Number</label>
+    <input type="number" id="minimum" value="1" step="1">
+
+    <label for="maximum">Maximum Number</label>
+    <input type="number" id="maximum" value="100" step="1">
+
+    <label for="count">How Many Numbers?</label>
+    <input type="number" id="count" value="1" min="1" max="1000" step="1">
+
+    <label class="check">
+      <input type="checkbox" id="unique">
+      Do not allow duplicate numbers
+    </label>
+
+    <button onclick="generateNumbers()">Generate Numbers</button>
+    <button class="secondary" onclick="clearResult()">Clear Results</button>
+
+    <div class="result" id="resultBox" aria-live="polite">
+      <h3>Your Random Numbers</h3>
+      <div class="numbers" id="numbers"></div>
+      <p id="summary"></p>
+      <button onclick="copyNumbers()">Copy Numbers</button>
+    </div>
+
+    <p id="status" class="status" aria-live="polite"></p>
+  </section>
+
+  <section class="content">
+    <h2>What Is a Random Number Generator?</h2>
+    <p>A random number generator creates numbers within a selected range. It can be useful for games, classroom activities, giveaways, simple selections, and everyday tasks.</p>
+
+    <h2>How to Use This Tool</h2>
+    <ol>
+      <li>Enter the minimum number.</li>
+      <li>Enter the maximum number.</li>
+      <li>Choose how many numbers you want.</li>
+      <li>Enable the no-duplicates option if needed.</li>
+      <li>Click Generate Numbers.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is this random number generator free?</h3>
+    <p>Yes. You can generate random numbers without registration or payment.</p>
+
+    <h3>Can I generate multiple random numbers?</h3>
+    <p>Yes. You can generate up to 1,000 numbers in one request, depending on the selected range.</p>
+
+    <h3>Can I prevent duplicate numbers?</h3>
+    <p>Yes. Enable the no-duplicates option to ensure each generated number is different.</p>
+
+    <h3>Are the numbers generated randomly?</h3>
+    <p>This tool uses your browser's cryptographic random number generator when available, with a standard random fallback.</p>
+
+    <h3>Can I use this for security-sensitive lottery drawings?</h3>
+    <p>This is a general-purpose utility. For regulated lotteries, official prize drawings, or audited selection processes, use an approved and independently verifiable system.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 EverydayTools. Free tools for everyone.</p>
+  <p>Simple tools to make everyday tasks easier.</p>
+  <p>
+    <a href="about.html">About Us</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="index.html">Home</a>
+  </p>
+</footer>
+
+<script>
+  function secureRandomInt(min, max) {
+    const range = max - min + 1;
+
+    if (window.crypto && window.crypto.getRandomValues) {
+      const maxUint = 4294967296;
+      const limit = Math.floor(maxUint / range) * range;
+      const array = new Uint32Array(1);
+      let value;
+
+      do {
+        window.crypto.getRandomValues(array);
+        value = array[0];
+      } while (value >= limit);
+
+      return min + (value % range);
+    }
+
+    return min + Math.floor(Math.random() * range);
+  }
+
+  function generateNumbers() {
+    const min = Number(document.getElementById("minimum").value);
+    const max = Number(document.getElementById("maximum").value);
+    const count = Number(document.getElementById("count").value);
+    const unique = document.getElementById("unique").checked;
+    const status = document.getElementById("status");
+    const resultBox = document.getElementById("resultBox");
+
+    status.textContent = "";
+    status.className = "status";
+    resultBox.style.display = "none";
+
+    if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max)) {
+      status.textContent = "Please enter valid whole numbers.";
+      status.className = "status error";
+      return;
+    }
+
+    if (min > max) {
+      status.textContent = "Minimum number cannot be greater than maximum.";
+      status.className = "status error";
+      return;
+    }
+
+    if (!Number.isSafeInteger(count) || count < 1 || count > 1000) {
+      status.textContent = "Please enter a count between 1 and 1,000.";
+      status.className = "status error";
+      return;
+    }
+
+    const range = max - min + 1;
+
+    if (!Number.isSafeInteger(range) || range < 1) {
+      status.textContent = "The selected range is too large.";
+      status.className = "status error";
+      return;
+    }
+
+    if (unique && count > range) {
+      status.textContent = "You cannot generate more unique numbers than the available range.";
+      status.className = "status error";
+      return;
+    }
+
+    const results = [];
+
+    if (unique) {
+      const pool = [];
+      for (let i = min; i <= max; i++) {
+        pool.push(i);
+      }
+
+      for (let i = 0; i < count; i++) {
+        const index = secureRandomInt(0, pool.length - 1);
+        results.push(pool[index]);
+        pool.splice(index, 1);
+      }
+    } else {
+      for (let i = 0; i < count; i++) {
+        results.push(secureRandomInt(min, max));
+      }
+    }
+
+    document.getElementById("numbers").textContent = results.join(", ");
+    document.getElementById("summary").textContent =
+      "Generated " + count + " number(s) between " + min + " and " + max + ".";
+
+    resultBox.style.display = "block";
+  }
+
+  async function copyNumbers() {
+    const text = document.getElementById("numbers").textContent;
+    const status = document.getElementById("status");
+
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = "Numbers copied successfully!";
+      status.className = "status";
+    } catch (error) {
+      status.textContent = "Copy is unavailable in this browser. Please select the results manually.";
+      status.className = "status error";
+    }
+  }
+
+  function clearResult() {
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("status").textContent = "";
+  }
+</script>
+
+</body>
+</html>
