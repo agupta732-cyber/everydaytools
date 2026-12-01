@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Days Between Dates Calculator - Free Online Tool | EverydayTools</title>
+  <meta name="description" content="Calculate the number of days between two dates online for free. Find total days, weeks and approximate months with our date calculator.">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/days-between-dates.html">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Days Between Dates Calculator",
+    "url": "https://agupta732-cyber.github.io/everydaytools/days-between-dates.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #1456c0;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+    header a { color: white; text-decoration: none; }
+    main {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .tool, .content {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 13px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+      font-weight: normal;
+    }
+    .check input { width: auto; margin: 0; }
+    button {
+      padding: 12px 18px;
+      margin: 15px 5px 8px 0;
+      border: 0;
+      border-radius: 7px;
+      background: #1456c0;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary { background: #444; }
+    .result {
+      background: #eef4ff;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+    }
+    .big {
+      font-size: 27px;
+      font-weight: bold;
+      color: #1456c0;
+    }
+    .error { color: #c62828; }
+    footer {
+      text-align: center;
+      padding: 25px 12px;
+      background: #e8edf5;
+      margin-top: 30px;
+    }
+    footer a { color: #1456c0; text-decoration: none; }
+    @media(max-width:600px) {
+      main { padding: 12px; }
+      .tool, .content { padding: 16px; }
+      button { width: 100%; margin: 5px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><a href="index.html">EverydayTools</a></h1>
+  <p>Free online tools for everyday tasks</p>
+</header>
+
+<main>
+  <section class="tool">
+    <h2>Days Between Dates Calculator</h2>
+    <p>Find how many days are between any two calendar dates.</p>
+
+    <label for="startDate">Start Date</label>
+    <input type="date" id="startDate">
+
+    <label for="endDate">End Date</label>
+    <input type="date" id="endDate">
+
+    <label class="check">
+      <input type="checkbox" id="inclusive">
+      Include both start and end dates in the count
+    </label>
+
+    <button onclick="calculateDays()">Calculate Days</button>
+    <button class="secondary" onclick="clearAll()">Clear</button>
+
+    <div class="result" id="result" aria-live="polite">
+      <h3>Calculation Result</h3>
+      <div class="big" id="totalDays"></div>
+      <p id="weeks"></p>
+      <p id="months"></p>
+      <p id="dateRange"></p>
+    </div>
+
+    <p id="error" class="error" aria-live="polite"></p>
+  </section>
+
+  <section class="content">
+    <h2>What Is a Days Between Dates Calculator?</h2>
+    <p>This calculator finds the number of calendar days between two selected dates. It is useful for planning holidays, calculating project durations, tracking deadlines, and counting days until an event.</p>
+
+    <h2>How to Use This Calculator</h2>
+    <ol>
+      <li>Select your start date.</li>
+      <li>Select your end date.</li>
+      <li>Choose whether to include both dates in the count.</li>
+      <li>Click Calculate Days.</li>
+      <li>View the total days, weeks, and approximate months.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Does this calculator include leap years?</h3>
+    <p>Yes. It uses calendar dates and correctly counts leap days when they fall within the selected date range.</p>
+
+    <h3>What does inclusive counting mean?</h3>
+    <p>Inclusive counting adds one day to the difference so that both the start date and end date are counted.</p>
+
+    <h3>Can I calculate days between past dates?</h3>
+    <p>Yes. You can enter any valid start and end dates, including dates in the past.</p>
+
+    <h3>Are the months exact?</h3>
+    <p>The months shown are an approximate conversion using an average month length of 30.436875 days. The total calendar days are the exact date difference.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 EverydayTools. Free tools for everyone.</p>
+  <p>Simple tools to make everyday tasks easier.</p>
+  <p>
+    <a href="about.html">About Us</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="index.html">Home</a>
+  </p>
+</footer>
+
+<script>
+  function parseDate(value) {
+    const parts = value.split("-").map(Number);
+    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  }
+
+  function calculateDays() {
+    const startValue = document.getElementById("startDate").value;
+    const endValue = document.getElementById("endDate").value;
+    const inclusive = document.getElementById("inclusive").checked;
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+
+    error.textContent = "";
+    result.style.display = "none";
+
+    if (!startValue || !endValue) {
+      error.textContent = "Please select both dates.";
+      return;
+    }
+
+    const start = parseDate(startValue);
+    const end = parseDate(endValue);
+
+    let days = Math.round((end - start) / 86400000);
+
+    if (days < 0) {
+      error.textContent = "End date must be on or after the start date.";
+      return;
+    }
+
+    if (inclusive) days += 1;
+
+    const weeks = Math.floor(days / 7);
+    const remainingDays = days % 7;
+    const approximateMonths = days / 30.436875;
+
+    document.getElementById("totalDays").textContent =
+      days.toLocaleString() + (days === 1 ? " day" : " days");
+
+    document.getElementById("weeks").textContent =
+      "Weeks: " + weeks + " weeks and " + remainingDays + " days";
+
+    document.getElementById("months").textContent =
+      "Approximate months: " + approximateMonths.toFixed(2);
+
+    document.getElementById("dateRange").textContent =
+      "Date range: " + startValue + " to " + endValue +
+      (inclusive ? " (inclusive counting)" : " (excluding the start date)");
+
+    result.style.display = "block";
+  }
+
+  function clearAll() {
+    document.getElementById("startDate").value = "";
+    document.getElementById("endDate").value = "";
+    document.getElementById("inclusive").checked = false;
+    document.getElementById("result").style.display = "none";
+    document.getElementById("error").textContent = "";
+  }
+</script>
+
+</body>
+</html>
