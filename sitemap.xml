@@ -1,158 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
     <loc>https://agupta732-cyber.github.io/everydaytools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
-
   <url>
     <loc>https://agupta732-cyber.github.io/everydaytools/about.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
-
   <url>
     <loc>https://agupta732-cyber.github.io/everydaytools/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
-
   <url>
     <loc>https://agupta732-cyber.github.io/everydaytools/contact.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
   </url>
-
   <url>
     <loc>https://agupta732-cyber.github.io/everydaytools/how-to-use.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/basic-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/age-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/percentage-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/discount-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/gst-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/emi-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/word-counter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/character-counter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/qr-code-generator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/image-compressor.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/pdf-merger.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/text-case-converter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/remove-duplicate-lines.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/password-generator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/unit-converter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/tip-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/stopwatch.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/countdown-timer.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/url-encoder-decoder.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/json-formatter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/age-difference-calculator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/image-to-pdf.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/random-number-generator.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/temperature-converter.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://agupta732-cyber.github.io/everydaytools/days-between-dates.html</loc>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/basic-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/age-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/percentage-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/discount-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/gst-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/emi-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/word-counter.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/character-counter.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/qr-code-generator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/image-compressor.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/pdf-merger.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/text-case-converter.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/remove-duplicate-lines.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/password-generator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/unit-converter.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/tip-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/stopwatch.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/countdown-timer.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/url-encoder-decoder.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/json-formatter.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/age-difference-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/image-to-pdf.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/random-number-generator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/temperature-converter.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/days-between-dates.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/loan-eligibility-calculator.html</loc></url>
 
 </urlset>
