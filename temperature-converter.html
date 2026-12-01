@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter - Celsius, Fahrenheit & Kelvin | EverydayTools</title>
+  <meta name="description" content="Convert Celsius, Fahrenheit and Kelvin temperatures online for free. Get instant and accurate temperature conversion results.">
+  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/temperature-converter.html">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Temperature Converter",
+    "url": "https://agupta732-cyber.github.io/everydaytools/temperature-converter.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #1456c0;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+    header a { color: white; text-decoration: none; }
+    main {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .tool, .content {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+      background: white;
+    }
+    button {
+      padding: 12px 18px;
+      margin: 12px 5px 8px 0;
+      border: 0;
+      border-radius: 7px;
+      background: #1456c0;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary { background: #444; }
+    .result {
+      background: #eef4ff;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .result strong {
+      display: block;
+      font-size: 25px;
+      color: #1456c0;
+      overflow-wrap: anywhere;
+    }
+    .error { color: #c62828; }
+    footer {
+      text-align: center;
+      padding: 25px 12px;
+      background: #e8edf5;
+      margin-top: 30px;
+    }
+    footer a { color: #1456c0; text-decoration: none; }
+    @media(max-width:600px) {
+      main { padding: 12px; }
+      .tool, .content { padding: 16px; }
+      button { width: 100%; margin: 5px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><a href="index.html">EverydayTools</a></h1>
+  <p>Free online tools for everyday tasks</p>
+</header>
+
+<main>
+  <section class="tool">
+    <h2>Temperature Converter</h2>
+    <p>Convert temperatures between Celsius, Fahrenheit, and Kelvin.</p>
+
+    <label for="temperature">Enter Temperature</label>
+    <input type="number" id="temperature" placeholder="Enter a temperature" step="any">
+
+    <label for="fromUnit">Convert From</label>
+    <select id="fromUnit">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <label for="toUnit">Convert To</label>
+    <select id="toUnit">
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="C">Celsius (°C)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <button onclick="convertTemperature()">Convert Temperature</button>
+    <button class="secondary" onclick="swapUnits()">Swap Units</button>
+    <button class="secondary" onclick="clearAll()">Clear</button>
+
+    <div class="result" id="result" aria-live="polite">
+      <p>Converted Temperature</p>
+      <strong id="output">0</strong>
+      <p id="formula"></p>
+    </div>
+
+    <p id="error" class="error" aria-live="polite"></p>
+  </section>
+
+  <section class="content">
+    <h2>Temperature Conversion Formulas</h2>
+
+    <h3>Celsius to Fahrenheit</h3>
+    <p>°F = (°C × 9/5) + 32</p>
+
+    <h3>Fahrenheit to Celsius</h3>
+    <p>°C = (°F − 32) × 5/9</p>
+
+    <h3>Celsius to Kelvin</h3>
+    <p>K = °C + 273.15</p>
+
+    <h3>Kelvin to Celsius</h3>
+    <p>°C = K − 273.15</p>
+
+    <h2>How to Use This Converter</h2>
+    <ol>
+      <li>Enter the temperature value.</li>
+      <li>Select the original temperature unit.</li>
+      <li>Select the unit you want to convert to.</li>
+      <li>Click Convert Temperature.</li>
+      <li>View the converted result instantly.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Is this temperature converter free?</h3>
+    <p>Yes. You can use this temperature converter without registration or payment.</p>
+
+    <h3>What temperature units are supported?</h3>
+    <p>The converter supports Celsius, Fahrenheit, and Kelvin.</p>
+
+    <h3>What is absolute zero?</h3>
+    <p>Absolute zero is 0 Kelvin, equal to −273.15°C or −459.67°F. Temperatures below absolute zero are not supported by this converter.</p>
+
+    <h3>How accurate are the results?</h3>
+    <p>The converter uses standard temperature conversion formulas and displays results rounded to four decimal places when necessary.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 EverydayTools. Free tools for everyone.</p>
+  <p>Simple tools to make everyday tasks easier.</p>
+  <p>
+    <a href="about.html">About Us</a> |
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="index.html">Home</a>
+  </p>
+</footer>
+
+<script>
+  function convertTemperature() {
+    const value = Number(document.getElementById("temperature").value);
+    const from = document.getElementById("fromUnit").value;
+    const to = document.getElementById("toUnit").value;
+    const error = document.getElementById("error");
+    const result = document.getElementById("result");
+
+    error.textContent = "";
+    result.style.display = "block";
+
+    if (document.getElementById("temperature").value.trim() === "" || !Number.isFinite(value)) {
+      error.textContent = "Please enter a valid temperature.";
+      result.style.display = "none";
+      return;
+    }
+
+    let celsius;
+
+    if (from === "C") celsius = value;
+    if (from === "F") celsius = (value - 32) * 5 / 9;
+    if (from === "K") celsius = value - 273.15;
+
+    if (celsius < -273.15) {
+      error.textContent = "Temperature cannot be below absolute zero.";
+      result.style.display = "none";
+      return;
+    }
+
+    let converted;
+
+    if (to === "C") converted = celsius;
+    if (to === "F") converted = (celsius * 9 / 5) + 32;
+    if (to === "K") converted = celsius + 273.15;
+
+    const symbols = { C: "°C", F: "°F", K: "K" };
+
+    document.getElementById("output").textContent =
+      Number(converted.toFixed(4)).toString() + " " + symbols[to];
+
+    document.getElementById("formula").textContent =
+      value + " " + symbols[from] + " = " +
+      Number(converted.toFixed(4)) + " " + symbols[to];
+  }
+
+  function swapUnits() {
+    const from = document.getElementById("fromUnit");
+    const to = document.getElementById("toUnit");
+
+    const temporary = from.value;
+    from.value = to.value;
+    to.value = temporary;
+
+    if (document.getElementById("temperature").value.trim() !== "") {
+      convertTemperature();
+    }
+  }
+
+  function clearAll() {
+    document.getElementById("temperature").value = "";
+    document.getElementById("fromUnit").value = "C";
+    document.getElementById("toUnit").value = "F";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("error").textContent = "";
+  }
+</script>
+
+</body>
+</html>
