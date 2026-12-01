@@ -1,207 +1,196 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>URL Encoder and Decoder - Free Online Tool | EverydayTools</title>
-  <meta name="description" content="Free online URL encoder and decoder. Encode special characters in URLs or decode encoded URLs instantly. Simple, fast and free.">
-  <link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/url-encoder-decoder.html">
-  <meta name="robots" content="index, follow">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "URL Encoder and Decoder",
-    "url": "https://agupta732-cyber.github.io/everydaytools/url-encoder-decoder.html",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #222;
-      line-height: 1.6;
-    }
-    header {
-      background: #1456c0;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
-    header a { color: white; text-decoration: none; }
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 20px;
-    }
-    .tool, .content {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,.06);
-    }
-    h1, h2 { line-height: 1.3; }
-    textarea {
-      width: 100%;
-      min-height: 150px;
-      padding: 12px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 16px;
-      resize: vertical;
-      font-family: monospace;
-    }
-    button {
-      padding: 12px 18px;
-      margin: 8px 5px 8px 0;
-      border: 0;
-      border-radius: 7px;
-      background: #1456c0;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary { background: #444; }
-    button:hover { opacity: .9; }
-    .status { color: #1456c0; min-height: 24px; }
-    footer {
-      text-align: center;
-      padding: 25px 12px;
-      background: #e8edf5;
-      margin-top: 30px;
-    }
-    footer a { color: #1456c0; text-decoration: none; }
-    @media(max-width:600px) {
-      main { padding: 12px; }
-      .tool, .content { padding: 16px; }
-      button { width: 100%; margin: 5px 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free URL Encoder and Decoder Online | EverydayTools</title>
+<meta name="description" content="Encode or decode URLs and text online for free. Convert special characters into URL-safe format and decode encoded text instantly.">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/url-encoder-decoder.html">
+<meta name="robots" content="index, follow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.6}
+header{background:#173b70;color:white;text-align:center;padding:22px 15px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0000000d;margin-bottom:20px}
+h1{font-size:28px}
+h2{font-size:21px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+textarea{width:100%;min-height:140px;padding:12px;border:1px solid #ccd3df;border-radius:7px;font-size:15px;font-family:monospace;resize:vertical}
+button{border:0;padding:12px 18px;border-radius:7px;background:#1769d2;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+button.secondary{background:#526174}
+.note{color:#586579;font-size:14px}
+.message{margin-top:12px;font-weight:bold}
+.error{color:#c62828}
+.success{color:#168044}
+footer{text-align:center;padding:25px;background:#173b70;color:white}
+footer a{color:white;margin:0 8px}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Free URL Encoder and Decoder",
+ "url":"https://agupta732-cyber.github.io/everydaytools/url-encoder-decoder.html",
+ "applicationCategory":"DeveloperApplication",
+ "operatingSystem":"Any",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"A free online tool to encode and decode URL components and text."
+}
+</script>
 </head>
 <body>
-
 <header>
-  <h1><a href="index.html">EverydayTools</a></h1>
-  <p>Free online tools for everyday tasks</p>
+<a href="index.html"><strong>EverydayTools</strong></a>
+<p>Free and simple everyday online tools</p>
 </header>
 
 <main>
-  <section class="tool">
-    <h2>URL Encoder & Decoder</h2>
-    <p>Enter your text or URL below. Encode special characters or decode an encoded URL instantly.</p>
+<h1>Free URL Encoder & Decoder</h1>
+<p>Encode text for use inside URLs or decode URL-encoded text into readable characters. This tool works directly in your browser.</p>
 
-    <label for="inputText"><strong>Input Text or URL</strong></label>
-    <textarea id="inputText" placeholder="Enter your URL or text here..."></textarea>
+<section class="card">
+<h2>Enter Your Text</h2>
 
-    <button onclick="encodeURL()">Encode URL</button>
-    <button onclick="decodeURL()">Decode URL</button>
-    <button class="secondary" onclick="clearAll()">Clear</button>
+<label for="inputText">Input text or URL component</label>
+<textarea id="inputText" placeholder="Enter text here..."></textarea>
 
-    <h3>Result</h3>
-    <textarea id="outputText" placeholder="Your result will appear here..." readonly></textarea>
+<button onclick="encodeText()">Encode</button>
+<button onclick="decodeText()">Decode</button>
+<button class="secondary" onclick="clearText()">Clear</button>
 
-    <button onclick="copyResult()">Copy Result</button>
-    <p class="status" id="status" aria-live="polite"></p>
-  </section>
+<label for="outputText">Result</label>
+<textarea id="outputText" placeholder="Your result will appear here..." readonly></textarea>
 
-  <section class="content">
-    <h2>What Is URL Encoding?</h2>
-    <p>URL encoding converts special characters into a format that can safely be used in web addresses. For example, a space may be represented as %20.</p>
+<button class="secondary" onclick="copyResult()">Copy Result</button>
+<p id="message" class="message" aria-live="polite"></p>
+</section>
 
-    <h2>What Is URL Decoding?</h2>
-    <p>URL decoding converts encoded characters back into their original readable form. It is useful when you need to understand a URL containing encoded text or parameters.</p>
+<section class="card">
+<h2>How to Use the URL Encoder</h2>
+<ol>
+<li>Enter the text or URL component in the input box.</li>
+<li>Click Encode to convert special characters into percent-encoded format.</li>
+<li>Click Decode to convert encoded text back into readable characters.</li>
+<li>Use Copy Result to copy the output.</li>
+</ol>
+</section>
 
-    <h2>How to Use This Tool</h2>
-    <ol>
-      <li>Enter your text or URL in the input box.</li>
-      <li>Click Encode URL to encode it.</li>
-      <li>Click Decode URL to convert encoded text back.</li>
-      <li>Copy the result using the Copy Result button.</li>
-    </ol>
+<section class="card">
+<h2>What Is URL Encoding?</h2>
+<p>URL encoding converts certain characters into a format that can safely appear inside a URL. Characters that have special meanings in URLs may need to be represented using percent encoding.</p>
+<p>For example, a space in a URL component is commonly represented as <strong>%20</strong>.</p>
 
-    <h2>Frequently Asked Questions</h2>
-    <h3>Is this URL encoder free?</h3>
-    <p>Yes. This tool is free to use without registration.</p>
+<h3>Example</h3>
+<p>Original text:</p>
+<p><code>Hello World!</code></p>
+<p>Encoded result:</p>
+<p><code>Hello%20World!</code></p>
+<p>Decoding the encoded result restores the original text.</p>
+</section>
 
-    <h3>Does URL encoding change my original text?</h3>
-    <p>Encoding creates a converted version of your text. Your original input remains in the input box.</p>
+<section class="card">
+<h2>When Should You Use URL Encoding?</h2>
+<ul>
+<li>Preparing text for use in URL parameters.</li>
+<li>Encoding search terms for web links.</li>
+<li>Working with web development and APIs.</li>
+<li>Decoding percent-encoded text received from a URL.</li>
+<li>Checking how special characters are represented in URLs.</li>
+</ul>
+</section>
 
-    <h3>Is my text uploaded to a server?</h3>
-    <p>The encoding and decoding operations run in your browser. The text you enter is not sent to our server by this tool.</p>
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>Is this URL encoder free?</h3>
+<p>Yes. You can encode and decode text for free without registration.</p>
 
-    <h3>What is the difference between encodeURI and encodeURIComponent?</h3>
-    <p>encodeURI is designed for a complete URL and preserves certain URL characters. encodeURIComponent is designed for individual URL components and encodes more special characters.</p>
-  </section>
+<h3>What does URL encoding do?</h3>
+<p>It represents characters using percent-encoded sequences so they can safely be used in URL components.</p>
+
+<h3>What is the difference between encoding and decoding?</h3>
+<p>Encoding converts text into URL-encoded form. Decoding converts encoded text back into readable form.</p>
+
+<h3>Does this tool work on mobile?</h3>
+<p>Yes. It works on supported mobile phones, tablets and computers.</p>
+
+<h3>Does this tool encode a complete URL?</h3>
+<p>This tool encodes the entire input as a URL component. It does not preserve URL separators such as ?, &, / and = as structural parts of a complete URL. Use it for text or individual URL components.</p>
+
+<h3>Is my text uploaded to a server?</h3>
+<p>No. Encoding and decoding are performed directly in your browser by this page.</p>
+</section>
 </main>
 
 <footer>
-  <p>© 2026 EverydayTools. Free tools for everyone.</p>
-  <p>Simple tools to make everyday tasks easier.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="contact.html">Contact Us</a> |
-    <a href="index.html">Home</a>
-  </p>
+<p>© 2026 EverydayTools</p>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy</a>
+<a href="contact.html">Contact</a>
 </footer>
 
 <script>
-  function encodeURL() {
-    const input = document.getElementById("inputText").value;
-    try {
-      document.getElementById("outputText").value = encodeURIComponent(input);
-      document.getElementById("status").textContent = "Text encoded successfully.";
-    } catch (error) {
-      document.getElementById("status").textContent = "Unable to encode this text.";
-    }
-  }
+function encodeText(){
+const input=document.getElementById("inputText").value;
+const output=document.getElementById("outputText");
+const message=document.getElementById("message");
 
-  function decodeURL() {
-    const input = document.getElementById("inputText").value;
-    try {
-      document.getElementById("outputText").value = decodeURIComponent(input);
-      document.getElementById("status").textContent = "Text decoded successfully.";
-    } catch (error) {
-      document.getElementById("status").textContent = "Invalid encoded text. Please check your input.";
-    }
-  }
+try{
+output.value=encodeURIComponent(input);
+message.textContent="Text encoded successfully.";
+message.className="message success";
+}catch(error){
+output.value="";
+message.textContent="Unable to encode this text.";
+message.className="message error";
+}
+}
 
-  function clearAll() {
-    document.getElementById("inputText").value = "";
-    document.getElementById("outputText").value = "";
-    document.getElementById("status").textContent = "";
-  }
+function decodeText(){
+const input=document.getElementById("inputText").value;
+const output=document.getElementById("outputText");
+const message=document.getElementById("message");
 
-  async function copyResult() {
-    const output = document.getElementById("outputText").value;
-    const status = document.getElementById("status");
+try{
+output.value=decodeURIComponent(input);
+message.textContent="Text decoded successfully.";
+message.className="message success";
+}catch(error){
+output.value="";
+message.textContent="Invalid encoded text. Please check the input.";
+message.className="message error";
+}
+}
 
-    if (!output) {
-      status.textContent = "There is no result to copy.";
-      return;
-    }
+async function copyResult(){
+const output=document.getElementById("outputText");
+const message=document.getElementById("message");
 
-    try {
-      await navigator.clipboard.writeText(output);
-      status.textContent = "Result copied!";
-    } catch (error) {
-      document.getElementById("outputText").select();
-      document.execCommand("copy");
-      status.textContent = "Result copied!";
-    }
-  }
+if(!output.value){
+message.textContent="There is no result to copy.";
+message.className="message error";
+return;
+}
+
+try{
+await navigator.clipboard.writeText(output.value);
+message.textContent="Result copied successfully.";
+message.className="message success";
+}catch(error){
+output.focus();
+output.select();
+const copied=document.execCommand("copy");
+message.textContent=copied?"Result copied successfully.":"Copy failed. Please copy manually.";
+message.className=copied?"message success":"message error";
+}
+}
+
+function clearText(){
+document.getElementById("inputText").value="";
+document.getElementById("outputText").value="";
+document.getElementById("message").textContent="";
+}
 </script>
-
 </body>
 </html>
