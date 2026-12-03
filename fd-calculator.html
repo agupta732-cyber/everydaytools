@@ -1,16 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>FD Calculator - Fixed Deposit Calculator | EverydayTools</title>
-
-<meta name="description" content="Calculate fixed deposit maturity amount and estimated interest with this free FD calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FD Calculator Online – Free Fixed Deposit Calculator | EverydayTools</title><meta name="description" content="Use this free FD calculator online to estimate fixed deposit interest and maturity amount. Calculate FD returns using deposit amount, interest rate, tenure and compounding frequency.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2563eb">
-
-<style>
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/fd-calculator.html"><style>
 *{
   box-sizing:border-box;
   margin:0;
@@ -42,7 +36,7 @@ header p{
 }
 
 .container{
-  max-width:700px;
+  max-width:760px;
   margin:30px auto;
   padding:0 15px;
 }
@@ -56,7 +50,16 @@ header p{
 
 h2{
   font-size:23px;
+  margin-bottom:15px;
+}
+
+h3{
+  margin-bottom:10px;
+}
+
+.intro{
   margin-bottom:20px;
+  color:#4b5563;
 }
 
 label{
@@ -131,20 +134,51 @@ button:hover{
   color:#2563eb;
 }
 
-.info{
+.section{
   margin-top:25px;
-  padding:18px;
+  padding:20px;
   background:#f9fafb;
   border-radius:10px;
 }
 
-.info h3{
-  margin-bottom:10px;
+.section p{
+  margin-bottom:12px;
 }
 
-.info p{
-  font-size:14px;
-  color:#4b5563;
+.section ul{
+  padding-left:20px;
+}
+
+.section li{
+  margin-bottom:6px;
+}
+
+.faq{
+  margin-top:16px;
+}
+
+.faq h3{
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.related{
+  margin-top:25px;
+  padding:20px;
+  background:#eff6ff;
+  border-radius:12px;
+}
+
+.related a{
+  display:block;
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:bold;
+  margin:8px 0;
+}
+
+.related a:hover{
+  text-decoration:underline;
 }
 
 .note{
@@ -188,136 +222,274 @@ footer{
   }
 
 }
-</style>
-</head>
-
-<body>
-
-<header>
+</style><script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"What is an FD?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"A fixed deposit is a savings or investment product where a lump sum is deposited for a selected period at a specified interest rate."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"How is FD maturity calculated?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"For compound interest, the maturity amount depends on the principal, annual interest rate, compounding frequency and investment period."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"What does FD compounding frequency mean?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Compounding frequency determines how often interest is added to the deposit for the calculation of further interest, such as quarterly, half-yearly or yearly."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Are FD calculator results exact?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"The calculator provides an estimate based on the information entered. Actual maturity amounts can differ depending on the financial institution's specific terms, taxes and applicable rules."
+      }
+    }
+  ]
+}
+</script></head><body><header>
   <h1>EverydayTools</h1>
   <p>Free Online Tools</p>
-</header>
+</header><div class="container">  <div class="card"><h2>Free Fixed Deposit (FD) Calculator</h2>
 
-<div class="container">
+<p class="intro">
+  Calculate the estimated interest and maturity amount of a fixed
+  deposit using this free online FD calculator. Enter your deposit
+  amount, annual interest rate, investment period and compounding
+  frequency to estimate your FD returns.
+</p>
 
-  <div class="card">
+<label for="principal">
+  Deposit Amount (₹)
+</label>
 
-    <h2>FD Calculator</h2>
+<input
+  type="number"
+  id="principal"
+  placeholder="Example: 100000"
+  min="1"
+  step="1"
+>
 
-    <label for="principal">
-      Deposit Amount (₹)
-    </label>
+<label for="rate">
+  Annual Interest Rate (%)
+</label>
 
-    <input
-      type="number"
-      id="principal"
-      placeholder="Example: 100000"
-      min="1"
-      step="1"
-    >
+<input
+  type="number"
+  id="rate"
+  placeholder="Example: 7"
+  min="0"
+  step="0.01"
+>
 
-    <label for="rate">
-      Annual Interest Rate (%)
-    </label>
+<label for="years">
+  Investment Period (Years)
+</label>
 
-    <input
-      type="number"
-      id="rate"
-      placeholder="Example: 7"
-      min="0"
-      step="0.01"
-    >
+<input
+  type="number"
+  id="years"
+  placeholder="Example: 5"
+  min="1"
+  step="0.1"
+>
 
-    <label for="years">
-      Investment Period (Years)
-    </label>
+<label for="frequency">
+  Interest Compounding
+</label>
 
-    <input
-      type="number"
-      id="years"
-      placeholder="Example: 5"
-      min="1"
-      step="0.1"
-    >
+<select id="frequency">
 
-    <label for="frequency">
-      Interest Compounding
-    </label>
+  <option value="4">
+    Quarterly
+  </option>
 
-    <select id="frequency">
+  <option value="2">
+    Half-Yearly
+  </option>
 
-      <option value="4">
-        Quarterly
-      </option>
+  <option value="1">
+    Yearly
+  </option>
 
-      <option value="2">
-        Half-Yearly
-      </option>
+</select>
 
-      <option value="1">
-        Yearly
-      </option>
+<button onclick="calculateFD()">
+  Calculate FD
+</button>
 
-    </select>
+<div class="result" id="result">
 
-    <button onclick="calculateFD()">
-      Calculate FD
-    </button>
+  <div class="result-box">
 
-    <div class="result" id="result">
-
-      <div class="result-box">
-
-        <div class="result-row">
-          <span>Principal Amount</span>
-          <span id="principalResult">₹0</span>
-        </div>
-
-        <div class="result-row">
-          <span>Estimated Interest</span>
-          <span id="interestResult">₹0</span>
-        </div>
-
-        <div class="result-row">
-          <span class="total">Maturity Amount</span>
-          <span class="total" id="maturityResult">₹0</span>
-        </div>
-
-      </div>
-
+    <div class="result-row">
+      <span>Principal Amount</span>
+      <span id="principalResult">₹0</span>
     </div>
 
-    <div class="info">
-
-      <h3>About Fixed Deposits</h3>
-
-      <p>
-        A fixed deposit allows you to invest a lump sum for a selected
-        period at a specified interest rate. The maturity amount depends
-        on the deposit, interest rate and compounding frequency.
-      </p>
-
-      <p class="note">
-        This calculator provides an estimate. Actual FD returns may vary
-        depending on the bank, financial institution, applicable taxes
-        and its terms and conditions.
-      </p>
-
+    <div class="result-row">
+      <span>Estimated Interest</span>
+      <span id="interestResult">₹0</span>
     </div>
 
-    <a class="back" href="index.html">
-      ← Back to EverydayTools
-    </a>
+    <div class="result-row">
+      <span class="total">Maturity Amount</span>
+      <span class="total" id="maturityResult">₹0</span>
+    </div>
 
   </div>
 
 </div>
 
-<footer>
-  © 2026 EverydayTools
-</footer>
+<div class="section">
 
-<script>
+  <h3>How FD Calculation Works</h3>
+
+  <p>
+    A fixed deposit calculator uses the deposit amount, interest rate,
+    investment period and compounding frequency to estimate the maturity
+    value of a deposit.
+  </p>
+
+  <p>
+    For compound interest, a commonly used formula is:
+  </p>
+
+  <p>
+    <strong>
+      A = P × (1 + r/n)<sup>nt</sup>
+    </strong>
+  </p>
+
+  <p>
+    Here, A is the maturity amount, P is the principal, r is the annual
+    interest rate expressed as a decimal, n is the number of
+    compounding periods per year and t is the investment period in years.
+  </p>
+
+</div>
+
+<div class="section">
+
+  <h3>Why Use an FD Calculator?</h3>
+
+  <ul>
+    <li>Estimate the interest earned on a fixed deposit.</li>
+    <li>Calculate an estimated FD maturity amount.</li>
+    <li>Compare different interest rates and investment periods.</li>
+    <li>Understand how compounding frequency affects the estimate.</li>
+    <li>Plan a fixed deposit investment more easily.</li>
+  </ul>
+
+</div>
+
+<div class="section">
+
+  <h3>Example FD Calculation</h3>
+
+  <p>
+    Suppose you deposit ₹1,00,000 for 5 years at an assumed annual
+    interest rate of 7% with quarterly compounding. Entering these
+    values into the calculator will provide an estimated interest amount
+    and maturity value.
+  </p>
+
+  <p>
+    Actual returns can differ because financial institutions may use
+    different terms, rates, calculation methods, taxes or other
+    applicable conditions.
+  </p>
+
+</div>
+
+<div class="section">
+
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="faq">
+    <h3>What is an FD?</h3>
+    <p>
+      FD stands for Fixed Deposit. It allows a lump sum to be deposited
+      for a selected period at a specified interest rate.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>How is FD maturity calculated?</h3>
+    <p>
+      The maturity amount depends on the principal, annual interest rate,
+      compounding frequency and investment period.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>What does compounding frequency mean?</h3>
+    <p>
+      It indicates how often interest is added for the calculation of
+      further interest. This calculator supports quarterly, half-yearly
+      and yearly compounding.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>Are FD calculator results exact?</h3>
+    <p>
+      No. The results are estimates based on the information entered.
+      Actual maturity values may differ according to the financial
+      institution's terms and applicable taxes or rules.
+    </p>
+  </div>
+
+</div>
+
+<div class="related">
+
+  <h3>Related Free Calculators</h3>
+
+  <a href="rd-calculator.html">
+    RD Calculator
+  </a>
+
+  <a href="ppf-calculator.html">
+    PPF Calculator
+  </a>
+
+  <a href="sip-calculator.html">
+    SIP Calculator
+  </a>
+
+  <a href="compound-interest-calculator.html">
+    Compound Interest Calculator
+  </a>
+
+  <a href="simple-interest-calculator.html">
+    Simple Interest Calculator
+  </a>
+
+</div>
+
+<a class="back" href="index.html">
+  ← Back to EverydayTools
+</a>
+
+  </div></div><footer>
+  © 2026 EverydayTools
+</footer><script>
 
 function formatRupees(number){
 
@@ -391,7 +563,5 @@ function calculateFD(){
 
 }
 
-</script>
-
-</body>
+</script></body>
 </html>
