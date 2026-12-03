@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Color Picker - Pick Colors Online | EverydayTools</title>
+
+<meta name="description" content="Pick a color and get HEX, RGB and HSL color codes instantly with this free online Color Picker from EverydayTools.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#222;
+  line-height:1.6;
+}
+
+.container{
+  max-width:700px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+h1{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#666;
+  margin-bottom:25px;
+}
+
+.picker-area{
+  text-align:center;
+}
+
+input[type="color"]{
+  width:160px;
+  height:160px;
+  border:none;
+  padding:0;
+  background:none;
+  cursor:pointer;
+}
+
+.preview{
+  width:100%;
+  height:120px;
+  border-radius:14px;
+  margin-top:20px;
+  background:#4f46e5;
+  border:1px solid #ddd;
+}
+
+.color-info{
+  margin-top:25px;
+}
+
+.color-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:14px;
+  margin-bottom:10px;
+  background:#f8f9ff;
+  border-radius:10px;
+}
+
+.color-label{
+  font-weight:bold;
+  min-width:50px;
+}
+
+.color-value{
+  flex:1;
+  font-family:monospace;
+  font-size:16px;
+  word-break:break-all;
+}
+
+.copy-btn{
+  width:auto;
+  padding:8px 13px;
+  margin:0;
+  border:none;
+  border-radius:7px;
+  background:#4f46e5;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.copy-btn:hover{
+  opacity:.9;
+}
+
+.random-btn{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  background:#555;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.random-btn:hover{
+  opacity:.9;
+}
+
+.info{
+  margin-top:25px;
+  padding:15px;
+  background:#f8f9ff;
+  border-radius:10px;
+  color:#666;
+  font-size:14px;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:25px;
+  text-decoration:none;
+  color:#4f46e5;
+  font-weight:bold;
+}
+
+@media(max-width:600px){
+
+  .container{
+    margin:20px auto;
+    padding:12px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  .color-row{
+    flex-wrap:wrap;
+  }
+
+  .color-value{
+    width:100%;
+    flex:auto;
+  }
+
+  .copy-btn{
+    margin-left:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1>Color Picker</h1>
+
+    <p class="subtitle">
+      Pick a color and instantly get HEX, RGB and HSL codes.
+    </p>
+
+    <div class="picker-area">
+
+      <input
+        type="color"
+        id="colorPicker"
+        value="#4f46e5">
+
+      <div
+        class="preview"
+        id="colorPreview">
+      </div>
+
+    </div>
+
+    <div class="color-info">
+
+      <div class="color-row">
+
+        <span class="color-label">
+          HEX
+        </span>
+
+        <span
+          class="color-value"
+          id="hexValue">
+          #4F46E5
+        </span>
+
+        <button
+          class="copy-btn"
+          onclick="copyValue('hexValue')">
+          Copy
+        </button>
+
+      </div>
+
+      <div class="color-row">
+
+        <span class="color-label">
+          RGB
+        </span>
+
+        <span
+          class="color-value"
+          id="rgbValue">
+          rgb(79, 70, 229)
+        </span>
+
+        <button
+          class="copy-btn"
+          onclick="copyValue('rgbValue')">
+          Copy
+        </button>
+
+      </div>
+
+      <div class="color-row">
+
+        <span class="color-label">
+          HSL
+        </span>
+
+        <span
+          class="color-value"
+          id="hslValue">
+          hsl(244, 75%, 59%)
+        </span>
+
+        <button
+          class="copy-btn"
+          onclick="copyValue('hslValue')">
+          Copy
+        </button>
+
+      </div>
+
+    </div>
+
+    <button
+      class="random-btn"
+      onclick="randomColor()">
+      Generate Random Color
+    </button>
+
+    <div class="info">
+      <strong>Tip:</strong>
+      Use the color picker to choose any color. The HEX, RGB and HSL
+      values update automatically.
+    </div>
+
+    <a class="back" href="index.html">
+      ← Back to EverydayTools
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+
+const colorPicker =
+  document.getElementById("colorPicker");
+
+const colorPreview =
+  document.getElementById("colorPreview");
+
+colorPicker.addEventListener(
+  "input",
+  updateColor
+);
+
+function updateColor(){
+
+  const hex =
+    colorPicker.value.toUpperCase();
+
+  const rgb =
+    hexToRgb(hex);
+
+  const hsl =
+    rgbToHsl(
+      rgb.r,
+      rgb.g,
+      rgb.b
+    );
+
+  colorPreview.style.backgroundColor =
+    hex;
+
+  document.getElementById("hexValue")
+    .textContent = hex;
+
+  document.getElementById("rgbValue")
+    .textContent =
+    "rgb(" +
+    rgb.r + ", " +
+    rgb.g + ", " +
+    rgb.b + ")";
+
+  document.getElementById("hslValue")
+    .textContent =
+    "hsl(" +
+    hsl.h + ", " +
+    hsl.s + "%, " +
+    hsl.l + "%)";
+}
+
+function hexToRgb(hex){
+
+  hex =
+    hex.replace("#","");
+
+  const r =
+    parseInt(hex.substring(0,2),16);
+
+  const g =
+    parseInt(hex.substring(2,4),16);
+
+  const b =
+    parseInt(hex.substring(4,6),16);
+
+  return {
+    r:r,
+    g:g,
+    b:b
+  };
+}
+
+function rgbToHsl(r,g,b){
+
+  r /= 255;
+  g /= 255;
+  b /= 255;
+
+  const max =
+    Math.max(r,g,b);
+
+  const min =
+    Math.min(r,g,b);
+
+  let h = 0;
+  let s = 0;
+
+  const l =
+    (max + min) / 2;
+
+  if(max !== min){
+
+    const d =
+      max - min;
+
+    s =
+      l > 0.5
+        ? d / (2 - max - min)
+        : d / (max + min);
+
+    switch(max){
+
+      case r:
+        h =
+          (g - b) / d +
+          (g < b ? 6 : 0);
+        break;
+
+      case g:
+        h =
+          (b - r) / d + 2;
+        break;
+
+      case b:
+        h =
+          (r - g) / d + 4;
+        break;
+    }
+
+    h /= 6;
+  }
+
+  return {
+    h:Math.round(h * 360),
+    s:Math.round(s * 100),
+    l:Math.round(l * 100)
+  };
+}
+
+function randomColor(){
+
+  const random =
+    Math.floor(
+      Math.random() * 16777215
+    );
+
+  const hex =
+    "#" +
+    random
+      .toString(16)
+      .padStart(6,"0");
+
+  colorPicker.value =
+    hex;
+
+  updateColor();
+}
+
+function copyValue(id){
+
+  const text =
+    document.getElementById(id)
+      .textContent;
+
+  navigator.clipboard.writeText(text)
+    .then(function(){
+
+      alert(
+        text +
+        " copied!"
+      );
+
+    })
+    .catch(function(){
+
+      const temp =
+        document.createElement("textarea");
+
+      temp.value = text;
+
+      document.body.appendChild(temp);
+
+      temp.select();
+
+      document.execCommand("copy");
+
+      temp.remove();
+
+      alert(
+        text +
+        " copied!"
+      );
+    });
+}
+
+updateColor();
+
+</script>
+
+</body>
+</html>
