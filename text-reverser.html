@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Text Reverser - Reverse Text Online | EverydayTools</title>
+
+<meta name="description" content="Reverse text online instantly. Enter any text and reverse the characters with this free Text Reverser from EverydayTools.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#222;
+  line-height:1.6;
+}
+
+.container{
+  max-width:750px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+h1{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#666;
+  margin-bottom:25px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+textarea{
+  width:100%;
+  min-height:180px;
+  resize:vertical;
+  padding:14px;
+  border:1px solid #d5d9e0;
+  border-radius:10px;
+  font-size:16px;
+  font-family:Arial,sans-serif;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#4f46e5;
+}
+
+.buttons{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+button{
+  flex:1;
+  padding:13px;
+  border:none;
+  border-radius:10px;
+  background:#4f46e5;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+.clear-btn{
+  background:#555;
+}
+
+.result{
+  margin-top:25px;
+}
+
+.result textarea{
+  background:#f8f9ff;
+}
+
+.copy-btn{
+  margin-top:10px;
+  width:100%;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:25px;
+  text-decoration:none;
+  color:#4f46e5;
+  font-weight:bold;
+}
+
+.info{
+  margin-top:25px;
+  color:#666;
+  font-size:14px;
+}
+
+@media(max-width:600px){
+  .container{
+    margin:20px auto;
+    padding:12px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  .buttons{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1>Text Reverser</h1>
+
+    <p class="subtitle">
+      Reverse any text instantly, character by character.
+    </p>
+
+    <label for="inputText">Enter Your Text</label>
+
+    <textarea
+      id="inputText"
+      placeholder="Type or paste your text here..."></textarea>
+
+    <div class="buttons">
+      <button onclick="reverseText()">Reverse Text</button>
+      <button class="clear-btn" onclick="clearText()">Clear</button>
+    </div>
+
+    <div class="result">
+
+      <label for="outputText">Reversed Text</label>
+
+      <textarea
+        id="outputText"
+        readonly
+        placeholder="Your reversed text will appear here..."></textarea>
+
+      <button class="copy-btn" onclick="copyText()">
+        Copy Result
+      </button>
+
+    </div>
+
+    <p class="info">
+      Your text is processed directly in your browser. Nothing is
+      uploaded to a server.
+    </p>
+
+    <a class="back" href="index.html">
+      ← Back to EverydayTools
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+function reverseText(){
+
+  const input =
+    document.getElementById("inputText").value;
+
+  const reversed =
+    Array.from(input).reverse().join("");
+
+  document.getElementById("outputText").value =
+    reversed;
+}
+
+function clearText(){
+
+  document.getElementById("inputText").value = "";
+  document.getElementById("outputText").value = "";
+
+}
+
+function copyText(){
+
+  const output =
+    document.getElementById("outputText");
+
+  if(!output.value){
+    alert("There is no text to copy.");
+    return;
+  }
+
+  navigator.clipboard.writeText(output.value)
+    .then(function(){
+      alert("Reversed text copied!");
+    })
+    .catch(function(){
+      output.select();
+      document.execCommand("copy");
+      alert("Reversed text copied!");
+    });
+}
+</script>
+
+</body>
+</html>
