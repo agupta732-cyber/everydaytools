@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BMI Calculator - Free Online BMI Calculator | EverydayTools</title>
+
+<meta name="description" content="Calculate your Body Mass Index (BMI) instantly with this free and easy-to-use BMI calculator. Works on mobile and desktop.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#1f2937;
+  line-height:1.6;
+}
+
+header{
+  background:#2563eb;
+  color:white;
+  padding:18px 15px;
+  text-align:center;
+}
+
+header h1{
+  font-size:26px;
+  margin-bottom:4px;
+}
+
+header p{
+  font-size:14px;
+  opacity:.95;
+}
+
+.container{
+  max-width:700px;
+  margin:30px auto;
+  padding:0 15px;
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+h2{
+  margin-bottom:18px;
+  font-size:22px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin:15px 0 7px;
+}
+
+input,
+select{
+  width:100%;
+  padding:13px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  font-size:16px;
+  outline:none;
+}
+
+input:focus,
+select:focus{
+  border-color:#2563eb;
+}
+
+button{
+  width:100%;
+  margin-top:22px;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  background:#2563eb;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1d4ed8;
+}
+
+.result{
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  border-radius:12px;
+  background:#eff6ff;
+  text-align:center;
+}
+
+.bmi-number{
+  font-size:42px;
+  font-weight:bold;
+  color:#2563eb;
+  margin:5px 0;
+}
+
+.category{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.info{
+  margin-top:25px;
+  padding:18px;
+  background:#f9fafb;
+  border-radius:10px;
+}
+
+.info h3{
+  margin-bottom:10px;
+}
+
+.info ul{
+  padding-left:20px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#6b7280;
+  font-size:14px;
+}
+
+.back{
+  display:inline-block;
+  margin-top:20px;
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.note{
+  margin-top:15px;
+  font-size:13px;
+  color:#6b7280;
+}
+
+@media(max-width:500px){
+  .card{
+    padding:20px;
+  }
+
+  header h1{
+    font-size:23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>EverydayTools</h1>
+  <p>Free Online Tools</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <h2>BMI Calculator</h2>
+
+    <label for="unit">Unit System</label>
+
+    <select id="unit" onchange="changeUnits()">
+      <option value="metric">Metric (kg / cm)</option>
+      <option value="imperial">Imperial (lb / ft & in)</option>
+    </select>
+
+    <div id="metricFields">
+
+      <label for="weightKg">Weight (kg)</label>
+      <input
+        type="number"
+        id="weightKg"
+        placeholder="Example: 70"
+        min="1"
+        step="0.1"
+      >
+
+      <label for="heightCm">Height (cm)</label>
+      <input
+        type="number"
+        id="heightCm"
+        placeholder="Example: 175"
+        min="1"
+        step="0.1"
+      >
+
+    </div>
+
+    <div id="imperialFields" style="display:none;">
+
+      <label for="weightLb">Weight (lb)</label>
+      <input
+        type="number"
+        id="weightLb"
+        placeholder="Example: 154"
+        min="1"
+        step="0.1"
+      >
+
+      <label for="heightFt">Height (feet)</label>
+      <input
+        type="number"
+        id="heightFt"
+        placeholder="Example: 5"
+        min="0"
+        step="1"
+      >
+
+      <label for="heightIn">Height (inches)</label>
+      <input
+        type="number"
+        id="heightIn"
+        placeholder="Example: 9"
+        min="0"
+        max="11"
+        step="0.1"
+      >
+
+    </div>
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div class="result" id="result">
+
+      <div>Your BMI</div>
+
+      <div class="bmi-number" id="bmiValue">--</div>
+
+      <div class="category" id="category">--</div>
+
+    </div>
+
+    <div class="info">
+
+      <h3>BMI Categories</h3>
+
+      <ul>
+        <li>Underweight: Below 18.5</li>
+        <li>Normal weight: 18.5 – 24.9</li>
+        <li>Overweight: 25 – 29.9</li>
+        <li>Obesity: 30 or above</li>
+      </ul>
+
+      <p class="note">
+        BMI is a general screening measure and does not account for every
+        factor affecting health.
+      </p>
+
+    </div>
+
+    <a class="back" href="index.html">← Back to EverydayTools</a>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 EverydayTools
+</footer>
+
+<script>
+
+function changeUnits(){
+
+  const unit = document.getElementById("unit").value;
+
+  if(unit === "metric"){
+
+    document.getElementById("metricFields").style.display = "block";
+    document.getElementById("imperialFields").style.display = "none";
+
+  }else{
+
+    document.getElementById("metricFields").style.display = "none";
+    document.getElementById("imperialFields").style.display = "block";
+
+  }
+
+  document.getElementById("result").style.display = "none";
+}
+
+
+function calculateBMI(){
+
+  const unit = document.getElementById("unit").value;
+
+  let bmi;
+
+  if(unit === "metric"){
+
+    const weight = parseFloat(
+      document.getElementById("weightKg").value
+    );
+
+    const height = parseFloat(
+      document.getElementById("heightCm").value
+    );
+
+    if(!weight || !height || weight <= 0 || height <= 0){
+
+      alert("Please enter a valid weight and height.");
+      return;
+
+    }
+
+    const heightMeters = height / 100;
+
+    bmi = weight / (heightMeters * heightMeters);
+
+  }else{
+
+    const weight = parseFloat(
+      document.getElementById("weightLb").value
+    );
+
+    const feet = parseFloat(
+      document.getElementById("heightFt").value
+    ) || 0;
+
+    const inches = parseFloat(
+      document.getElementById("heightIn").value
+    ) || 0;
+
+    const totalInches = (feet * 12) + inches;
+
+    if(!weight || totalInches <= 0 || weight <= 0){
+
+      alert("Please enter a valid weight and height.");
+      return;
+
+    }
+
+    bmi = 703 * weight / (totalInches * totalInches);
+
+  }
+
+  bmi = Math.round(bmi * 10) / 10;
+
+  let category;
+
+  if(bmi < 18.5){
+
+    category = "Underweight";
+
+  }else if(bmi < 25){
+
+    category = "Normal Weight";
+
+  }else if(bmi < 30){
+
+    category = "Overweight";
+
+  }else{
+
+    category = "Obesity";
+
+  }
+
+  document.getElementById("bmiValue").textContent = bmi;
+  document.getElementById("category").textContent = category;
+
+  document.getElementById("result").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
