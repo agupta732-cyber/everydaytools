@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Compound Interest Calculator - Free Calculator | EverydayTools</title>
+
+<meta name="description" content="Calculate compound interest, total interest and final amount with this free online compound interest calculator.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#1f2937;
+  line-height:1.6;
+}
+
+header{
+  background:#2563eb;
+  color:white;
+  text-align:center;
+  padding:18px 15px;
+}
+
+header h1{
+  font-size:26px;
+  margin-bottom:4px;
+}
+
+header p{
+  font-size:14px;
+  opacity:.95;
+}
+
+.container{
+  max-width:700px;
+  margin:30px auto;
+  padding:0 15px;
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+h2{
+  font-size:23px;
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin:16px 0 7px;
+}
+
+input,
+select{
+  width:100%;
+  padding:13px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  font-size:16px;
+  outline:none;
+  background:white;
+}
+
+input:focus,
+select:focus{
+  border-color:#2563eb;
+}
+
+button{
+  width:100%;
+  margin-top:24px;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  background:#2563eb;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1d4ed8;
+}
+
+.result{
+  display:none;
+  margin-top:25px;
+}
+
+.result-box{
+  background:#eff6ff;
+  border-radius:12px;
+  padding:20px;
+}
+
+.result-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:11px 0;
+  border-bottom:1px solid #dbeafe;
+}
+
+.result-row:last-child{
+  border-bottom:0;
+}
+
+.result-row span:last-child{
+  font-weight:bold;
+  text-align:right;
+}
+
+.total{
+  font-size:21px;
+  color:#2563eb;
+}
+
+.info{
+  margin-top:25px;
+  padding:18px;
+  background:#f9fafb;
+  border-radius:10px;
+}
+
+.info h3{
+  margin-bottom:10px;
+}
+
+.info p{
+  font-size:14px;
+  color:#4b5563;
+}
+
+.formula{
+  margin-top:12px;
+  padding:12px;
+  background:white;
+  border-radius:8px;
+  text-align:center;
+  font-weight:bold;
+  color:#374151;
+}
+
+.note{
+  margin-top:12px;
+  font-size:13px !important;
+  color:#6b7280 !important;
+}
+
+.back{
+  display:inline-block;
+  margin-top:20px;
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#6b7280;
+  font-size:14px;
+}
+
+@media(max-width:500px){
+
+  .card{
+    padding:20px;
+  }
+
+  header h1{
+    font-size:23px;
+  }
+
+  .result-row{
+    flex-direction:column;
+    gap:2px;
+  }
+
+  .result-row span:last-child{
+    text-align:left;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>EverydayTools</h1>
+  <p>Free Online Tools</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <h2>Compound Interest Calculator</h2>
+
+    <label for="principal">
+      Initial Investment (₹)
+    </label>
+
+    <input
+      type="number"
+      id="principal"
+      placeholder="Example: 100000"
+      min="0"
+      step="1"
+    >
+
+    <label for="rate">
+      Annual Interest Rate (%)
+    </label>
+
+    <input
+      type="number"
+      id="rate"
+      placeholder="Example: 8"
+      min="0"
+      step="0.01"
+    >
+
+    <label for="years">
+      Investment Period (Years)
+    </label>
+
+    <input
+      type="number"
+      id="years"
+      placeholder="Example: 10"
+      min="0"
+      step="0.1"
+    >
+
+    <label for="frequency">
+      Compounding Frequency
+    </label>
+
+    <select id="frequency">
+
+      <option value="1">
+        Annually
+      </option>
+
+      <option value="2">
+        Half-Yearly
+      </option>
+
+      <option value="4">
+        Quarterly
+      </option>
+
+      <option value="12">
+        Monthly
+      </option>
+
+      <option value="365">
+        Daily
+      </option>
+
+    </select>
+
+    <button onclick="calculateCompound()">
+      Calculate Interest
+    </button>
+
+    <div class="result" id="result">
+
+      <div class="result-box">
+
+        <div class="result-row">
+          <span>Initial Investment</span>
+          <span id="principalResult">₹0</span>
+        </div>
+
+        <div class="result-row">
+          <span>Total Interest</span>
+          <span id="interestResult">₹0</span>
+        </div>
+
+        <div class="result-row">
+          <span class="total">Final Amount</span>
+          <span class="total" id="amountResult">₹0</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="info">
+
+      <h3>How Compound Interest Works</h3>
+
+      <p>
+        Compound interest is calculated on the initial amount plus the
+        interest accumulated during previous periods.
+      </p>
+
+      <div class="formula">
+        A = P × (1 + r/n)ⁿᵗ
+      </div>
+
+      <p class="note">
+        Results are estimates based on the information entered. Actual
+        investment returns may differ depending on the product,
+        institution and applicable terms.
+      </p>
+
+    </div>
+
+    <a class="back" href="index.html">
+      ← Back to EverydayTools
+    </a>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 EverydayTools
+</footer>
+
+<script>
+
+function formatRupees(number){
+
+  return "₹" + Math.round(number).toLocaleString("en-IN");
+
+}
+
+function calculateCompound(){
+
+  const principal = parseFloat(
+    document.getElementById("principal").value
+  );
+
+  const annualRate = parseFloat(
+    document.getElementById("rate").value
+  );
+
+  const years = parseFloat(
+    document.getElementById("years").value
+  );
+
+  const frequency = parseInt(
+    document.getElementById("frequency").value
+  );
+
+  if(
+    isNaN(principal) ||
+    principal < 0 ||
+    isNaN(annualRate) ||
+    annualRate < 0 ||
+    isNaN(years) ||
+    years < 0
+  ){
+
+    alert("Please enter valid values.");
+    return;
+
+  }
+
+  const rate = annualRate / 100;
+
+  let amount;
+
+  if(rate === 0){
+
+    amount = principal;
+
+  }else{
+
+    amount =
+      principal *
+      Math.pow(
+        1 + rate / frequency,
+        frequency * years
+      );
+
+  }
+
+  const interest = amount - principal;
+
+  document.getElementById("principalResult").textContent =
+    formatRupees(principal);
+
+  document.getElementById("interestResult").textContent =
+    formatRupees(interest);
+
+  document.getElementById("amountResult").textContent =
+    formatRupees(amount);
+
+  document.getElementById("result").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
