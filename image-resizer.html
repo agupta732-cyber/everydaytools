@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Resizer Online - Resize Images Free | EverydayTools</title>
+
+<meta name="description" content="Resize JPG, PNG and WebP images online for free. Choose custom width and height, preview your image and download the resized image with EverydayTools.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#222;
+  line-height:1.6;
+}
+
+.container{
+  max-width:800px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+h1{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#666;
+  margin-bottom:25px;
+}
+
+.upload-box{
+  border:2px dashed #cdd2dc;
+  border-radius:14px;
+  padding:30px 20px;
+  text-align:center;
+  background:#fafbff;
+}
+
+.upload-box p{
+  color:#666;
+  margin-bottom:15px;
+}
+
+input[type="file"]{
+  width:100%;
+  max-width:400px;
+  padding:10px;
+  font-size:15px;
+}
+
+.preview{
+  display:none;
+  margin-top:25px;
+  text-align:center;
+}
+
+.preview img{
+  max-width:100%;
+  max-height:350px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+.dimensions{
+  margin-top:10px;
+  color:#666;
+  font-size:14px;
+}
+
+.controls{
+  display:none;
+  margin-top:25px;
+}
+
+.control-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.form-group{
+  margin-bottom:15px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+input[type="number"]{
+  width:100%;
+  padding:13px;
+  border:1px solid #d5d9e0;
+  border-radius:10px;
+  font-size:16px;
+  outline:none;
+}
+
+input[type="number"]:focus{
+  border-color:#4f46e5;
+}
+
+.checkbox{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:5px;
+}
+
+.checkbox input{
+  width:18px;
+  height:18px;
+}
+
+.checkbox label{
+  margin:0;
+  font-weight:normal;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  background:#4f46e5;
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+.reset-btn{
+  background:#555;
+}
+
+.download-btn{
+  display:none;
+  text-decoration:none;
+  text-align:center;
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border-radius:10px;
+  background:#16803c;
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+}
+
+.info{
+  margin-top:25px;
+  padding:15px;
+  background:#f8f9ff;
+  border-radius:10px;
+  color:#666;
+  font-size:14px;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:25px;
+  text-decoration:none;
+  color:#4f46e5;
+  font-weight:bold;
+}
+
+@media(max-width:600px){
+
+  .container{
+    margin:20px auto;
+    padding:12px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  .control-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1>Image Resizer</h1>
+
+    <p class="subtitle">
+      Resize JPG, PNG and WebP images directly in your browser.
+    </p>
+
+    <div class="upload-box">
+
+      <p>Select an image from your device</p>
+
+      <input
+        type="file"
+        id="imageInput"
+        accept="image/jpeg,image/png,image/webp">
+
+    </div>
+
+    <div class="preview" id="preview">
+
+      <img id="previewImage" alt="Image preview">
+
+      <div class="dimensions" id="originalDimensions"></div>
+
+    </div>
+
+    <div class="controls" id="controls">
+
+      <div class="control-grid">
+
+        <div class="form-group">
+          <label for="width">Width (px)</label>
+
+          <input
+            type="number"
+            id="width"
+            min="1"
+            step="1">
+        </div>
+
+        <div class="form-group">
+          <label for="height">Height (px)</label>
+
+          <input
+            type="number"
+            id="height"
+            min="1"
+            step="1">
+        </div>
+
+      </div>
+
+      <div class="checkbox">
+
+        <input
+          type="checkbox"
+          id="lockRatio"
+          checked>
+
+        <label for="lockRatio">
+          Keep aspect ratio
+        </label>
+
+      </div>
+
+      <button onclick="resizeImage()">
+        Resize Image
+      </button>
+
+      <a
+        id="downloadBtn"
+        class="download-btn"
+        download="resized-image.png">
+        Download Resized Image
+      </a>
+
+      <button class="reset-btn" onclick="resetTool()">
+        Reset
+      </button>
+
+    </div>
+
+    <div class="info">
+      <strong>Privacy:</strong>
+      Your image is processed directly in your browser.
+      It is not uploaded to a server.
+    </div>
+
+    <a class="back" href="index.html">
+      ← Back to EverydayTools
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+
+let originalImage = new Image();
+let originalWidth = 0;
+let originalHeight = 0;
+
+const imageInput =
+  document.getElementById("imageInput");
+
+const preview =
+  document.getElementById("preview");
+
+const previewImage =
+  document.getElementById("previewImage");
+
+const controls =
+  document.getElementById("controls");
+
+const widthInput =
+  document.getElementById("width");
+
+const heightInput =
+  document.getElementById("height");
+
+const lockRatio =
+  document.getElementById("lockRatio");
+
+imageInput.addEventListener("change", function(){
+
+  const file = this.files[0];
+
+  if(!file){
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select a valid image.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event){
+
+    originalImage.onload = function(){
+
+      originalWidth = originalImage.width;
+      originalHeight = originalImage.height;
+
+      previewImage.src = event.target.result;
+
+      widthInput.value = originalWidth;
+      heightInput.value = originalHeight;
+
+      document.getElementById("originalDimensions")
+        .textContent =
+        "Original size: " +
+        originalWidth +
+        " × " +
+        originalHeight +
+        " px";
+
+      preview.style.display = "block";
+      controls.style.display = "block";
+
+      document.getElementById("downloadBtn")
+        .style.display = "none";
+    };
+
+    originalImage.src = event.target.result;
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+widthInput.addEventListener("input", function(){
+
+  if(!lockRatio.checked || !originalWidth){
+    return;
+  }
+
+  const newWidth =
+    parseInt(widthInput.value);
+
+  if(newWidth > 0){
+
+    const ratio =
+      originalHeight / originalWidth;
+
+    heightInput.value =
+      Math.round(newWidth * ratio);
+  }
+
+});
+
+heightInput.addEventListener("input", function(){
+
+  if(!lockRatio.checked || !originalHeight){
+    return;
+  }
+
+  const newHeight =
+    parseInt(heightInput.value);
+
+  if(newHeight > 0){
+
+    const ratio =
+      originalWidth / originalHeight;
+
+    widthInput.value =
+      Math.round(newHeight * ratio);
+  }
+
+});
+
+function resizeImage(){
+
+  const newWidth =
+    parseInt(widthInput.value);
+
+  const newHeight =
+    parseInt(heightInput.value);
+
+  if(!originalImage.src){
+    alert("Please select an image first.");
+    return;
+  }
+
+  if(
+    isNaN(newWidth) ||
+    isNaN(newHeight) ||
+    newWidth <= 0 ||
+    newHeight <= 0
+  ){
+    alert("Please enter valid width and height.");
+    return;
+  }
+
+  const canvas =
+    document.createElement("canvas");
+
+  canvas.width = newWidth;
+  canvas.height = newHeight;
+
+  const ctx =
+    canvas.getContext("2d");
+
+  ctx.drawImage(
+    originalImage,
+    0,
+    0,
+    newWidth,
+    newHeight
+  );
+
+  canvas.toBlob(function(blob){
+
+    if(!blob){
+      alert("Unable to create the resized image.");
+      return;
+    }
+
+    const url =
+      URL.createObjectURL(blob);
+
+    const downloadBtn =
+      document.getElementById("downloadBtn");
+
+    downloadBtn.href = url;
+    downloadBtn.download =
+      "resized-image.png";
+
+    downloadBtn.style.display =
+      "block";
+
+  }, "image/png", 0.92);
+
+}
+
+function resetTool(){
+
+  imageInput.value = "";
+
+  preview.style.display = "none";
+  controls.style.display = "none";
+
+  previewImage.src = "";
+
+  widthInput.value = "";
+  heightInput.value = "";
+
+  document.getElementById("originalDimensions")
+    .textContent = "";
+
+  const downloadBtn =
+    document.getElementById("downloadBtn");
+
+  downloadBtn.style.display = "none";
+
+  downloadBtn.removeAttribute("href");
+}
+
+</script>
+
+</body>
+</html>
