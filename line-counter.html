@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Line Counter - Count Lines Online | EverydayTools</title>
+
+<meta name="description" content="Count lines, words and characters instantly with the free Line Counter tool from EverydayTools.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#222;
+  line-height:1.6;
+}
+
+.container{
+  max-width:800px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+h1{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#666;
+  margin-bottom:25px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+textarea{
+  width:100%;
+  min-height:250px;
+  resize:vertical;
+  padding:14px;
+  border:1px solid #d5d9e0;
+  border-radius:10px;
+  font-size:16px;
+  font-family:Arial,sans-serif;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#4f46e5;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+
+.stat{
+  background:#f0f2ff;
+  border-radius:12px;
+  padding:18px;
+  text-align:center;
+}
+
+.stat-number{
+  display:block;
+  font-size:28px;
+  font-weight:bold;
+  color:#4f46e5;
+}
+
+.stat-label{
+  color:#666;
+  font-size:14px;
+  margin-top:4px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  background:#555;
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+.info{
+  margin-top:25px;
+  padding:15px;
+  background:#f8f9ff;
+  border-radius:10px;
+  color:#666;
+  font-size:14px;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:25px;
+  text-decoration:none;
+  color:#4f46e5;
+  font-weight:bold;
+}
+
+@media(max-width:600px){
+  .container{
+    margin:20px auto;
+    padding:12px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1>Line Counter</h1>
+
+    <p class="subtitle">
+      Count lines, words and characters in your text instantly.
+    </p>
+
+    <label for="textInput">Enter Your Text</label>
+
+    <textarea
+      id="textInput"
+      placeholder="Type or paste your text here..."
+      oninput="countText()"></textarea>
+
+    <div class="stats">
+
+      <div class="stat">
+        <span class="stat-number" id="lineCount">0</span>
+        <span class="stat-label">Lines</span>
+      </div>
+
+      <div class="stat">
+        <span class="stat-number" id="wordCount">0</span>
+        <span class="stat-label">Words</span>
+      </div>
+
+      <div class="stat">
+        <span class="stat-number" id="charCount">0</span>
+        <span class="stat-label">Characters</span>
+      </div>
+
+    </div>
+
+    <button onclick="clearText()">
+      Clear Text
+    </button>
+
+    <div class="info">
+      <strong>How it works:</strong>
+      Start typing or paste text above. The counters update
+      automatically as you type.
+    </div>
+
+    <a class="back" href="index.html">
+      ← Back to EverydayTools
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+function countText(){
+
+  const text =
+    document.getElementById("textInput").value;
+
+  let lines = 0;
+
+  if(text.length > 0){
+    lines = text.split(/\r?\n/).length;
+  }
+
+  const words =
+    text.trim().length === 0
+      ? 0
+      : text.trim().split(/\s+/).length;
+
+  const characters =
+    text.length;
+
+  document.getElementById("lineCount").textContent =
+    lines;
+
+  document.getElementById("wordCount").textContent =
+    words;
+
+  document.getElementById("charCount").textContent =
+    characters;
+}
+
+function clearText(){
+
+  document.getElementById("textInput").value = "";
+
+  document.getElementById("lineCount").textContent = "0";
+  document.getElementById("wordCount").textContent = "0";
+  document.getElementById("charCount").textContent = "0";
+
+}
+</script>
+
+</body>
+</html>
