@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sort Lines Online - Sort Text Alphabetically | EverydayTools</title>
+
+<meta name="description" content="Sort lines of text alphabetically, numerically, ascending or descending with this free online Sort Lines tool from EverydayTools.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#222;
+  line-height:1.6;
+}
+
+.container{
+  max-width:800px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+h1{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#666;
+  margin-bottom:25px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+textarea{
+  width:100%;
+  min-height:220px;
+  resize:vertical;
+  padding:14px;
+  border:1px solid #d5d9e0;
+  border-radius:10px;
+  font-size:16px;
+  font-family:Arial,sans-serif;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#4f46e5;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+
+select{
+  width:100%;
+  padding:13px;
+  border:1px solid #d5d9e0;
+  border-radius:10px;
+  font-size:16px;
+  background:white;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  background:#4f46e5;
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+.clear-btn{
+  background:#555;
+}
+
+.copy-btn{
+  margin-top:10px;
+}
+
+.info{
+  margin-top:25px;
+  padding:15px;
+  background:#f8f9ff;
+  border-radius:10px;
+  color:#666;
+  font-size:14px;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:25px;
+  text-decoration:none;
+  color:#4f46e5;
+  font-weight:bold;
+}
+
+@media(max-width:600px){
+  .container{
+    margin:20px auto;
+    padding:12px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  .options{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1>Sort Lines</h1>
+
+    <p class="subtitle">
+      Sort your text lines alphabetically or numerically in seconds.
+    </p>
+
+    <label for="inputText">Enter Text</label>
+
+    <textarea
+      id="inputText"
+      placeholder="Enter one item per line...&#10;&#10;Banana&#10;Apple&#10;Orange&#10;Mango"></textarea>
+
+    <div class="options">
+
+      <div>
+        <label for="sortType">Sort Type</label>
+
+        <select id="sortType">
+          <option value="alpha">Alphabetical</option>
+          <option value="numeric">Numerical</option>
+          <option value="length">By Length</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="order">Order</label>
+
+        <select id="order">
+          <option value="asc">Ascending (A-Z)</option>
+          <option value="desc">Descending (Z-A)</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button onclick="sortLines()">
+      Sort Lines
+    </button>
+
+    <button class="clear-btn" onclick="clearAll()">
+      Clear
+    </button>
+
+    <div style="margin-top:25px;">
+
+      <label for="outputText">Sorted Result</label>
+
+      <textarea
+        id="outputText"
+        readonly
+        placeholder="Your sorted lines will appear here..."></textarea>
+
+      <button class="copy-btn" onclick="copyResult()">
+        Copy Result
+      </button>
+
+    </div>
+
+    <div class="info">
+      <strong>Tip:</strong> Put each item on a separate line. Empty
+      lines are automatically removed from the result.
+    </div>
+
+    <a class="back" href="index.html">
+      ← Back to EverydayTools
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+function sortLines(){
+
+  const input =
+    document.getElementById("inputText").value;
+
+  let lines = input
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line !== "");
+
+  if(lines.length === 0){
+    alert("Please enter some lines to sort.");
+    return;
+  }
+
+  const sortType =
+    document.getElementById("sortType").value;
+
+  const order =
+    document.getElementById("order").value;
+
+  if(sortType === "alpha"){
+
+    lines.sort(function(a,b){
+      return a.localeCompare(
+        b,
+        undefined,
+        {
+          numeric:true,
+          sensitivity:"base"
+        }
+      );
+    });
+
+  }else if(sortType === "numeric"){
+
+    lines.sort(function(a,b){
+
+      const numA = parseFloat(a);
+      const numB = parseFloat(b);
+
+      if(isNaN(numA) && isNaN(numB)){
+        return a.localeCompare(b);
+      }
+
+      if(isNaN(numA)){
+        return 1;
+      }
+
+      if(isNaN(numB)){
+        return -1;
+      }
+
+      return numA - numB;
+    });
+
+  }else if(sortType === "length"){
+
+    lines.sort(function(a,b){
+      return a.length - b.length;
+    });
+  }
+
+  if(order === "desc"){
+    lines.reverse();
+  }
+
+  document.getElementById("outputText").value =
+    lines.join("\n");
+}
+
+function clearAll(){
+
+  document.getElementById("inputText").value = "";
+  document.getElementById("outputText").value = "";
+
+}
+
+function copyResult(){
+
+  const output =
+    document.getElementById("outputText");
+
+  if(!output.value){
+    alert("There is no result to copy.");
+    return;
+  }
+
+  navigator.clipboard.writeText(output.value)
+    .then(function(){
+      alert("Sorted text copied!");
+    })
+    .catch(function(){
+      output.select();
+      document.execCommand("copy");
+      alert("Sorted text copied!");
+    });
+}
+</script>
+
+</body>
+</html>
