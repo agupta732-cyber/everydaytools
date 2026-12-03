@@ -4,11 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>RD Calculator - Recurring Deposit Calculator | EverydayTools</title>
+<title>RD Calculator Online – Free Recurring Deposit Calculator | EverydayTools</title>
 
-<meta name="description" content="Calculate recurring deposit maturity amount, total investment and estimated interest with this free RD calculator.">
+<meta name="description" content="Use this free RD calculator online to estimate recurring deposit maturity amount, total investment and interest based on monthly deposit, interest rate and tenure.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/rd-calculator.html">
+
+<!-- FAQ Structured Data -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"What is a recurring deposit?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"A recurring deposit (RD) is a savings product where you deposit a fixed amount at regular intervals, usually every month, for a selected period and earn interest on the deposits."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"How does an RD calculator work?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"An RD calculator estimates the maturity amount using the monthly deposit, annual interest rate and investment period. It also shows the total amount deposited and estimated interest."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Are RD calculator results exact?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"RD calculator results are estimates. Actual maturity amounts can differ depending on the financial institution's interest calculation method, compounding frequency, deposit timing, taxes and applicable terms."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"What information is needed to calculate an RD?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"You generally need the monthly deposit amount, annual interest rate and investment period to estimate the RD maturity amount."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
 *{
@@ -137,17 +180,86 @@ button:hover{
 
 .info h3{
   margin-bottom:10px;
+  margin-top:18px;
+}
+
+.info h3:first-child{
+  margin-top:0;
 }
 
 .info p{
   font-size:14px;
   color:#4b5563;
+  margin-bottom:12px;
+}
+
+.info ul{
+  margin:10px 0 10px 20px;
+  color:#4b5563;
+  font-size:14px;
+}
+
+.info li{
+  margin-bottom:6px;
 }
 
 .note{
   margin-top:12px;
   font-size:13px !important;
   color:#6b7280 !important;
+}
+
+.faq{
+  margin-top:25px;
+  padding:18px;
+  background:#f9fafb;
+  border-radius:10px;
+}
+
+.faq h3{
+  margin-bottom:15px;
+}
+
+.faq-item{
+  margin-bottom:18px;
+}
+
+.faq-item:last-child{
+  margin-bottom:0;
+}
+
+.faq-item h4{
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.faq-item p{
+  font-size:14px;
+  color:#4b5563;
+}
+
+.related{
+  margin-top:25px;
+  padding:18px;
+  background:#f9fafb;
+  border-radius:10px;
+}
+
+.related h3{
+  margin-bottom:10px;
+}
+
+.related a{
+  display:inline-block;
+  margin:5px 5px 5px 0;
+  color:#2563eb;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.related a:hover{
+  text-decoration:underline;
 }
 
 .back{
@@ -266,20 +378,99 @@ footer{
 
     <div class="info">
 
-      <h3>About Recurring Deposits</h3>
+      <h3>What Is a Recurring Deposit?</h3>
 
       <p>
-        A recurring deposit allows you to invest a fixed amount every
-        month for a selected period and earn interest on your deposits.
-        The maturity amount depends on the monthly deposit, interest
-        rate and investment period.
+        A recurring deposit, commonly called an RD, is a savings option
+        where you deposit a fixed amount regularly, usually every month,
+        for a chosen period. The deposits earn interest during the
+        investment period.
+      </p>
+
+      <h3>How This RD Calculator Works</h3>
+
+      <p>
+        Enter your monthly deposit, expected annual interest rate and
+        investment period. The calculator estimates the total amount
+        deposited, estimated interest and maturity amount.
+      </p>
+
+      <h3>Why Use an RD Calculator?</h3>
+
+      <ul>
+        <li>Estimate the maturity value of regular monthly deposits.</li>
+        <li>See how much you will deposit over the selected period.</li>
+        <li>Estimate the interest earned on your deposits.</li>
+        <li>Compare different monthly deposit amounts and investment periods.</li>
+      </ul>
+
+      <h3>Example</h3>
+
+      <p>
+        If you enter a monthly deposit of ₹5,000, an annual interest rate
+        of 7% and a period of 5 years, the calculator estimates the
+        investment value based on these inputs.
       </p>
 
       <p class="note">
-        This calculator provides an estimate. Actual RD returns may vary
-        depending on the bank or financial institution and its terms,
-        compounding method and applicable taxes.
+        This calculator provides an estimate for general planning.
+        Actual RD returns may vary depending on the bank or financial
+        institution, interest calculation method, compounding frequency,
+        deposit timing, applicable taxes and other terms.
       </p>
+
+    </div>
+
+    <div class="faq">
+
+      <h3>Frequently Asked Questions</h3>
+
+      <div class="faq-item">
+        <h4>What is a recurring deposit?</h4>
+        <p>
+          A recurring deposit is a savings product where you deposit a
+          fixed amount regularly for a selected period and earn interest
+          on the deposits.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How does an RD calculator work?</h4>
+        <p>
+          It uses your monthly deposit, annual interest rate and investment
+          period to estimate the total investment, interest earned and
+          maturity amount.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Are RD calculator results exact?</h4>
+        <p>
+          No. The results are estimates. Actual maturity amounts can vary
+          based on the financial institution's calculation method,
+          compounding frequency, deposit timing and applicable terms.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What information is required to calculate an RD?</h4>
+        <p>
+          You need the monthly deposit amount, annual interest rate and
+          investment period to estimate the RD maturity amount.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="related">
+
+      <h3>Related Calculators</h3>
+
+      <a href="fd-calculator.html">FD Calculator</a>
+      <a href="sip-calculator.html">SIP Calculator</a>
+      <a href="ppf-calculator.html">PPF Calculator</a>
+      <a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
 
     </div>
 
