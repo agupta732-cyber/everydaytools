@@ -1,16 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>BMI Calculator - Free Online BMI Calculator | EverydayTools</title>
-
-<meta name="description" content="Calculate your Body Mass Index (BMI) instantly with this free and easy-to-use BMI calculator. Works on mobile and desktop.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BMI Calculator Online – Free Body Mass Index Calculator | EverydayTools</title><meta name="description" content="Use this free BMI calculator online to calculate your Body Mass Index from height and weight. Supports metric and imperial units with instant BMI results.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2563eb">
-
-<style>
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/bmi-calculator.html"><style>
 *{
   box-sizing:border-box;
   margin:0;
@@ -42,7 +36,7 @@ header p{
 }
 
 .container{
-  max-width:700px;
+  max-width:760px;
   margin:30px auto;
   padding:0 15px;
 }
@@ -57,6 +51,10 @@ header p{
 h2{
   margin-bottom:18px;
   font-size:22px;
+}
+
+h3{
+  margin-bottom:10px;
 }
 
 label{
@@ -125,19 +123,63 @@ button:hover{
   border-radius:10px;
 }
 
-.info h3{
-  margin-bottom:10px;
+.info p{
+  margin-bottom:12px;
 }
 
 .info ul{
   padding-left:20px;
+  margin-bottom:12px;
 }
 
-footer{
-  text-align:center;
-  padding:25px 15px;
+.info li{
+  margin-bottom:5px;
+}
+
+.section{
+  margin-top:25px;
+  padding:20px;
+  background:#ffffff;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+}
+
+.section p{
+  margin-bottom:12px;
+}
+
+.faq{
+  margin-top:14px;
+}
+
+.faq h3{
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.related{
+  margin-top:25px;
+  padding:20px;
+  background:#eff6ff;
+  border-radius:12px;
+}
+
+.related a{
+  display:block;
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:bold;
+  margin:8px 0;
+}
+
+.related a:hover{
+  text-decoration:underline;
+}
+
+.note{
+  margin-top:15px;
+  font-size:13px;
   color:#6b7280;
-  font-size:14px;
 }
 
 .back{
@@ -148,10 +190,11 @@ footer{
   font-weight:bold;
 }
 
-.note{
-  margin-top:15px;
-  font-size:13px;
+footer{
+  text-align:center;
+  padding:25px 15px;
   color:#6b7280;
+  font-size:14px;
 }
 
 @media(max-width:500px){
@@ -163,124 +206,239 @@ footer{
     font-size:23px;
   }
 }
-</style>
-</head>
-
-<body>
-
-<header>
+</style><!-- FAQ structured data --><script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"What is BMI?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"BMI, or Body Mass Index, is a screening measurement calculated using a person's weight and height."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"How is BMI calculated?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"For metric measurements, BMI is calculated by dividing weight in kilograms by height in meters squared."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"What is a normal BMI?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"For adults, a BMI from 18.5 to 24.9 is commonly classified as the normal-weight range."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I calculate BMI using pounds and feet?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. This calculator supports both metric measurements and imperial measurements using pounds, feet and inches."
+      }
+    }
+  ]
+}
+</script></head><body><header>
   <h1>EverydayTools</h1>
   <p>Free Online Tools</p>
-</header>
+</header><div class="container">  <div class="card"><h2>Free BMI Calculator</h2>
 
-<div class="container">
+<p>
+  Calculate your Body Mass Index (BMI) using your height and weight.
+  This free BMI calculator supports both metric and imperial units and
+  gives you an instant BMI result.
+</p>
 
-  <div class="card">
+<label for="unit">Unit System</label>
 
-    <h2>BMI Calculator</h2>
+<select id="unit" onchange="changeUnits()">
+  <option value="metric">Metric (kg / cm)</option>
+  <option value="imperial">Imperial (lb / ft & in)</option>
+</select>
 
-    <label for="unit">Unit System</label>
+<div id="metricFields">
 
-    <select id="unit" onchange="changeUnits()">
-      <option value="metric">Metric (kg / cm)</option>
-      <option value="imperial">Imperial (lb / ft & in)</option>
-    </select>
+  <label for="weightKg">Weight (kg)</label>
+  <input
+    type="number"
+    id="weightKg"
+    placeholder="Example: 70"
+    min="1"
+    step="0.1"
+  >
 
-    <div id="metricFields">
+  <label for="heightCm">Height (cm)</label>
+  <input
+    type="number"
+    id="heightCm"
+    placeholder="Example: 175"
+    min="1"
+    step="0.1"
+  >
 
-      <label for="weightKg">Weight (kg)</label>
-      <input
-        type="number"
-        id="weightKg"
-        placeholder="Example: 70"
-        min="1"
-        step="0.1"
-      >
+</div>
 
-      <label for="heightCm">Height (cm)</label>
-      <input
-        type="number"
-        id="heightCm"
-        placeholder="Example: 175"
-        min="1"
-        step="0.1"
-      >
+<div id="imperialFields" style="display:none;">
 
-    </div>
+  <label for="weightLb">Weight (lb)</label>
+  <input
+    type="number"
+    id="weightLb"
+    placeholder="Example: 154"
+    min="1"
+    step="0.1"
+  >
 
-    <div id="imperialFields" style="display:none;">
+  <label for="heightFt">Height (feet)</label>
+  <input
+    type="number"
+    id="heightFt"
+    placeholder="Example: 5"
+    min="0"
+    step="1"
+  >
 
-      <label for="weightLb">Weight (lb)</label>
-      <input
-        type="number"
-        id="weightLb"
-        placeholder="Example: 154"
-        min="1"
-        step="0.1"
-      >
+  <label for="heightIn">Height (inches)</label>
+  <input
+    type="number"
+    id="heightIn"
+    placeholder="Example: 9"
+    min="0"
+    max="11"
+    step="0.1"
+  >
 
-      <label for="heightFt">Height (feet)</label>
-      <input
-        type="number"
-        id="heightFt"
-        placeholder="Example: 5"
-        min="0"
-        step="1"
-      >
+</div>
 
-      <label for="heightIn">Height (inches)</label>
-      <input
-        type="number"
-        id="heightIn"
-        placeholder="Example: 9"
-        min="0"
-        max="11"
-        step="0.1"
-      >
+<button onclick="calculateBMI()">Calculate BMI</button>
 
-    </div>
+<div class="result" id="result">
 
-    <button onclick="calculateBMI()">Calculate BMI</button>
+  <div>Your BMI</div>
 
-    <div class="result" id="result">
+  <div class="bmi-number" id="bmiValue">--</div>
 
-      <div>Your BMI</div>
+  <div class="category" id="category">--</div>
 
-      <div class="bmi-number" id="bmiValue">--</div>
+</div>
 
-      <div class="category" id="category">--</div>
+<div class="info">
 
-    </div>
+  <h3>BMI Categories for Adults</h3>
 
-    <div class="info">
+  <ul>
+    <li>Underweight: Below 18.5</li>
+    <li>Normal weight: 18.5 – 24.9</li>
+    <li>Overweight: 25 – 29.9</li>
+    <li>Obesity: 30 or above</li>
+  </ul>
 
-      <h3>BMI Categories</h3>
+  <p class="note">
+    BMI is a general screening measurement. It does not directly measure
+    body fat and may not accurately reflect health for every person.
+  </p>
 
-      <ul>
-        <li>Underweight: Below 18.5</li>
-        <li>Normal weight: 18.5 – 24.9</li>
-        <li>Overweight: 25 – 29.9</li>
-        <li>Obesity: 30 or above</li>
-      </ul>
+</div>
 
-      <p class="note">
-        BMI is a general screening measure and does not account for every
-        factor affecting health.
-      </p>
+<div class="section">
 
-    </div>
+  <h3>How to Calculate BMI</h3>
 
-    <a class="back" href="index.html">← Back to EverydayTools</a>
+  <p>
+    BMI is calculated using body weight and height. With metric
+    measurements, divide your weight in kilograms by your height in
+    meters squared.
+  </p>
 
+  <p>
+    <strong>BMI = weight (kg) ÷ height² (m)</strong>
+  </p>
+
+  <p>
+    For example, a person weighing 70 kg and measuring 1.75 meters tall
+    has a BMI of approximately 22.9.
+  </p>
+
+</div>
+
+<div class="section">
+
+  <h3>What Does BMI Mean?</h3>
+
+  <p>
+    BMI provides a simple screening value based on height and weight.
+    It is commonly used to place adults into broad weight categories.
+  </p>
+
+  <p>
+    A BMI result should not be treated as a complete assessment of
+    someone's health. Factors such as muscle mass, age and other
+    individual characteristics can affect how useful BMI is.
+  </p>
+
+</div>
+
+<div class="section">
+
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="faq">
+    <h3>What is BMI?</h3>
+    <p>
+      BMI stands for Body Mass Index. It is a screening measurement
+      calculated from a person's weight and height.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>How is BMI calculated?</h3>
+    <p>
+      For metric measurements, BMI is calculated by dividing weight in
+      kilograms by height in meters squared.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>What is a normal BMI?</h3>
+    <p>
+      For adults, a BMI between 18.5 and 24.9 is commonly classified
+      as the normal-weight range.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>Can I calculate BMI using pounds and feet?</h3>
+    <p>
+      Yes. Select the Imperial option to enter weight in pounds and
+      height in feet and inches.
+    </p>
   </div>
 
 </div>
 
-<footer>
-  © 2026 EverydayTools
-</footer>
+<div class="related">
 
-<script>
+  <h3>Related Free Calculators</h3>
+
+  <a href="age-calculator.html">Age Calculator</a>
+  <a href="percentage-calculator.html">Percentage Calculator</a>
+  <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+  <a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+
+</div>
+
+<a class="back" href="index.html">← Back to EverydayTools</a>
+
+  </div></div><footer>
+  © 2026 EverydayTools
+</footer><script>
 
 function changeUnits(){
 
@@ -385,7 +543,5 @@ function calculateBMI(){
 
 }
 
-</script>
-
-</body>
+</script></body>
 </html>
