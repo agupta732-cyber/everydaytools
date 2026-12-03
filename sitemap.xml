@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- Main Pages -->
   <url><loc>https://agupta732-cyber.github.io/everydaytools/</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/about.html</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/privacy.html</loc></url>
@@ -8,6 +9,7 @@
   <url><loc>https://agupta732-cyber.github.io/everydaytools/how-to-use.html</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/disclaimer.html</loc></url>
 
+  <!-- Existing Tools -->
   <url><loc>https://agupta732-cyber.github.io/everydaytools/basic-calculator.html</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/age-calculator.html</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/percentage-calculator.html</loc></url>
@@ -34,5 +36,26 @@
   <url><loc>https://agupta732-cyber.github.io/everydaytools/temperature-converter.html</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/days-between-dates.html</loc></url>
   <url><loc>https://agupta732-cyber.github.io/everydaytools/loan-eligibility-calculator.html</loc></url>
+
+  <!-- New Calculators -->
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/bmi-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/sip-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/fd-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/rd-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/ppf-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/compound-interest-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/salary-calculator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/simple-interest-calculator.html</loc></url>
+
+  <!-- New Text Tools -->
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/text-reverser.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/sort-lines.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/line-counter.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/reading-time-calculator.html</loc></url>
+
+  <!-- New Image Tools -->
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/image-resizer.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/favicon-generator.html</loc></url>
+  <url><loc>https://agupta732-cyber.github.io/everydaytools/color-picker.html</loc></url>
 
 </urlset>
