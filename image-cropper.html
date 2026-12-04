@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Cropper Online – Crop JPG, PNG & WebP Free | EverydayTools</title>
+
+<meta name="description" content="Crop JPG, PNG and WebP images online for free. Upload an image, select the crop area and download your cropped image instantly.">
+<meta name="keywords" content="image cropper, crop image online, crop JPG, crop PNG, crop WebP, online image cropper, free image cropper">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/image-cropper.html">
+
+<meta property="og:title" content="Image Cropper Online – Crop Images Free">
+<meta property="og:description" content="Crop JPG, PNG and WebP images online for free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/image-cropper.html">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V7LM5Q3YR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-3V7LM5Q3YR');
+</script>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f7fb;
+  color:#1f2937;
+  line-height:1.6;
+}
+
+header{
+  background:#2563eb;
+  color:white;
+  padding:18px 20px;
+  text-align:center;
+}
+
+header a{
+  color:white;
+  text-decoration:none;
+  font-size:22px;
+  font-weight:700;
+}
+
+.container{
+  max-width:900px;
+  margin:30px auto;
+  padding:0 16px;
+}
+
+.tool-box{
+  background:white;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+
+h1{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#6b7280;
+  margin-bottom:25px;
+}
+
+.upload-area{
+  border:2px dashed #93c5fd;
+  background:#eff6ff;
+  border-radius:14px;
+  padding:35px 20px;
+  text-align:center;
+}
+
+.upload-area h2{
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.upload-area p{
+  color:#6b7280;
+  margin-bottom:20px;
+}
+
+input[type="file"]{
+  display:none;
+}
+
+.choose-btn,
+.action-btn{
+  border:none;
+  border-radius:10px;
+  padding:14px 25px;
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.choose-btn{
+  background:#2563eb;
+  color:white;
+}
+
+.choose-btn:hover{
+  background:#1d4ed8;
+}
+
+.file-name{
+  text-align:center;
+  margin-top:15px;
+  font-weight:600;
+  color:#374151;
+  word-break:break-word;
+}
+
+.editor{
+  display:none;
+  margin-top:25px;
+}
+
+.canvas-wrapper{
+  width:100%;
+  overflow:auto;
+  background:#e5e7eb;
+  border-radius:12px;
+  padding:10px;
+  text-align:center;
+}
+
+canvas{
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:auto;
+  cursor:crosshair;
+  background:white;
+}
+
+.instructions{
+  margin-top:15px;
+  padding:12px;
+  background:#eff6ff;
+  border-radius:8px;
+  color:#1e40af;
+  text-align:center;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:20px;
+}
+
+.action-btn{
+  width:100%;
+  background:#2563eb;
+  color:white;
+}
+
+.action-btn:hover{
+  background:#1d4ed8;
+}
+
+.reset-btn{
+  background:#6b7280;
+}
+
+.reset-btn:hover{
+  background:#4b5563;
+}
+
+.download-btn{
+  display:none;
+  width:100%;
+  margin-top:15px;
+  background:#16a34a;
+  color:white;
+  text-align:center;
+  text-decoration:none;
+  padding:14px;
+  border-radius:10px;
+  font-size:17px;
+  font-weight:600;
+}
+
+.download-btn:hover{
+  background:#15803d;
+}
+
+.info{
+  margin-top:25px;
+  padding:16px;
+  background:#fff7ed;
+  border-left:4px solid #f97316;
+  border-radius:8px;
+}
+
+.content{
+  background:white;
+  margin-top:25px;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
+
+.content h2{
+  margin-top:22px;
+  margin-bottom:10px;
+}
+
+.content h2:first-child{
+  margin-top:0;
+}
+
+.content p{
+  color:#4b5563;
+  margin-bottom:12px;
+}
+
+.faq{
+  margin-top:25px;
+}
+
+.faq-item{
+  padding:15px 0;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.faq-item strong{
+  display:block;
+  margin-bottom:5px;
+}
+
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:#6b7280;
+  font-size:14px;
+}
+
+footer a{
+  color:#2563eb;
+  text-decoration:none;
+}
+
+@media(max-width:600px){
+
+  .tool-box,
+  .content{
+    padding:20px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  .upload-area{
+    padding:25px 15px;
+  }
+
+  .controls{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">EverydayTools</a>
+</header>
+
+<div class="container">
+
+  <div class="tool-box">
+
+    <h1>Image Cropper Online</h1>
+
+    <p class="subtitle">
+      Crop JPG, PNG and WebP images quickly and download your cropped image.
+    </p>
+
+    <div class="upload-area">
+
+      <h2>Upload Your Image</h2>
+
+      <p>
+        Select a JPG, PNG or WebP image to start cropping.
+      </p>
+
+      <input
+        type="file"
+        id="fileInput"
+        accept="image/jpeg,image/png,image/webp"
+      >
+
+      <button
+        class="choose-btn"
+        id="chooseBtn"
+        type="button"
+      >
+        Choose Image
+      </button>
+
+    </div>
+
+    <div
+      class="file-name"
+      id="fileName"
+    ></div>
+
+    <div
+      class="editor"
+      id="editor"
+    >
+
+      <div class="canvas-wrapper">
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <div class="instructions">
+        <strong>How to crop:</strong>
+        Touch and drag on the image to select the area you want to keep.
+      </div>
+
+      <div class="controls">
+
+        <button
+          class="action-btn"
+          id="cropBtn"
+          type="button"
+        >
+          Crop Image
+        </button>
+
+        <button
+          class="action-btn reset-btn"
+          id="resetBtn"
+          type="button"
+        >
+          Reset
+        </button>
+
+      </div>
+
+      <a
+        id="downloadBtn"
+        class="download-btn"
+      >
+        Download Cropped Image
+      </a>
+
+    </div>
+
+    <div class="info">
+      <strong>Privacy:</strong>
+      Your image is processed directly in your browser.
+      It is not uploaded to a server.
+    </div>
+
+  </div>
+
+  <div class="content">
+
+    <h2>Free Image Cropper Online</h2>
+
+    <p>
+      Use this free image cropper to crop JPG, PNG and WebP images
+      directly in your browser. Select the part of the image you want
+      to keep and download the cropped result.
+    </p>
+
+    <h2>How to Crop an Image</h2>
+
+    <p>
+      Click <strong>Choose Image</strong> and select an image from your
+      device. Touch or drag across the image to select the area you
+      want to keep. Click <strong>Crop Image</strong> and then download
+      the result.
+    </p>
+
+    <h2>Supported Image Formats</h2>
+
+    <p>
+      The tool supports JPG, JPEG, PNG and WebP images. No account or
+      software installation is required.
+    </p>
+
+    <h2>Private Browser-Based Image Cropping</h2>
+
+    <p>
+      Image cropping is performed using your browser's Canvas
+      technology. Your selected image does not need to be uploaded to
+      an external image-processing service.
+    </p>
+
+    <div class="faq">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <strong>Is this image cropper free?</strong>
+        Yes. You can crop images online for free without creating an account.
+      </div>
+
+      <div class="faq-item">
+        <strong>Which image formats are supported?</strong>
+        JPG, JPEG, PNG and WebP images are supported.
+      </div>
+
+      <div class="faq-item">
+        <strong>Can I use it on a phone?</strong>
+        Yes. The cropper is designed to work on mobile phones, tablets and computers.
+      </div>
+
+      <div class="faq-item">
+        <strong>Are my images uploaded?</strong>
+        No. The image is processed directly in your browser.
+      </div>
+
+      <div class="faq-item">
+        <strong>What happens after cropping?</strong>
+        The cropped image is generated in your browser and can be downloaded to your device.
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 EverydayTools |
+  <a href="index.html">Home</a> |
+  <a href="about.html">About</a> |
+  <a href="privacy.html">Privacy</a> |
+  <a href="contact.html">Contact</a>
+</footer>
+
+<script>
+
+const fileInput = document.getElementById("fileInput");
+const chooseBtn = document.getElementById("chooseBtn");
+const fileName = document.getElementById("fileName");
+const editor = document.getElementById("editor");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const cropBtn = document.getElementById("cropBtn");
+const resetBtn = document.getElementById("resetBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let image = new Image();
+let imageLoaded = false;
+
+let startX = 0;
+let startY = 0;
+let endX = 0;
+let endY = 0;
+
+let selecting = false;
+let hasSelection = false;
+
+let displayScale = 1;
+
+chooseBtn.addEventListener("click", function(){
+  fileInput.click();
+});
+
+fileInput.addEventListener("change", function(){
+
+  if(!fileInput.files.length){
+    return;
+  }
+
+  const file = fileInput.files[0];
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if(!allowedTypes.includes(file.type)){
+    alert("Please select a JPG, PNG or WebP image.");
+    fileInput.value = "";
+    return;
+  }
+
+  fileName.textContent = "Selected: " + file.name;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    image = new Image();
+
+    image.onload = function(){
+
+      imageLoaded = true;
+
+      const maxWidth = 800;
+      const maxHeight = 600;
+
+      displayScale = Math.min(
+        maxWidth / image.width,
+        maxHeight / image.height,
+        1
+      );
+
+      canvas.width =
+        Math.round(image.width * displayScale);
+
+      canvas.height =
+        Math.round(image.height * displayScale);
+
+      drawImage();
+
+      editor.style.display = "block";
+
+      hasSelection = false;
+
+      downloadBtn.style.display = "none";
+    };
+
+    image.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function drawImage(){
+
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  ctx.drawImage(
+    image,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  if(hasSelection){
+
+    const x = Math.min(startX,endX);
+    const y = Math.min(startY,endY);
+
+    const w = Math.abs(endX-startX);
+    const h = Math.abs(endY-startY);
+
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+
+    ctx.fillRect(
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    ctx.clearRect(
+      x,
+      y,
+      w,
+      h
+    );
+
+    ctx.drawImage(
+      image,
+      x / displayScale,
+      y / displayScale,
+      w / displayScale,
+      h / displayScale,
+      x,
+      y,
+      w,
+      h
+    );
+
+    ctx.strokeStyle = "#2563eb";
+    ctx.lineWidth = 3;
+
+    ctx.strokeRect(
+      x,
+      y,
+      w,
+      h
+    );
+  }
+}
+
+function getPointerPosition(e){
+
+  const rect = canvas.getBoundingClientRect();
+
+  let clientX;
+  let clientY;
+
+  if(e.touches && e.touches.length){
+
+    clientX = e.touches[0].clientX;
+    clientY = e.touches[0].clientY;
+
+  }else{
+
+    clientX = e.clientX;
+    clientY = e.clientY;
+  }
+
+  let x =
+    (clientX - rect.left) *
+    (canvas.width / rect.width);
+
+  let y =
+    (clientY - rect.top) *
+    (canvas.height / rect.height);
+
+  x = Math.max(
+    0,
+    Math.min(canvas.width,x)
+  );
+
+  y = Math.max(
+    0,
+    Math.min(canvas.height,y)
+  );
+
+  return {
+    x:x,
+    y:y
+  };
+}
+
+function startSelection(e){
+
+  if(!imageLoaded){
+    return;
+  }
+
+  e.preventDefault();
+
+  const pos = getPointerPosition(e);
+
+  startX = pos.x;
+  startY = pos.y;
+
+  endX = startX;
+  endY = startY;
+
+  selecting = true;
+  hasSelection = true;
+
+  drawImage();
+}
+
+function moveSelection(e){
+
+  if(!selecting){
+    return;
+  }
+
+  e.preventDefault();
+
+  const pos = getPointerPosition(e);
+
+  endX = pos.x;
+  endY = pos.y;
+
+  drawImage();
+}
+
+function endSelection(e){
+
+  if(!selecting){
+    return;
+  }
+
+  e.preventDefault();
+
+  selecting = false;
+
+  const width = Math.abs(endX-startX);
+  const height = Math.abs(endY-startY);
+
+  if(width < 5 || height < 5){
+
+    hasSelection = false;
+
+    drawImage();
+  }
+}
+
+canvas.addEventListener(
+  "mousedown",
+  startSelection
+);
+
+canvas.addEventListener(
+  "mousemove",
+  moveSelection
+);
+
+window.addEventListener(
+  "mouseup",
+  endSelection
+);
+
+canvas.addEventListener(
+  "touchstart",
+  startSelection,
+  {passive:false}
+);
+
+canvas.addEventListener(
+  "touchmove",
+  moveSelection,
+  {passive:false}
+);
+
+canvas.addEventListener(
+  "touchend",
+  endSelection,
+  {passive:false}
+);
+
+cropBtn.addEventListener("click", function(){
+
+  if(!imageLoaded){
+    alert("Please choose an image first.");
+    return;
+  }
+
+  if(!hasSelection){
+
+    alert(
+      "Please touch or drag on the image to select the area you want to crop."
+    );
+
+    return;
+  }
+
+  const x = Math.min(startX,endX);
+  const y = Math.min(startY,endY);
+
+  const width = Math.abs(endX-startX);
+  const height = Math.abs(endY-startY);
+
+  if(width < 5 || height < 5){
+
+    alert("Please select a larger crop area.");
+
+    return;
+  }
+
+  const outputCanvas =
+    document.createElement("canvas");
+
+  outputCanvas.width =
+    Math.round(width / displayScale);
+
+  outputCanvas.height =
+    Math.round(height / displayScale);
+
+  const outputCtx =
+    outputCanvas.getContext("2d");
+
+  outputCtx.drawImage(
+    image,
+    x / displayScale,
+    y / displayScale,
+    width / displayScale,
+    height / displayScale,
+    0,
+    0,
+    outputCanvas.width,
+    outputCanvas.height
+  );
+
+  outputCanvas.toBlob(
+    function(blob){
+
+      if(!blob){
+        alert("Could not create the cropped image.");
+        return;
+      }
+
+      const url =
+        URL.createObjectURL(blob);
+
+      downloadBtn.href = url;
+
+      const originalName =
+        fileInput.files[0].name
+        .replace(/\.[^/.]+$/,"");
+
+      downloadBtn.download =
+        originalName + "_cropped.png";
+
+      downloadBtn.style.display =
+        "block";
+
+      downloadBtn.textContent =
+        "Download Cropped Image";
+
+      canvas.width =
+        outputCanvas.width;
+
+      canvas.height =
+        outputCanvas.height;
+
+      displayScale = 1;
+
+      ctx.drawImage(
+        outputCanvas,
+        0,
+        0
+      );
+
+      imageLoaded = false;
+      hasSelection = false;
+
+    },
+    "image/png"
+  );
+});
+
+resetBtn.addEventListener("click", function(){
+
+  fileInput.value = "";
+
+  fileName.textContent = "";
+
+  editor.style.display = "none";
+
+  downloadBtn.style.display = "none";
+
+  imageLoaded = false;
+
+  hasSelection = false;
+
+  selecting = false;
+
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+});
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Image Cropper Online",
+  "url":"https://agupta732-cyber.github.io/everydaytools/image-cropper.html",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "description":"Free online image cropper for JPG, PNG and WebP images."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Is this image cropper free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. You can crop images online for free without creating an account."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Which image formats are supported?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"JPG, JPEG, PNG and WebP images are supported."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I use it on a phone?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The image cropper is designed to work on phones, tablets and computers."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Are my images uploaded?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"No. The image is processed directly in your browser."
+      }
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
