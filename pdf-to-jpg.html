@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PDF to JPG Converter Online – Convert PDF to JPG Free | EverydayTools</title>
+
+<meta name="description" content="Convert PDF pages to JPG images online for free. Convert PDF to high-quality JPG files directly in your browser without uploading your documents to a server.">
+
+<meta name="keywords" content="PDF to JPG, PDF to JPG converter, convert PDF to JPG, PDF pages to JPG, PDF image converter, free PDF to JPG">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/pdf-to-jpg.html">
+
+<meta name="theme-color" content="#1456c0">
+
+<meta property="og:title" content="PDF to JPG Converter Online – Convert PDF to JPG Free">
+
+<meta property="og:description" content="Convert PDF pages to JPG images for free directly in your browser.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/pdf-to-jpg.html">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"PDF to JPG Converter",
+  "url":"https://agupta732-cyber.github.io/everydaytools/pdf-to-jpg.html",
+  "description":"Free online tool for converting PDF pages into JPG images directly in the browser.",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Is PDF to JPG conversion free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. You can convert PDF pages to JPG images for free."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Does this tool upload my PDF?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"No. The PDF is processed directly in your browser and is not uploaded to an EverydayTools server."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I convert a multi-page PDF?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. Each page of the selected PDF can be converted into a separate JPG image."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I use the PDF to JPG converter on mobile?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The tool works on modern mobile and desktop browsers."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7fb;
+  color:#222;
+  line-height:1.7;
+}
+
+header{
+  background:#1456c0;
+  color:white;
+  text-align:center;
+  padding:22px 15px;
+}
+
+header a{
+  color:white;
+  text-decoration:none;
+}
+
+header h1{
+  margin:0;
+  font-size:28px;
+}
+
+header p{
+  margin:5px 0 0;
+}
+
+main{
+  max-width:900px;
+  margin:25px auto;
+  padding:16px;
+}
+
+.tool,
+.content{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.tool{
+  text-align:center;
+}
+
+.tool h2{
+  margin-top:0;
+}
+
+.upload-box{
+  border:2px dashed #b9c7dd;
+  border-radius:12px;
+  padding:28px 15px;
+  margin:20px 0;
+  background:#f8faff;
+}
+
+input[type="file"]{
+  width:100%;
+  max-width:420px;
+  padding:12px;
+  font-size:15px;
+  background:white;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+}
+
+.option-box{
+  max-width:420px;
+  margin:20px auto;
+  text-align:left;
+}
+
+.option-box label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+select{
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  font-size:16px;
+  background:white;
+}
+
+button{
+  background:#1456c0;
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:13px 25px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#0e4195;
+}
+
+button:disabled{
+  background:#9aa9bd;
+  cursor:not-allowed;
+}
+
+.status{
+  margin-top:18px;
+  font-weight:bold;
+}
+
+.error{
+  color:#b3261e;
+}
+
+.success{
+  color:#16743b;
+}
+
+.result{
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  background:#edf4ff;
+  border-radius:10px;
+}
+
+.page-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+
+.page-card{
+  background:white;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #dce3ef;
+}
+
+.page-card canvas{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #ddd;
+  margin-bottom:10px;
+}
+
+.download-btn{
+  display:inline-block;
+  background:#16803d;
+  color:white;
+  text-decoration:none;
+  padding:10px 18px;
+  border-radius:7px;
+  font-size:15px;
+}
+
+.download-btn:hover{
+  background:#116631;
+}
+
+.note{
+  font-size:14px;
+  color:#555;
+  margin-top:15px;
+}
+
+.content h2{
+  color:#1456c0;
+  margin-top:30px;
+}
+
+.content h2:first-child{
+  margin-top:0;
+}
+
+.content h3{
+  margin-top:22px;
+}
+
+.example{
+  background:#f1f5ff;
+  border-left:4px solid #1456c0;
+  padding:12px 16px;
+  margin:15px 0;
+  border-radius:5px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 12px;
+  background:#e8edf5;
+  margin-top:30px;
+}
+
+footer a{
+  color:#1456c0;
+  text-decoration:none;
+}
+
+@media(max-width:600px){
+
+  main{
+    padding:12px;
+  }
+
+  .tool,
+  .content{
+    padding:18px;
+  }
+
+  .page-list{
+    grid-template-columns:1fr;
+  }
+
+  header h1{
+    font-size:25px;
+  }
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+<a href="index.html">EverydayTools</a>
+</h1>
+
+<p>Free online tools for everyday tasks</p>
+
+</header>
+
+<main>
+
+<section class="tool">
+
+<h2>Free PDF to JPG Converter</h2>
+
+<p>
+Convert PDF pages into JPG images quickly and easily.
+</p>
+
+<div class="upload-box">
+
+<label for="pdfFile">
+<strong>Select a PDF file</strong>
+</label>
+
+<br><br>
+
+<input
+  type="file"
+  id="pdfFile"
+  accept="application/pdf,.pdf"
+>
+
+</div>
+
+<div class="option-box">
+
+<label for="quality">
+Image Quality
+</label>
+
+<select id="quality">
+
+<option value="1.5">
+Standard
+</option>
+
+<option value="2" selected>
+High Quality
+</option>
+
+<option value="2.5">
+Very High Quality
+</option>
+
+</select>
+
+</div>
+
+<button id="convertBtn" onclick="convertPDF()">
+Convert PDF to JPG
+</button>
+
+<p id="status" class="status" aria-live="polite"></p>
+
+<div id="result" class="result">
+
+<h3>Conversion Complete</h3>
+
+<p>
+Your PDF pages have been converted into JPG images.
+</p>
+
+<div id="pageList" class="page-list"></div>
+
+<p class="note">
+Your PDF was processed directly in your browser.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="content">
+
+<h2>What Is a PDF to JPG Converter?</h2>
+
+<p>
+A PDF to JPG converter changes pages from a PDF document into JPG image files.
+This can be useful when you need to share, view or use a PDF page as an image.
+</p>
+
+<p>
+EverydayTools PDF to JPG Converter processes your document directly in your
+browser, making it convenient for converting PDF pages without uploading your
+document to a remote server.
+</p>
+
+
+<h2>How to Convert PDF to JPG</h2>
+
+<ol>
+
+<li>Select your PDF file.</li>
+
+<li>Choose the image quality you want.</li>
+
+<li>Click the <strong>Convert PDF to JPG</strong> button.</li>
+
+<li>Wait while the PDF pages are converted.</li>
+
+<li>Download the JPG images you need.</li>
+
+</ol>
+
+
+<h2>Can I Convert a Multi-Page PDF?</h2>
+
+<p>
+Yes. Each page of a multi-page PDF is converted into a separate JPG image.
+This makes it easy to download and use individual pages as images.
+</p>
+
+
+<h2>Why Convert PDF to JPG?</h2>
+
+<ul>
+
+<li>Share individual PDF pages as images.</li>
+
+<li>Use PDF pages in presentations.</li>
+
+<li>Post document pages as image files.</li>
+
+<li>Create image versions of documents.</li>
+
+<li>Preview PDF pages as JPG images.</li>
+
+</ul>
+
+
+<h2>PDF to JPG Quality Options</h2>
+
+<p>
+You can choose from Standard, High Quality and Very High Quality.
+Higher quality uses more device memory and may produce larger image files.
+</p>
+
+<p>
+For normal documents, the High Quality setting provides a good balance between
+image clarity and processing speed.
+</p>
+
+
+<h2>Is This PDF to JPG Converter Private?</h2>
+
+<p>
+Yes. The conversion takes place directly inside your browser. Your PDF is not
+uploaded to an EverydayTools server.
+</p>
+
+<p>
+Because the conversion happens on your device, very large PDF files may require
+more memory and processing time.
+</p>
+
+
+<h2>Who Can Use a PDF to JPG Converter?</h2>
+
+<ul>
+
+<li>Students converting assignment pages into images.</li>
+
+<li>Businesses sharing individual document pages.</li>
+
+<li>Designers working with PDF documents.</li>
+
+<li>Teachers preparing document images.</li>
+
+<li>Anyone who needs to turn PDF pages into JPG files.</li>
+
+</ul>
+
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this PDF to JPG converter free?</h3>
+
+<p>
+Yes. You can convert PDF pages to JPG images for free.
+</p>
+
+
+<h3>Does the converter upload my PDF?</h3>
+
+<p>
+No. Your PDF is processed directly in your browser.
+</p>
+
+
+<h3>Can I convert a multi-page PDF?</h3>
+
+<p>
+Yes. Each PDF page can be converted into its own JPG image.
+</p>
+
+
+<h3>Can I use this tool on my phone?</h3>
+
+<p>
+Yes. The converter works on modern smartphones, tablets and desktop browsers.
+</p>
+
+
+<h3>Do I need to install software?</h3>
+
+<p>
+No. The converter works directly in your web browser.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+
+<p>Simple tools to make everyday tasks easier.</p>
+
+<p>
+
+<a href="about.html">About Us</a> |
+
+<a href="privacy.html">Privacy Policy</a> |
+
+<a href="contact.html">Contact Us</a> |
+
+<a href="index.html">Home</a>
+
+</p>
+
+</footer>
+
+
+<script>
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+
+async function convertPDF(){
+
+  const fileInput=document.getElementById("pdfFile");
+  const qualityInput=document.getElementById("quality");
+  const status=document.getElementById("status");
+  const result=document.getElementById("result");
+  const pageList=document.getElementById("pageList");
+  const button=document.getElementById("convertBtn");
+
+  result.style.display="none";
+  pageList.innerHTML="";
+  status.className="status";
+  status.textContent="";
+
+  if(!fileInput.files.length){
+
+    status.className="status error";
+    status.textContent="Please select a PDF file first.";
+
+    return;
+  }
+
+  const file=fileInput.files[0];
+
+  if(
+    file.type!=="application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")
+  ){
+
+    status.className="status error";
+    status.textContent="Please select a valid PDF file.";
+
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Converting...";
+
+  try{
+
+    status.textContent="Reading PDF...";
+
+    const arrayBuffer=await file.arrayBuffer();
+
+    const pdf=await pdfjsLib.getDocument({
+      data:arrayBuffer
+    }).promise;
+
+    const scale=parseFloat(qualityInput.value);
+
+    for(
+      let pageNumber=1;
+      pageNumber<=pdf.numPages;
+      pageNumber++
+    ){
+
+      status.textContent=
+        "Converting page "+
+        pageNumber+
+        " of "+
+        pdf.numPages+
+        "...";
+
+      const page=await pdf.getPage(pageNumber);
+
+      const viewport=page.getViewport({
+        scale:scale
+      });
+
+      const canvas=document.createElement("canvas");
+
+      const context=canvas.getContext("2d",{
+        alpha:false
+      });
+
+      canvas.width=Math.ceil(viewport.width);
+      canvas.height=Math.ceil(viewport.height);
+
+      await page.render({
+        canvasContext:context,
+        viewport:viewport
+      }).promise;
+
+      const imageURL=canvas.toDataURL(
+        "image/jpeg",
+        0.92
+      );
+
+      const card=document.createElement("div");
+
+      card.className="page-card";
+
+      const preview=document.createElement("img");
+
+      preview.src=imageURL;
+
+      preview.alt=
+        "PDF page "+pageNumber+" converted to JPG";
+
+      preview.style.width="100%";
+
+      const download=document.createElement("a");
+
+      download.className="download-btn";
+
+      download.href=imageURL;
+
+      download.download=
+        getFileName(file.name,pageNumber);
+
+      download.textContent=
+        "Download Page "+pageNumber;
+
+      card.appendChild(preview);
+
+      card.appendChild(download);
+
+      pageList.appendChild(card);
+
+    }
+
+    result.style.display="block";
+
+    status.className="status success";
+
+    status.textContent=
+      "PDF converted successfully. "+
+      pdf.numPages+
+      " page"+
+      (pdf.numPages===1 ? "" : "s")+
+      " converted to JPG.";
+
+  }catch(error){
+
+    console.error(error);
+
+    status.className="status error";
+
+    status.textContent=
+      "Unable to convert this PDF. Please try another PDF file.";
+
+  }
+
+  button.disabled=false;
+
+  button.textContent="Convert PDF to JPG";
+
+}
+
+
+function getFileName(originalName,pageNumber){
+
+  const dot=originalName.lastIndexOf(".");
+
+  let baseName=
+    dot>0
+    ? originalName.substring(0,dot)
+    : originalName;
+
+  return baseName+"_page_"+pageNumber+".jpg";
+
+}
+
+</script>
+
+</body>
+</html>
