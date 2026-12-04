@@ -1,0 +1,934 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Typing Speed Test Online – Free WPM Test | EverydayTools</title><meta name="description" content="Test your typing speed online for free. Measure WPM, accuracy, errors and typing time with this simple typing speed test for beginners and advanced typists."><meta name="keywords" content="typing speed test, typing test, WPM test, words per minute test, typing speed calculator, free typing test, online typing test"><meta name="robots" content="index, follow"><link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/typing-speed-test.html"><meta name="theme-color" content="#1456c0"><meta property="og:title" content="Typing Speed Test Online – Free WPM Test"><meta property="og:description" content="Test your typing speed, WPM and accuracy online for free."><meta property="og:type" content="website"><meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/typing-speed-test.html"><script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Typing Speed Test",
+  "url":"https://agupta732-cyber.github.io/everydaytools/typing-speed-test.html",
+  "description":"Free online typing speed test that measures WPM, accuracy, errors and typing time.",
+  "applicationCategory":"EducationalApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  }
+}
+</script><script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+
+    {
+      "@type":"Question",
+      "name":"What is a typing speed test?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"A typing speed test measures how quickly and accurately you can type a given passage, usually using words per minute (WPM)."
+      }
+    },
+
+    {
+      "@type":"Question",
+      "name":"What does WPM mean?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"WPM means words per minute. It is a common measurement used to describe typing speed."
+      }
+    },
+
+    {
+      "@type":"Question",
+      "name":"Is this typing test free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The EverydayTools typing speed test is free to use."
+      }
+    },
+
+    {
+      "@type":"Question",
+      "name":"Can I take the typing test on mobile?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The test works on modern mobile and desktop browsers, although a physical keyboard is usually easier for typing tests."
+      }
+    }
+
+  ]
+}
+</script><style>
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7fb;
+  color:#222;
+  line-height:1.7;
+}
+
+header{
+  background:#1456c0;
+  color:white;
+  text-align:center;
+  padding:22px 15px;
+}
+
+header a{
+  color:white;
+  text-decoration:none;
+}
+
+header h1{
+  margin:0;
+  font-size:28px;
+}
+
+header p{
+  margin:5px 0 0;
+}
+
+main{
+  max-width:950px;
+  margin:25px auto;
+  padding:16px;
+}
+
+.tool,
+.content{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.tool{
+  text-align:center;
+}
+
+.tool h2{
+  margin-top:0;
+}
+
+.settings{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:20px auto;
+  flex-wrap:wrap;
+}
+
+.settings label{
+  font-weight:bold;
+}
+
+.settings select{
+  padding:10px 14px;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  font-size:15px;
+  background:white;
+}
+
+.timer{
+  font-size:22px;
+  font-weight:bold;
+  color:#1456c0;
+  margin:18px 0;
+}
+
+.text-box{
+  text-align:left;
+  background:#f8faff;
+  border:1px solid #dce3ef;
+  border-radius:10px;
+  padding:20px;
+  margin:20px 0;
+  font-size:20px;
+  line-height:1.8;
+  user-select:none;
+}
+
+.char{
+  white-space:pre-wrap;
+}
+
+.correct{
+  color:#16743b;
+}
+
+.incorrect{
+  color:#b3261e;
+  text-decoration:underline;
+}
+
+.current{
+  background:#dce9ff;
+  border-radius:3px;
+}
+
+textarea{
+  width:100%;
+  min-height:150px;
+  resize:vertical;
+  padding:15px;
+  border:2px solid #ccd3df;
+  border-radius:9px;
+  font-family:Arial,sans-serif;
+  font-size:18px;
+  line-height:1.6;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#1456c0;
+}
+
+button{
+  background:#1456c0;
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:13px 25px;
+  font-size:16px;
+  cursor:pointer;
+  margin:6px;
+}
+
+button:hover{
+  background:#0e4195;
+}
+
+button:disabled{
+  background:#9aa9bd;
+  cursor:not-allowed;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:22px;
+}
+
+.stat{
+  background:#edf4ff;
+  padding:15px 10px;
+  border-radius:9px;
+}
+
+.stat strong{
+  display:block;
+  color:#1456c0;
+  font-size:25px;
+}
+
+.stat span{
+  font-size:13px;
+  color:#555;
+}
+
+.result{
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  background:#f1f5ff;
+  border-radius:10px;
+}
+
+.result h3{
+  color:#1456c0;
+  margin-top:0;
+}
+
+.note{
+  font-size:14px;
+  color:#555;
+  margin-top:18px;
+}
+
+.content h2{
+  color:#1456c0;
+  margin-top:30px;
+}
+
+.content h2:first-child{
+  margin-top:0;
+}
+
+.content h3{
+  margin-top:22px;
+}
+
+.example{
+  background:#f1f5ff;
+  border-left:4px solid #1456c0;
+  padding:12px 16px;
+  margin:15px 0;
+  border-radius:5px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 12px;
+  background:#e8edf5;
+  margin-top:30px;
+}
+
+footer a{
+  color:#1456c0;
+  text-decoration:none;
+}
+
+@media(max-width:700px){
+
+  main{
+    padding:12px;
+  }
+
+  .tool,
+  .content{
+    padding:18px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .text-box{
+    font-size:17px;
+  }
+
+}
+
+</style></head><body><header><h1>
+<a href="index.html">EverydayTools</a>
+</h1><p>Free online tools for everyday tasks</p></header><main><section class="tool"><h2>Free Typing Speed Test</h2><p>
+Test your typing speed, WPM and accuracy.
+</p><div class="settings"><label for="duration">
+Test Duration
+</label><select id="duration"><option value="30">
+30 seconds
+</option><option value="60" selected>
+60 seconds
+</option><option value="120">
+2 minutes
+</option></select></div><div
+  id="timer"
+  class="timer"
+>
+Time: 60 seconds
+</div><div
+  id="textBox"
+  class="text-box"
+  aria-label="Typing test text"
+></div><textarea
+  id="typingInput"
+  placeholder="Start typing the text above..."
+  spellcheck="false"
+  autocomplete="off"
+  autocorrect="off"
+  autocapitalize="off"
+></textarea><div><button
+id="startBtn"
+onclick="startTest()"
+
+«»
+
+Start Test
+
+</button><button
+onclick="resetTest()"
+
+«»
+
+Reset
+
+</button></div><div class="stats"><div class="stat"><strong id="liveWpm">
+0
+</strong><span>
+WPM
+</span></div><div class="stat"><strong id="liveAccuracy">
+100%
+</strong><span>
+Accuracy
+</span></div><div class="stat"><strong id="liveErrors">
+0
+</strong><span>
+Errors
+</span></div><div class="stat"><strong id="liveTime">
+0s
+</strong><span>
+Time
+</span></div></div><div
+  id="result"
+  class="result"
+><h3>
+Test Complete
+</h3><p id="resultText"></p></div><p class="note">Your typing is measured directly in your browser.
+No typing data is uploaded to a server.
+
+</p></section><section class="content"><h2>What Is a Typing Speed Test?</h2><p>
+A typing speed test measures how quickly and accurately you can type a given
+passage. Typing speed is commonly measured in words per minute, or WPM.
+</p><p>
+The EverydayTools typing speed test also measures accuracy, errors and the
+amount of time used during the test.
+</p><h2>How to Take the Typing Speed Test</h2><ol><li>Select a test duration.</li><li>Click <strong>Start Test</strong>.</li><li>Type the displayed passage as accurately as possible.</li><li>Continue typing until the timer finishes or the passage is completed.</li><li>View your WPM, accuracy and errors.</li></ol><h2>What Does WPM Mean?</h2><p>
+WPM stands for words per minute. It is one of the most common measurements
+used to describe typing speed.
+</p><div class="example"><strong>Example:</strong>
+
+A typing speed of 50 WPM means that the typist can type approximately
+50 standardized words in one minute.
+
+</div><h2>What Is a Good Typing Speed?</h2><p>
+Typing speed varies depending on experience, keyboard familiarity and the
+type of text being typed. Many everyday computer users type at a moderate
+speed, while experienced touch typists can achieve considerably higher speeds.
+</p><p>
+Accuracy is also important. A fast typing speed with many mistakes may be
+less useful than a slightly slower speed with high accuracy.
+</p><h2>How to Improve Typing Speed</h2><ul><li>Practice regularly.</li><li>Learn proper finger positioning.</li><li>Try to avoid looking at the keyboard.</li><li>Focus on accuracy before increasing speed.</li><li>Practice common words and sentences.</li><li>Use a comfortable keyboard and typing position.</li><li>Take short practice tests regularly.</li></ul><h2>Why Is Typing Accuracy Important?</h2><p>
+Typing accuracy measures how much of the typed text matches the target text.
+Good accuracy can reduce the time spent correcting mistakes and can make
+typing more efficient.
+</p><h2>Who Can Use a Typing Speed Test?</h2><ul><li>Students practicing keyboard skills.</li><li>Job seekers preparing for typing assessments.</li><li>Office workers measuring typing speed.</li><li>Programmers practicing keyboard efficiency.</li><li>Anyone who wants to improve typing skills.</li></ul><h2>Is This Typing Test Free?</h2><p>
+Yes. The EverydayTools typing speed test is free to use and works directly
+in your browser.
+</p><h2>Frequently Asked Questions</h2><h3>What is a typing speed test?</h3><p>
+It measures how quickly and accurately you can type a given passage.
+</p><h3>What does WPM mean?</h3><p>
+WPM means words per minute and is a common measurement of typing speed.
+</p><h3>Is this typing test free?</h3><p>
+Yes. The EverydayTools typing test is free.
+</p><h3>Can I take the test on my phone?</h3><p>
+Yes. It works on modern mobile browsers, although a physical keyboard is
+usually more comfortable for typing tests.
+</p><h3>Is my typing data stored?</h3><p>
+No. The test runs directly in your browser and does not need to upload your
+typing data to a server.
+</p></section></main><footer><p>
+© 2026 EverydayTools. Free tools for everyone.
+</p><p>
+Simple tools to make everyday tasks easier.
+</p><p><a href="about.html">About Us</a> |
+
+<a href="privacy.html">Privacy Policy</a> |
+
+<a href="contact.html">Contact Us</a> |
+
+<a href="index.html">Home</a>
+
+</p></footer><script>
+
+const passages=[
+
+"Practice makes progress. The more consistently you type, the more comfortable you become with the keyboard. Focus on accuracy first and speed will improve naturally.",
+
+"Online tools can make everyday tasks easier. Simple calculators, converters and productivity tools can save time and help you complete common tasks quickly.",
+
+"Good typing skills are useful for students, professionals and anyone who spends time working on a computer. Regular practice can improve both speed and accuracy.",
+
+"Learning to type without constantly looking at the keyboard can make computer work more efficient. Keep your hands relaxed and concentrate on accurate keystrokes."
+
+];
+
+
+let currentText="";
+
+let testRunning=false;
+
+let startTime=0;
+
+let timerInterval=null;
+
+let totalSeconds=60;
+
+let testEndTime=0;
+
+
+const durationSelect=
+document.getElementById("duration");
+
+const timer=
+document.getElementById("timer");
+
+const textBox=
+document.getElementById("textBox");
+
+const typingInput=
+document.getElementById("typingInput");
+
+const startBtn=
+document.getElementById("startBtn");
+
+const liveWpm=
+document.getElementById("liveWpm");
+
+const liveAccuracy=
+document.getElementById("liveAccuracy");
+
+const liveErrors=
+document.getElementById("liveErrors");
+
+const liveTime=
+document.getElementById("liveTime");
+
+const result=
+document.getElementById("result");
+
+const resultText=
+document.getElementById("resultText");
+
+
+function chooseText(){
+
+  currentText=
+    passages[
+      Math.floor(
+        Math.random()*passages.length
+      )
+    ];
+
+}
+
+
+function renderText(){
+
+  textBox.innerHTML="";
+
+  for(
+    let i=0;
+    i<currentText.length;
+    i++
+  ){
+
+    const span=
+      document.createElement("span");
+
+    span.className="char";
+
+    span.textContent=
+      currentText[i];
+
+    textBox.appendChild(span);
+
+  }
+
+}
+
+
+function startTest(){
+
+  if(testRunning){
+
+    return;
+
+  }
+
+
+  totalSeconds=
+    parseInt(
+      durationSelect.value
+    );
+
+
+  chooseText();
+
+  renderText();
+
+
+  typingInput.value="";
+
+  typingInput.disabled=false;
+
+  typingInput.focus();
+
+
+  result.style.display="none";
+
+
+  liveWpm.textContent="0";
+
+  liveAccuracy.textContent="100%";
+
+  liveErrors.textContent="0";
+
+  liveTime.textContent="0s";
+
+
+  testRunning=true;
+
+  startTime=Date.now();
+
+  testEndTime=
+    startTime+
+    totalSeconds*1000;
+
+
+  startBtn.disabled=true;
+
+  durationSelect.disabled=true;
+
+
+  timer.textContent=
+    "Time: "+
+    totalSeconds+
+    " seconds";
+
+
+  clearInterval(timerInterval);
+
+
+  timerInterval=
+    setInterval(
+      updateTimer,
+      100
+    );
+
+}
+
+
+function updateTimer(){
+
+  if(!testRunning){
+
+    return;
+
+  }
+
+
+  const now=
+    Date.now();
+
+
+  const elapsed=
+    (now-startTime)/1000;
+
+
+  const remaining=
+    Math.max(
+      0,
+      Math.ceil(
+        (testEndTime-now)/1000
+      )
+    );
+
+
+  timer.textContent=
+    "Time: "+
+    remaining+
+    " seconds";
+
+
+  liveTime.textContent=
+    Math.floor(elapsed)+
+    "s";
+
+
+  updateStats();
+
+
+  if(
+    now>=testEndTime
+  ){
+
+    finishTest();
+
+  }
+
+}
+
+
+typingInput.addEventListener(
+  "input",
+  function(){
+
+    if(!testRunning){
+
+      return;
+
+    }
+
+
+    updateStats();
+
+
+    if(
+      typingInput.value.length>=
+      currentText.length
+    ){
+
+      finishTest();
+
+    }
+
+  }
+);
+
+
+function updateStats(){
+
+  const typed=
+    typingInput.value;
+
+
+  let correct=0;
+
+  let errors=0;
+
+
+  for(
+    let i=0;
+    i<typed.length;
+    i++
+  ){
+
+    if(
+      typed[i]===
+      currentText[i]
+    ){
+
+      correct++;
+
+    }else{
+
+      errors++;
+
+    }
+
+  }
+
+
+  const elapsedSeconds=
+    Math.max(
+      1,
+      (Date.now()-startTime)/1000
+    );
+
+
+  const minutes=
+    elapsedSeconds/60;
+
+
+  const words=
+    typed.length/5;
+
+
+  const wpm=
+    words/minutes;
+
+
+  const accuracy=
+    typed.length===0
+    ? 100
+    : (correct/typed.length)*100;
+
+
+  liveWpm.textContent=
+    Math.max(
+      0,
+      Math.round(wpm)
+    );
+
+
+  liveAccuracy.textContent=
+    Math.round(accuracy)+
+    "%";
+
+
+  liveErrors.textContent=
+    errors;
+
+}
+
+
+function finishTest(){
+
+  if(!testRunning){
+
+    return;
+
+  }
+
+
+  testRunning=false;
+
+  clearInterval(timerInterval);
+
+
+  const typed=
+    typingInput.value;
+
+
+  updateStats();
+
+
+  const elapsedSeconds=
+    Math.min(
+      totalSeconds,
+      Math.max(
+        1,
+        (Date.now()-startTime)/1000
+      )
+    );
+
+
+  const minutes=
+    elapsedSeconds/60;
+
+
+  const words=
+    typed.length/5;
+
+
+  const wpm=
+    words/minutes;
+
+
+  let correct=0;
+
+  let errors=0;
+
+
+  for(
+    let i=0;
+    i<typed.length;
+    i++
+  ){
+
+    if(
+      typed[i]===
+      currentText[i]
+    ){
+
+      correct++;
+
+    }else{
+
+      errors++;
+
+    }
+
+  }
+
+
+  const accuracy=
+    typed.length===0
+    ? 0
+    : (correct/typed.length)*100;
+
+
+  const roundedWpm=
+    Math.round(wpm);
+
+
+  const roundedAccuracy=
+    Math.round(accuracy);
+
+
+  resultText.textContent=
+    "Your typing speed was "+
+    roundedWpm+
+    " WPM with "+
+    roundedAccuracy+
+    "% accuracy and "+
+    errors+
+    " errors.";
+
+
+  result.style.display=
+    "block";
+
+
+  typingInput.disabled=true;
+
+  startBtn.disabled=false;
+
+  durationSelect.disabled=false;
+
+
+  startBtn.textContent=
+    "Start Test";
+
+
+  timer.textContent=
+    "Test Complete";
+
+
+  result.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+
+}
+
+
+function resetTest(){
+
+  clearInterval(timerInterval);
+
+  testRunning=false;
+
+  totalSeconds=
+    parseInt(
+      durationSelect.value
+    );
+
+
+  typingInput.value="";
+
+  typingInput.disabled=false;
+
+  startBtn.disabled=false;
+
+  durationSelect.disabled=false;
+
+  startBtn.textContent=
+    "Start Test";
+
+
+  chooseText();
+
+  renderText();
+
+
+  timer.textContent=
+    "Time: "+
+    totalSeconds+
+    " seconds";
+
+
+  liveWpm.textContent="0";
+
+  liveAccuracy.textContent="100%";
+
+  liveErrors.textContent="0";
+
+  liveTime.textContent="0s";
+
+
+  result.style.display="none";
+
+}
+
+
+/* Initial text */
+
+chooseText();
+
+renderText();
+
+</script></body>
+</html>
