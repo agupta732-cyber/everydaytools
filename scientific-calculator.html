@@ -1,0 +1,1022 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Scientific Calculator Online – Free Advanced Calculator | EverydayTools</title><meta name="description" content="Use this free scientific calculator online for trigonometry, logarithms, powers, square roots, factorials and advanced mathematical calculations. Works on mobile and desktop."><meta name="keywords" content="scientific calculator, scientific calculator online, advanced calculator, free scientific calculator, online math calculator, trigonometric calculator, logarithm calculator"><meta name="robots" content="index, follow"><link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/scientific-calculator.html"><meta name="theme-color" content="#1456c0"><meta property="og:title" content="Scientific Calculator Online – Free Advanced Calculator"><meta property="og:description" content="Perform advanced mathematical calculations online with this free scientific calculator."><meta property="og:type" content="website"><meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/scientific-calculator.html"><script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Scientific Calculator",
+  "url":"https://agupta732-cyber.github.io/everydaytools/scientific-calculator.html",
+  "description":"Free online scientific calculator for advanced mathematical calculations.",
+  "applicationCategory":"CalculatorApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  }
+}
+</script><script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+
+    {
+      "@type":"Question",
+      "name":"What can a scientific calculator do?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"A scientific calculator can perform arithmetic, powers, square roots, trigonometric functions, logarithms, factorials and other advanced calculations."
+      }
+    },
+
+    {
+      "@type":"Question",
+      "name":"Is this scientific calculator free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The EverydayTools scientific calculator is free to use."
+      }
+    },
+
+    {
+      "@type":"Question",
+      "name":"Does the calculator work on mobile?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The calculator is designed to work on modern smartphones, tablets and desktop browsers."
+      }
+    },
+
+    {
+      "@type":"Question",
+      "name":"Does the calculator support degrees and radians?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. Trigonometric calculations can be performed in degrees or radians."
+      }
+    }
+
+  ]
+}
+</script><style>
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7fb;
+  color:#222;
+  line-height:1.7;
+}
+
+header{
+  background:#1456c0;
+  color:white;
+  text-align:center;
+  padding:22px 15px;
+}
+
+header a{
+  color:white;
+  text-decoration:none;
+}
+
+header h1{
+  margin:0;
+  font-size:28px;
+}
+
+header p{
+  margin:5px 0 0;
+}
+
+main{
+  max-width:950px;
+  margin:25px auto;
+  padding:16px;
+}
+
+.tool,
+.content{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.tool{
+  text-align:center;
+}
+
+.tool h2{
+  margin-top:0;
+}
+
+.calculator{
+  max-width:650px;
+  margin:20px auto;
+}
+
+.display{
+  width:100%;
+  min-height:65px;
+  padding:15px;
+  border:2px solid #ccd3df;
+  border-radius:8px;
+  background:#f8faff;
+  text-align:right;
+  font-size:28px;
+  font-weight:bold;
+  overflow-x:auto;
+  white-space:nowrap;
+  margin-bottom:15px;
+}
+
+.mode-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.mode-row select{
+  padding:9px 12px;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  background:white;
+  font-size:15px;
+}
+
+.keys{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+}
+
+.keys button{
+  min-height:52px;
+  border:0;
+  border-radius:7px;
+  background:#e9eef6;
+  color:#222;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.keys button:hover{
+  background:#d9e1ed;
+}
+
+.keys button.operator{
+  background:#dce9ff;
+  color:#1456c0;
+  font-weight:bold;
+}
+
+.keys button.equal{
+  background:#1456c0;
+  color:white;
+  font-weight:bold;
+}
+
+.keys button.equal:hover{
+  background:#0e4195;
+}
+
+.keys button.clear{
+  background:#ffe5e5;
+  color:#a00000;
+}
+
+.history{
+  margin-top:20px;
+  text-align:left;
+}
+
+.history h3{
+  margin-bottom:8px;
+}
+
+.history-list{
+  max-height:180px;
+  overflow-y:auto;
+  background:#f8faff;
+  border-radius:8px;
+  padding:10px;
+}
+
+.history-item{
+  padding:7px 5px;
+  border-bottom:1px solid #dde3ed;
+  font-size:14px;
+}
+
+.history-item:last-child{
+  border-bottom:0;
+}
+
+.note{
+  font-size:14px;
+  color:#555;
+  margin-top:18px;
+}
+
+.content h2{
+  color:#1456c0;
+  margin-top:30px;
+}
+
+.content h2:first-child{
+  margin-top:0;
+}
+
+.content h3{
+  margin-top:22px;
+}
+
+.example{
+  background:#f1f5ff;
+  border-left:4px solid #1456c0;
+  padding:12px 16px;
+  margin:15px 0;
+  border-radius:5px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 12px;
+  background:#e8edf5;
+  margin-top:30px;
+}
+
+footer a{
+  color:#1456c0;
+  text-decoration:none;
+}
+
+@media(max-width:600px){
+
+  main{
+    padding:12px;
+  }
+
+  .tool,
+  .content{
+    padding:18px;
+  }
+
+  .keys{
+    grid-template-columns:repeat(4,1fr);
+  }
+
+  .keys button{
+    min-height:48px;
+    font-size:14px;
+  }
+
+  .display{
+    font-size:23px;
+  }
+
+}
+
+</style></head><body><header><h1>
+<a href="index.html">EverydayTools</a>
+</h1><p>Free online tools for everyday tasks</p></header><main><section class="tool"><h2>Free Scientific Calculator</h2><p>
+Perform advanced mathematical calculations online.
+</p><div class="calculator"><div
+  id="display"
+  class="display"
+  aria-live="polite"
+>
+0
+</div><div class="mode-row"><strong>Angle Mode</strong>
+
+<select id="angleMode"><option value="DEG" selected>
+Degrees
+</option><option value="RAD">
+Radians
+</option></select></div><div class="keys"><button class="clear" onclick="clearCalc()">
+AC
+</button><button onclick="backspace()">
+⌫
+</button><button onclick="appendValue('(')">
+(
+</button><button onclick="appendValue(')')">
+)
+</button><button class="operator" onclick="appendValue('/')">
+÷
+</button><button onclick="appendValue('7')">
+7
+</button><button onclick="appendValue('8')">
+8
+</button><button onclick="appendValue('9')">
+9
+</button><button class="operator" onclick="appendValue('*')">
+×
+</button><button onclick="appendFunction('sqrt')">
+√
+</button><button onclick="appendValue('4')">
+4
+</button><button onclick="appendValue('5')">
+5
+</button><button onclick="appendValue('6')">
+6
+</button><button class="operator" onclick="appendValue('-')">
+−
+</button><button onclick="appendValue('^')">
+xʸ
+</button><button onclick="appendValue('1')">
+1
+</button><button onclick="appendValue('2')">
+2
+</button><button onclick="appendValue('3')">
+3
+</button><button class="operator" onclick="appendValue('+')">
++
+</button><button onclick="appendFunction('square')">
+x²
+</button><button onclick="appendValue('0')">
+0
+</button><button onclick="appendValue('.')">
+.
+</button><button onclick="appendConstant('pi')">
+π
+</button><button onclick="appendConstant('e')">
+e
+</button><button class="equal" onclick="calculate()">
+=
+</button><button onclick="appendFunction('sin')">
+sin
+</button><button onclick="appendFunction('cos')">
+cos
+</button><button onclick="appendFunction('tan')">
+tan
+</button><button onclick="appendFunction('log')">
+log
+</button><button onclick="appendFunction('ln')">
+ln
+</button><button onclick="appendFunction('asin')">
+sin⁻¹
+</button><button onclick="appendFunction('acos')">
+cos⁻¹
+</button><button onclick="appendFunction('atan')">
+tan⁻¹
+</button><button onclick="appendFunction('abs')">
+|x|
+</button><button onclick="appendFunction('factorial')">
+x!
+</button></div><div class="history"><h3>Calculation History</h3><div
+  id="historyList"
+  class="history-list"
+><p>
+No calculations yet.
+</p></div></div><p class="note">Calculations are performed directly in your browser.
+
+</p></div></section><section class="content"><h2>What Is a Scientific Calculator?</h2><p>
+A scientific calculator is an advanced calculator designed to perform
+mathematical operations beyond basic addition, subtraction, multiplication
+and division.
+</p><p>
+It can be used for trigonometry, logarithms, powers, square roots,
+factorials and many other mathematical calculations.
+</p><h2>How to Use This Scientific Calculator</h2><ol><li>Enter numbers using the calculator buttons.</li><li>Choose Degrees or Radians for trigonometric calculations.</li><li>Use scientific functions such as sin, cos, tan, log or ln.</li><li>Use x², xʸ or √ for powers and roots.</li><li>Press <strong>=</strong> to calculate the result.</li></ol><h2>Scientific Calculator Functions</h2><ul><li>Basic arithmetic</li><li>Square roots</li><li>Powers</li><li>Square calculations</li><li>Sine</li><li>Cosine</li><li>Tangent</li><li>Inverse trigonometric functions</li><li>Logarithm base 10</li><li>Natural logarithm</li><li>Absolute value</li><li>Factorials</li><li>π and Euler's number</li></ul><h2>Degrees vs Radians</h2><p>
+Trigonometric functions can use either degrees or radians.
+Degrees are commonly used for everyday angle measurements, while radians
+are frequently used in mathematics, physics and engineering.
+</p><div class="example"><strong>Example:</strong>
+
+In degree mode, sin(90) = 1.
+
+In radian mode, sin(π/2) = 1.
+
+</div><h2>Who Can Use a Scientific Calculator?</h2><p>
+A scientific calculator can be useful for students, teachers, engineers,
+scientists, programmers and anyone who needs to perform advanced mathematical
+calculations.
+</p><h2>Common Scientific Calculator Calculations</h2><ul><li>Trigonometric calculations</li><li>Logarithmic calculations</li><li>Square roots and powers</li><li>Algebraic calculations</li><li>Geometry calculations</li><li>Scientific and engineering calculations</li><li>Statistical and mathematical exercises</li></ul><h2>Is This Scientific Calculator Free?</h2><p>
+Yes. EverydayTools provides this scientific calculator free of charge.
+It works directly in your browser without requiring additional software.
+</p><h2>Frequently Asked Questions</h2><h3>What can a scientific calculator do?</h3><p>
+It can perform arithmetic, powers, square roots, trigonometric functions,
+logarithms, factorials and other advanced mathematical calculations.
+</p><h3>Is this calculator free?</h3><p>
+Yes. The EverydayTools scientific calculator is free to use.
+</p><h3>Does it support degrees and radians?</h3><p>
+Yes. You can switch between degree and radian modes.
+</p><h3>Does it work on mobile?</h3><p>
+Yes. The calculator is designed for modern smartphones, tablets and desktop
+browsers.
+</p><h3>Does it store my calculations online?</h3><p>
+No. Calculations are performed directly in your browser.
+</p></section></main><footer><p>
+© 2026 EverydayTools. Free tools for everyone.
+</p><p>
+Simple tools to make everyday tasks easier.
+</p><p><a href="about.html">About Us</a> |
+
+<a href="privacy.html">Privacy Policy</a> |
+
+<a href="contact.html">Contact Us</a> |
+
+<a href="index.html">Home</a>
+
+</p></footer><script>
+
+let expression="";
+
+let justCalculated=false;
+
+
+const display=
+document.getElementById("display");
+
+const angleMode=
+document.getElementById("angleMode");
+
+const historyList=
+document.getElementById("historyList");
+
+
+function updateDisplay(){
+
+  display.textContent=
+    expression || "0";
+
+}
+
+
+function appendValue(value){
+
+  if(justCalculated){
+
+    if(
+      /[0-9.(]/.test(value)
+    ){
+
+      expression="";
+
+    }
+
+    justCalculated=false;
+
+  }
+
+
+  expression+=value;
+
+  updateDisplay();
+
+}
+
+
+function appendConstant(value){
+
+  if(justCalculated){
+
+    expression="";
+
+    justCalculated=false;
+
+  }
+
+
+  if(value==="pi"){
+
+    expression+="Math.PI";
+
+  }else{
+
+    expression+="Math.E";
+
+  }
+
+
+  updateDisplay();
+
+}
+
+
+function appendFunction(fn){
+
+  if(justCalculated){
+
+    expression="";
+
+    justCalculated=false;
+
+  }
+
+
+  if(fn==="sqrt"){
+
+    expression+="sqrt(";
+
+  }
+
+  else if(fn==="square"){
+
+    expression+="square(";
+
+  }
+
+  else if(fn==="sin"){
+
+    expression+="sin(";
+
+  }
+
+  else if(fn==="cos"){
+
+    expression+="cos(";
+
+  }
+
+  else if(fn==="tan"){
+
+    expression+="tan(";
+
+  }
+
+  else if(fn==="asin"){
+
+    expression+="asin(";
+
+  }
+
+  else if(fn==="acos"){
+
+    expression+="acos(";
+
+  }
+
+  else if(fn==="atan"){
+
+    expression+="atan(";
+
+  }
+
+  else if(fn==="log"){
+
+    expression+="log(";
+
+  }
+
+  else if(fn==="ln"){
+
+    expression+="ln(";
+
+  }
+
+  else if(fn==="abs"){
+
+    expression+="abs(";
+
+  }
+
+  else if(fn==="factorial"){
+
+    expression+="factorial(";
+
+  }
+
+
+  updateDisplay();
+
+}
+
+
+function clearCalc(){
+
+  expression="";
+
+  justCalculated=false;
+
+  updateDisplay();
+
+}
+
+
+function backspace(){
+
+  if(justCalculated){
+
+    clearCalc();
+
+    return;
+
+  }
+
+
+  expression=
+    expression.slice(0,-1);
+
+  updateDisplay();
+
+}
+
+
+function toRadians(value){
+
+  if(
+    angleMode.value==="DEG"
+  ){
+
+    return value*Math.PI/180;
+
+  }
+
+  return value;
+
+}
+
+
+function fromRadians(value){
+
+  if(
+    angleMode.value==="DEG"
+  ){
+
+    return value*180/Math.PI;
+
+  }
+
+  return value;
+
+}
+
+
+function factorial(n){
+
+  if(
+    !Number.isFinite(n) ||
+    n<0 ||
+    Math.floor(n)!==n
+  ){
+
+    throw new Error(
+      "Factorial requires a non-negative integer."
+    );
+
+  }
+
+
+  if(n>170){
+
+    throw new Error(
+      "Number is too large for factorial."
+    );
+
+  }
+
+
+  let result=1;
+
+
+  for(
+    let i=2;
+    i<=n;
+    i++
+  ){
+
+    result*=i;
+
+  }
+
+
+  return result;
+
+}
+
+
+function calculate(){
+
+  if(!expression){
+
+    return;
+
+  }
+
+
+  try{
+
+    const original=
+      expression;
+
+
+    let safe=
+      expression;
+
+
+    safe=
+      safe.replace(
+        /\^/g,
+        "**"
+      );
+
+
+    safe=
+      safe.replace(
+        /sqrt\(/g,
+        "Math.sqrt("
+      );
+
+
+    safe=
+      safe.replace(
+        /square\(/g,
+        "square("
+      );
+
+
+    safe=
+      safe.replace(
+        /sin\(/g,
+        "sin("
+      );
+
+
+    safe=
+      safe.replace(
+        /cos\(/g,
+        "cos("
+      );
+
+
+    safe=
+      safe.replace(
+        /tan\(/g,
+        "tan("
+      );
+
+
+    safe=
+      safe.replace(
+        /asin\(/g,
+        "asin("
+      );
+
+
+    safe=
+      safe.replace(
+        /acos\(/g,
+        "acos("
+      );
+
+
+    safe=
+      safe.replace(
+        /atan\(/g,
+        "atan("
+      );
+
+
+    safe=
+      safe.replace(
+        /log\(/g,
+        "Math.log10("
+      );
+
+
+    safe=
+      safe.replace(
+        /ln\(/g,
+        "Math.log("
+      );
+
+
+    safe=
+      safe.replace(
+        /abs\(/g,
+        "Math.abs("
+      );
+
+
+    safe=
+      safe.replace(
+        /factorial\(/g,
+        "factorial("
+      );
+
+
+    safe=
+      safe.replace(
+        /sin\(/g,
+        "sin("
+      );
+
+
+    const sin=function(x){
+
+      return Math.sin(
+        toRadians(x)
+      );
+
+    };
+
+
+    const cos=function(x){
+
+      return Math.cos(
+        toRadians(x)
+      );
+
+    };
+
+
+    const tan=function(x){
+
+      return Math.tan(
+        toRadians(x)
+      );
+
+    };
+
+
+    const asin=function(x){
+
+      return fromRadians(
+        Math.asin(x)
+      );
+
+    };
+
+
+    const acos=function(x){
+
+      return fromRadians(
+        Math.acos(x)
+      );
+
+    };
+
+
+    const atan=function(x){
+
+      return fromRadians(
+        Math.atan(x)
+      );
+
+    };
+
+
+    const square=function(x){
+
+      return x*x;
+
+    };
+
+
+    /*
+      The calculator buttons generate the expression,
+      so only calculator-supported mathematical syntax
+      is evaluated here.
+    */
+
+    if(
+      !/^[0-9+\-*/().,\sA-Za-z_*]+$/.test(
+        safe
+      )
+    ){
+
+      throw new Error(
+        "Invalid expression."
+      );
+
+    }
+
+
+    const resultValue=
+      Function(
+        "Math",
+        "sin",
+        "cos",
+        "tan",
+        "asin",
+        "acos",
+        "atan",
+        "factorial",
+        "square",
+        '"use strict"; return ('+
+        safe+
+        ')'
+      )(
+        Math,
+        sin,
+        cos,
+        tan,
+        asin,
+        acos,
+        atan,
+        factorial,
+        square
+      );
+
+
+    if(
+      typeof resultValue!=="number" ||
+      !Number.isFinite(resultValue)
+    ){
+
+      throw new Error(
+        "Invalid result."
+      );
+
+    }
+
+
+    const formatted=
+      formatResult(resultValue);
+
+
+    addHistory(
+      original,
+      formatted
+    );
+
+
+    expression=
+      String(resultValue);
+
+    display.textContent=
+      formatted;
+
+    justCalculated=true;
+
+  }catch(error){
+
+    display.textContent=
+      "Error";
+
+    console.error(error);
+
+    expression="";
+
+    justCalculated=true;
+
+  }
+
+}
+
+
+function formatResult(value){
+
+  if(
+    Number.isInteger(value)
+  ){
+
+    return value.toLocaleString(
+      "en-US"
+    );
+
+  }
+
+
+  return Number(
+    value.toPrecision(12)
+  ).toString();
+
+}
+
+
+function addHistory(
+  expressionText,
+  resultText
+){
+
+  const empty=
+    historyList.querySelector("p");
+
+  if(empty){
+
+    historyList.innerHTML="";
+
+  }
+
+
+  const item=
+    document.createElement("div");
+
+  item.className=
+    "history-item";
+
+  item.textContent=
+    expressionText+
+    " = "+
+    resultText;
+
+
+  historyList.prepend(item);
+
+}
+
+</script></body>
+</html>
