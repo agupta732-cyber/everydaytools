@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lorem Ipsum Generator Online – Free Dummy Text Generator | EverydayTools</title>
+
+<meta name="description" content="Generate free Lorem Ipsum placeholder text online. Create paragraphs, words or sentences instantly with this simple Lorem Ipsum generator from EverydayTools.">
+
+<meta name="keywords" content="Lorem Ipsum generator, Lorem Ipsum generator online, dummy text generator, placeholder text generator, random text generator, Lorem Ipsum text">
+
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/lorem-ipsum-generator.html">
+
+<meta property="og:title" content="Lorem Ipsum Generator Online – Free Dummy Text Generator">
+<meta property="og:description" content="Generate Lorem Ipsum placeholder text instantly. Choose paragraphs, words or sentences and copy your text for free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/lorem-ipsum-generator.html">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Lorem Ipsum Generator",
+  "url":"https://agupta732-cyber.github.io/everydaytools/lorem-ipsum-generator.html",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "description":"Free online Lorem Ipsum dummy text generator for creating placeholder paragraphs, words and sentences."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"What is Lorem Ipsum?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Lorem Ipsum is placeholder text commonly used in graphic design, web design, publishing and software development."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Is this Lorem Ipsum generator free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The EverydayTools Lorem Ipsum Generator is free to use."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I copy the generated Lorem Ipsum text?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. You can generate the text and copy it instantly using the Copy Text button."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Does this tool upload my text?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"No. The generator works directly in your browser and does not require uploading anything to a server."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#1f2937;
+  line-height:1.6;
+}
+
+header{
+  background:#2563eb;
+  color:white;
+  padding:22px 15px;
+  text-align:center;
+}
+
+header h1{
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+header p{
+  font-size:15px;
+  opacity:.95;
+}
+
+.container{
+  max-width:900px;
+  margin:30px auto;
+  padding:0 15px;
+}
+
+.card{
+  background:white;
+  border-radius:12px;
+  padding:25px;
+  box-shadow:0 4px 18px rgba(0,0,0,.08);
+  margin-bottom:25px;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+select,
+input{
+  width:100%;
+  padding:12px;
+  border:1px solid #d1d5db;
+  border-radius:7px;
+  font-size:16px;
+  background:white;
+}
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+button{
+  border:none;
+  border-radius:7px;
+  padding:12px 18px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.generate{
+  background:#2563eb;
+  color:white;
+}
+
+.copy{
+  background:#16a34a;
+  color:white;
+}
+
+.clear{
+  background:#6b7280;
+  color:white;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+#output{
+  width:100%;
+  min-height:320px;
+  padding:16px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  font-size:16px;
+  line-height:1.7;
+  resize:vertical;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:12px;
+}
+
+.stat{
+  background:#eff6ff;
+  padding:9px 14px;
+  border-radius:6px;
+  font-size:14px;
+}
+
+.stat strong{
+  color:#2563eb;
+}
+
+h2{
+  color:#111827;
+  margin-bottom:12px;
+  font-size:23px;
+}
+
+h3{
+  margin-top:20px;
+  margin-bottom:7px;
+  color:#1f2937;
+}
+
+.info{
+  margin-bottom:18px;
+}
+
+.faq{
+  margin-top:18px;
+}
+
+.faq strong{
+  display:block;
+  margin-bottom:4px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#6b7280;
+  font-size:14px;
+}
+
+footer a{
+  color:#2563eb;
+  text-decoration:none;
+}
+
+@media(max-width:650px){
+  header h1{
+    font-size:23px;
+  }
+
+  .controls{
+    grid-template-columns:1fr;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+  button{
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Lorem Ipsum Generator</h1>
+  <p>Generate free placeholder text instantly</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <div class="controls">
+
+      <div>
+        <label for="type">Generate By</label>
+        <select id="type">
+          <option value="paragraphs">Paragraphs</option>
+          <option value="sentences">Sentences</option>
+          <option value="words">Words</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" value="3" min="1" max="100">
+      </div>
+
+    </div>
+
+    <div class="buttons">
+      <button class="generate" onclick="generateLorem()">Generate Lorem Ipsum</button>
+      <button class="copy" onclick="copyText()">Copy Text</button>
+      <button class="clear" onclick="clearText()">Clear</button>
+    </div>
+
+    <textarea id="output" placeholder="Your Lorem Ipsum text will appear here..."></textarea>
+
+    <div class="stats">
+      <div class="stat">Words: <strong id="wordCount">0</strong></div>
+      <div class="stat">Characters: <strong id="charCount">0</strong></div>
+      <div class="stat">Paragraphs: <strong id="paragraphCount">0</strong></div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Free Lorem Ipsum Generator Online</h2>
+
+    <p class="info">
+      Generate professional placeholder text quickly with the free Lorem Ipsum Generator from EverydayTools. Choose the number of paragraphs, sentences, or words you need and create dummy text instantly.
+    </p>
+
+    <p class="info">
+      Lorem Ipsum is commonly used by web designers, developers, graphic designers, publishers, and other professionals when the final content is not yet available.
+    </p>
+
+    <h3>How to Use the Lorem Ipsum Generator</h3>
+
+    <p class="info">
+      Select whether you want paragraphs, sentences, or individual words. Enter the amount you need and click <strong>Generate Lorem Ipsum</strong>. You can then copy the generated text and use it in your project.
+    </p>
+
+    <h3>Why Use Lorem Ipsum?</h3>
+
+    <p class="info">
+      Placeholder text helps designers and developers preview the appearance of a webpage, application, brochure, document, or other layout before the final written content is ready.
+    </p>
+
+    <h3>Private and Browser-Based</h3>
+
+    <p class="info">
+      This tool works directly in your web browser. No account or software installation is required, and the generated text does not need to be uploaded to a server.
+    </p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq">
+      <strong>What is Lorem Ipsum?</strong>
+      <p>Lorem Ipsum is placeholder text commonly used in graphic design, web design, publishing and software development.</p>
+    </div>
+
+    <div class="faq">
+      <strong>Is this Lorem Ipsum generator free?</strong>
+      <p>Yes. The EverydayTools Lorem Ipsum Generator is completely free to use.</p>
+    </div>
+
+    <div class="faq">
+      <strong>Can I copy the generated text?</strong>
+      <p>Yes. Click the Copy Text button to copy the generated Lorem Ipsum to your clipboard.</p>
+    </div>
+
+    <div class="faq">
+      <strong>Does this tool upload my text?</strong>
+      <p>No. The generator works directly in your browser and does not require uploading anything to a server.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 EverydayTools ·
+  <a href="index.html">Home</a> ·
+  <a href="about.html">About</a> ·
+  <a href="privacy.html">Privacy</a> ·
+  <a href="contact.html">Contact</a>
+</footer>
+
+<script>
+
+const words = [
+"lorem","ipsum","dolor","sit","amet","consectetur","adipiscing","elit",
+"sed","do","eiusmod","tempor","incididunt","ut","labore","et","dolore",
+"magna","aliqua","enim","ad","minim","veniam","quis","nostrud",
+"exercitation","ullamco","laboris","nisi","aliquip","ex","ea","commodo",
+"consequat","duis","aute","irure","dolor","in","reprehenderit","voluptate",
+"velit","esse","cillum","fugiat","nulla","pariatur","excepteur","sint",
+"occaecat","cupidatat","non","proident","sunt","culpa","qui","officia",
+"deserunt","mollit","anim","id","est","laborum"
+];
+
+const baseParagraphs = [
+"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.",
+"Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Aenean lacinia bibendum nulla sed consectetur. Cras mattis consectetur purus sit amet fermentum.",
+"Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula ut id elit. Donec sed odio dui. Curabitur blandit tempus porttitor."
+];
+
+function randomWord(){
+  return words[Math.floor(Math.random()*words.length)];
+}
+
+function capitalize(text){
+  return text.charAt(0).toUpperCase()+text.slice(1);
+}
+
+function makeSentence(wordCount){
+  let result=[];
+
+  for(let i=0;i<wordCount;i++){
+    result.push(randomWord());
+  }
+
+  let sentence=capitalize(result.join(" "));
+  return sentence+".";
+}
+
+function makeParagraph(){
+  let sentences=[];
+  let count=4+Math.floor(Math.random()*3);
+
+  for(let i=0;i<count;i++){
+    sentences.push(makeSentence(8+Math.floor(Math.random()*8)));
+  }
+
+  return sentences.join(" ");
+}
+
+function generateLorem(){
+
+  const type=document.getElementById("type").value;
+  let amount=parseInt(document.getElementById("amount").value);
+
+  if(isNaN(amount) || amount<1){
+    amount=1;
+  }
+
+  if(amount>100){
+    amount=100;
+  }
+
+  document.getElementById("amount").value=amount;
+
+  let output="";
+
+  if(type==="paragraphs"){
+
+    let paragraphs=[];
+
+    for(let i=0;i<amount;i++){
+      paragraphs.push(makeParagraph());
+    }
+
+    output=paragraphs.join("\n\n");
+
+  }else if(type==="sentences"){
+
+    let sentences=[];
+
+    for(let i=0;i<amount;i++){
+      sentences.push(makeSentence(8+Math.floor(Math.random()*8)));
+    }
+
+    output=sentences.join(" ");
+
+  }else{
+
+    let result=[];
+
+    for(let i=0;i<amount;i++){
+      result.push(randomWord());
+    }
+
+    output=capitalize(result.join(" "))+".";
+  }
+
+  document.getElementById("output").value=output;
+  updateStats();
+}
+
+function updateStats(){
+
+  const text=document.getElementById("output").value.trim();
+
+  if(!text){
+    document.getElementById("wordCount").textContent="0";
+    document.getElementById("charCount").textContent="0";
+    document.getElementById("paragraphCount").textContent="0";
+    return;
+  }
+
+  const wordsCount=text.split(/\s+/).length;
+  const chars=text.length;
+  const paragraphs=text.split(/\n\s*\n/).filter(Boolean).length;
+
+  document.getElementById("wordCount").textContent=wordsCount;
+  document.getElementById("charCount").textContent=chars;
+  document.getElementById("paragraphCount").textContent=paragraphs;
+}
+
+async function copyText(){
+
+  const output=document.getElementById("output");
+
+  if(!output.value.trim()){
+    generateLorem();
+  }
+
+  try{
+    await navigator.clipboard.writeText(output.value);
+
+    const button=document.querySelector(".copy");
+    const oldText=button.textContent;
+
+    button.textContent="Copied!";
+
+    setTimeout(()=>{
+      button.textContent=oldText;
+    },1500);
+
+  }catch(error){
+
+    output.select();
+    document.execCommand("copy");
+
+    alert("Text copied to clipboard.");
+  }
+}
+
+function clearText(){
+
+  document.getElementById("output").value="";
+  updateStats();
+}
+
+document.getElementById("output").addEventListener("input",updateStats);
+
+generateLorem();
+
+</script>
+
+</body>
+</html>
