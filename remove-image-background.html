@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Remove Image Background Online – Free AI Background Remover | EverydayTools</title>
+
+<meta name="description" content="Remove image backgrounds online for free with an AI background remover. Upload a JPG or PNG and download a transparent PNG directly in your browser.">
+
+<meta name="keywords" content="remove image background, background remover, remove background online, free background remover, AI background remover, image background remover, transparent PNG">
+
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/remove-image-background.html">
+
+<meta property="og:title" content="Remove Image Background Online – Free AI Background Remover">
+<meta property="og:description" content="Remove image backgrounds automatically and create transparent PNG images for free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/remove-image-background.html">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Remove Image Background",
+  "url":"https://agupta732-cyber.github.io/everydaytools/remove-image-background.html",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "description":"Free browser-based AI image background remover that creates transparent PNG images."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Can I remove an image background for free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The EverydayTools background remover is free to use in your browser."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"What image formats are supported?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"The tool supports common image formats such as JPG, JPEG and PNG."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"What format is the result?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"The background-removed image is downloaded as a PNG with a transparent background."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Is my image uploaded to a server?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"The image processing is performed in the browser. No account or API key is required."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fb;
+  color:#1f2937;
+  line-height:1.6;
+}
+
+header{
+  background:#2563eb;
+  color:#fff;
+  text-align:center;
+  padding:24px 15px;
+}
+
+header h1{
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+header p{
+  font-size:15px;
+}
+
+.container{
+  max-width:950px;
+  margin:30px auto;
+  padding:0 15px;
+}
+
+.card{
+  background:#fff;
+  border-radius:12px;
+  padding:25px;
+  box-shadow:0 4px 18px rgba(0,0,0,.08);
+  margin-bottom:25px;
+}
+
+.upload-area{
+  border:2px dashed #93c5fd;
+  border-radius:10px;
+  padding:40px 20px;
+  text-align:center;
+  background:#eff6ff;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.upload-area:hover{
+  background:#dbeafe;
+}
+
+.upload-area h2{
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.upload-area p{
+  color:#6b7280;
+  margin-bottom:15px;
+}
+
+.upload-button{
+  display:inline-block;
+  background:#2563eb;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+#fileInput{
+  display:none;
+}
+
+.file-info{
+  margin-top:15px;
+  padding:12px;
+  background:#f9fafb;
+  border-radius:7px;
+  display:none;
+}
+
+.preview-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:25px;
+  display:none;
+}
+
+.preview-box{
+  border:1px solid #e5e7eb;
+  border-radius:9px;
+  padding:15px;
+  text-align:center;
+}
+
+.preview-box h3{
+  margin-bottom:12px;
+  font-size:17px;
+}
+
+.preview{
+  width:100%;
+  height:300px;
+  object-fit:contain;
+  border-radius:6px;
+  background:
+    linear-gradient(45deg,#eee 25%,transparent 25%),
+    linear-gradient(-45deg,#eee 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#eee 75%),
+    linear-gradient(-45deg,transparent 75%,#eee 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:25px;
+}
+
+button{
+  border:none;
+  border-radius:7px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.remove-btn{
+  background:#2563eb;
+  color:#fff;
+}
+
+.download-btn{
+  background:#16a34a;
+  color:#fff;
+  display:none;
+}
+
+.reset-btn{
+  background:#6b7280;
+  color:#fff;
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.status{
+  margin-top:20px;
+  padding:14px;
+  border-radius:7px;
+  text-align:center;
+  display:none;
+}
+
+.status.loading{
+  display:block;
+  background:#eff6ff;
+  color:#1d4ed8;
+}
+
+.status.success{
+  display:block;
+  background:#f0fdf4;
+  color:#15803d;
+}
+
+.status.error{
+  display:block;
+  background:#fef2f2;
+  color:#b91c1c;
+}
+
+.progress{
+  width:100%;
+  height:8px;
+  background:#e5e7eb;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:12px;
+  display:none;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:#2563eb;
+  transition:width .3s;
+}
+
+.info h2{
+  font-size:23px;
+  margin-bottom:12px;
+}
+
+.info h3{
+  margin:20px 0 7px;
+}
+
+.info p{
+  margin-bottom:15px;
+}
+
+.faq{
+  margin-top:18px;
+}
+
+.faq strong{
+  display:block;
+  margin-bottom:4px;
+}
+
+.note{
+  background:#fff7ed;
+  border-left:4px solid #f97316;
+  padding:12px 15px;
+  margin-top:20px;
+  border-radius:5px;
+  font-size:14px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#6b7280;
+  font-size:14px;
+}
+
+footer a{
+  color:#2563eb;
+  text-decoration:none;
+}
+
+@media(max-width:700px){
+
+  header h1{
+    font-size:23px;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+  .preview-grid{
+    grid-template-columns:1fr;
+  }
+
+  .preview{
+    height:250px;
+  }
+
+  button{
+    width:100%;
+  }
+
+  .actions{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Remove Image Background</h1>
+  <p>Free AI background remover – create transparent PNG images</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <div class="upload-area" id="uploadArea">
+
+      <h2>Upload Your Image</h2>
+
+      <p>
+        Select a JPG or PNG image to automatically remove its background.
+      </p>
+
+      <label for="fileInput" class="upload-button">
+        Choose Image
+      </label>
+
+      <input
+        type="file"
+        id="fileInput"
+        accept="image/jpeg,image/png,image/webp"
+      >
+
+    </div>
+
+    <div class="file-info" id="fileInfo"></div>
+
+    <div class="preview-grid" id="previewGrid">
+
+      <div class="preview-box">
+        <h3>Original Image</h3>
+        <img id="originalPreview" class="preview" alt="Original image preview">
+      </div>
+
+      <div class="preview-box">
+        <h3>Background Removed</h3>
+        <img id="resultPreview" class="preview" alt="Background removed image preview">
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button
+        class="remove-btn"
+        id="removeButton"
+        onclick="removeBackground()"
+        disabled
+      >
+        Remove Background
+      </button>
+
+      <button
+        class="download-btn"
+        id="downloadButton"
+        onclick="downloadResult()"
+      >
+        Download Transparent PNG
+      </button>
+
+      <button
+        class="reset-btn"
+        onclick="resetTool()"
+      >
+        Reset
+      </button>
+
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="progress" id="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="note">
+      <strong>First use:</strong> The AI background-removal model may take some
+      time to load the first time. Processing speed depends on your device and
+      image size.
+    </div>
+
+  </div>
+
+  <div class="card info">
+
+    <h2>Free AI Background Remover Online</h2>
+
+    <p>
+      Remove backgrounds from images quickly with the free EverydayTools
+      Background Remover. Upload an image and let the AI automatically
+      separate the main subject from the background.
+    </p>
+
+    <p>
+      The resulting image is provided as a PNG with a transparent background,
+      making it useful for product photos, profile graphics, websites,
+      presentations, social media designs and online stores.
+    </p>
+
+    <h3>How to Remove an Image Background</h3>
+
+    <p>
+      Click <strong>Choose Image</strong> and select a JPG, PNG or WebP image.
+      Then click <strong>Remove Background</strong>. After processing is
+      complete, preview the result and click <strong>Download Transparent PNG</strong>.
+    </p>
+
+    <h3>Transparent PNG Output</h3>
+
+    <p>
+      PNG supports transparency, so the removed background becomes transparent
+      instead of being replaced with a solid color.
+    </p>
+
+    <h3>Browser-Based Processing</h3>
+
+    <p>
+      The tool performs image processing in your browser and does not require
+      an account or API key.
+    </p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq">
+      <strong>Can I remove an image background for free?</strong>
+      <p>
+        Yes. The EverydayTools background remover is free to use.
+      </p>
+    </div>
+
+    <div class="faq">
+      <strong>What image formats are supported?</strong>
+      <p>
+        JPG, JPEG, PNG and WebP images are supported.
+      </p>
+    </div>
+
+    <div class="faq">
+      <strong>What format is the result?</strong>
+      <p>
+        The result is downloaded as a PNG with a transparent background.
+      </p>
+    </div>
+
+    <div class="faq">
+      <strong>Is my image uploaded to a server?</strong>
+      <p>
+        The image is processed in your browser and no account or API key is
+        required.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 EverydayTools ·
+  <a href="index.html">Home</a> ·
+  <a href="about.html">About</a> ·
+  <a href="privacy.html">Privacy</a> ·
+  <a href="contact.html">Contact</a>
+</footer>
+
+<script type="module">
+
+import removeBackground from
+"https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm";
+
+let selectedFile=null;
+let resultBlob=null;
+let originalFileName="image";
+
+const fileInput=document.getElementById("fileInput");
+const uploadArea=document.getElementById("uploadArea");
+const fileInfo=document.getElementById("fileInfo");
+const originalPreview=document.getElementById("originalPreview");
+const resultPreview=document.getElementById("resultPreview");
+const previewGrid=document.getElementById("previewGrid");
+const removeButton=document.getElementById("removeButton");
+const downloadButton=document.getElementById("downloadButton");
+const status=document.getElementById("status");
+const progress=document.getElementById("progress");
+const progressBar=document.getElementById("progressBar");
+
+uploadArea.addEventListener("click",function(e){
+
+  if(e.target.tagName!=="LABEL"){
+    fileInput.click();
+  }
+
+});
+
+fileInput.addEventListener("change",function(){
+
+  const file=this.files[0];
+
+  if(!file){
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+
+    showStatus(
+      "Please select a valid image file.",
+      "error"
+    );
+
+    return;
+  }
+
+  selectedFile=file;
+
+  originalFileName=file.name
+    .replace(/\.[^/.]+$/,"")
+    .replace(/[^a-zA-Z0-9_-]/g,"_");
+
+  const url=URL.createObjectURL(file);
+
+  originalPreview.src=url;
+
+  previewGrid.style.display="grid";
+
+  fileInfo.style.display="block";
+
+  fileInfo.innerHTML=
+    "<strong>Selected:</strong> "+
+    escapeHtml(file.name)+
+    " &nbsp; | &nbsp; "+
+    formatBytes(file.size);
+
+  removeButton.disabled=false;
+
+  downloadButton.style.display="none";
+
+  resultBlob=null;
+
+  resultPreview.removeAttribute("src");
+
+  hideStatus();
+
+});
+
+async function removeBackground(){
+
+  if(!selectedFile){
+    return;
+  }
+
+  removeButton.disabled=true;
+
+  downloadButton.style.display="none";
+
+  progress.style.display="block";
+
+  progressBar.style.width="5%";
+
+  showStatus(
+    "Loading AI background remover. The first use may take some time...",
+    "loading"
+  );
+
+  try{
+
+    const blob=await removeBackground(selectedFile,{
+
+      progress:function(key,current,total){
+
+        if(total){
+
+          const percent=
+            Math.min(
+              95,
+              Math.max(
+                5,
+                Math.round((current/total)*100)
+              )
+            );
+
+          progressBar.style.width=percent+"%";
+
+          status.textContent=
+            "Processing image... "+percent+"%";
+        }
+
+      }
+
+    });
+
+    resultBlob=blob;
+
+    progressBar.style.width="100%";
+
+    const resultUrl=URL.createObjectURL(blob);
+
+    resultPreview.src=resultUrl;
+
+    downloadButton.style.display="inline-block";
+
+    showStatus(
+      "Background removed successfully!",
+      "success"
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    showStatus(
+      "Unable to remove the background. Please try another image or check your browser connection.",
+      "error"
+    );
+
+  }finally{
+
+    removeButton.disabled=false;
+
+  }
+
+}
+
+function downloadResult(){
+
+  if(!resultBlob){
+    return;
+  }
+
+  const url=URL.createObjectURL(resultBlob);
+
+  const link=document.createElement("a");
+
+  link.href=url;
+
+  link.download=
+    (originalFileName || "image")+
+    "_background_removed.png";
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  setTimeout(()=>{
+    URL.revokeObjectURL(url);
+  },1000);
+
+}
+
+function resetTool(){
+
+  selectedFile=null;
+  resultBlob=null;
+
+  fileInput.value="";
+
+  originalPreview.removeAttribute("src");
+  resultPreview.removeAttribute("src");
+
+  previewGrid.style.display="none";
+
+  fileInfo.style.display="none";
+
+  downloadButton.style.display="none";
+
+  removeButton.disabled=true;
+
+  progress.style.display="none";
+
+  progressBar.style.width="0%";
+
+  hideStatus();
+
+}
+
+function showStatus(message,type){
+
+  status.textContent=message;
+
+  status.className="status "+type;
+
+}
+
+function hideStatus(){
+
+  status.textContent="";
+
+  status.className="status";
+
+}
+
+function formatBytes(bytes){
+
+  if(bytes===0){
+    return "0 Bytes";
+  }
+
+  const units=[
+    "Bytes",
+    "KB",
+    "MB",
+    "GB"
+  ];
+
+  const i=
+    Math.floor(
+      Math.log(bytes)/Math.log(1024)
+    );
+
+  return (
+    parseFloat(
+      (bytes/Math.pow(1024,i)).toFixed(2)
+    )+
+    " "+
+    units[i]
+  );
+
+}
+
+function escapeHtml(text){
+
+  return text
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+</script>
+
+</body>
+</html>
