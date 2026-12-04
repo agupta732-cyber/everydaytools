@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PDF Compressor Online – Compress PDF Files Free | EverydayTools</title>
+
+<meta name="description" content="Compress PDF files online for free. Reduce PDF file size directly in your browser without uploading your files to a server. Fast, private and easy to use.">
+
+<meta name="keywords" content="PDF compressor, compress PDF, reduce PDF size, PDF size reducer, compress PDF online, free PDF compressor">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/pdf-compressor.html">
+
+<meta name="theme-color" content="#1456c0">
+
+<meta property="og:title" content="PDF Compressor Online – Compress PDF Files Free">
+
+<meta property="og:description" content="Compress and reduce PDF file size online for free. Your PDF is processed directly in your browser.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://agupta732-cyber.github.io/everydaytools/pdf-compressor.html">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"PDF Compressor Online",
+  "url":"https://agupta732-cyber.github.io/everydaytools/pdf-compressor.html",
+  "description":"Free online PDF compressor that reduces PDF file size directly in the browser.",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Is this PDF compressor free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The PDF compressor is free to use."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Does this PDF compressor upload my files?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"No. PDF processing takes place directly in your browser and the file is not uploaded to a server."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I compress a large PDF?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes, although very large PDFs may require more memory and processing time on your device."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Will compressing a PDF reduce quality?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Compression can reduce image quality depending on the selected compression level. Higher compression produces smaller files but may reduce visual quality."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7fb;
+  color:#222;
+  line-height:1.7;
+}
+
+header{
+  background:#1456c0;
+  color:white;
+  text-align:center;
+  padding:22px 15px;
+}
+
+header a{
+  color:white;
+  text-decoration:none;
+}
+
+header h1{
+  margin:0;
+  font-size:28px;
+}
+
+header p{
+  margin:5px 0 0;
+}
+
+main{
+  max-width:900px;
+  margin:25px auto;
+  padding:16px;
+}
+
+.tool,
+.content{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.tool{
+  text-align:center;
+}
+
+.tool h2{
+  margin-top:0;
+}
+
+.upload-box{
+  border:2px dashed #b9c7dd;
+  border-radius:12px;
+  padding:28px 15px;
+  margin:20px 0;
+  background:#f8faff;
+}
+
+input[type="file"]{
+  width:100%;
+  max-width:420px;
+  padding:12px;
+  font-size:15px;
+  background:white;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+}
+
+.option-box{
+  margin:20px auto;
+  max-width:420px;
+  text-align:left;
+}
+
+.option-box label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+select{
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  font-size:16px;
+  background:white;
+}
+
+button{
+  background:#1456c0;
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:13px 25px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+button:hover{
+  background:#0e4195;
+}
+
+button:disabled{
+  background:#9aa9bd;
+  cursor:not-allowed;
+}
+
+.status{
+  margin-top:18px;
+  font-weight:bold;
+}
+
+.error{
+  color:#b3261e;
+}
+
+.success{
+  color:#16743b;
+}
+
+.result{
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  background:#edf4ff;
+  border-radius:10px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:15px 0;
+}
+
+.stat{
+  background:white;
+  padding:14px;
+  border-radius:8px;
+}
+
+.stat strong{
+  display:block;
+  color:#1456c0;
+  font-size:20px;
+}
+
+.download-btn{
+  display:inline-block;
+  background:#16803d;
+  color:white;
+  text-decoration:none;
+  padding:13px 24px;
+  border-radius:7px;
+  margin-top:10px;
+  font-size:16px;
+}
+
+.download-btn:hover{
+  background:#116631;
+}
+
+.note{
+  font-size:14px;
+  color:#555;
+  margin-top:15px;
+}
+
+.content h2{
+  color:#1456c0;
+  margin-top:30px;
+}
+
+.content h2:first-child{
+  margin-top:0;
+}
+
+.content h3{
+  margin-top:22px;
+}
+
+.example{
+  background:#f1f5ff;
+  border-left:4px solid #1456c0;
+  padding:12px 16px;
+  margin:15px 0;
+  border-radius:5px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 12px;
+  background:#e8edf5;
+  margin-top:30px;
+}
+
+footer a{
+  color:#1456c0;
+  text-decoration:none;
+}
+
+@media(max-width:600px){
+
+  main{
+    padding:12px;
+  }
+
+  .tool,
+  .content{
+    padding:18px;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  header h1{
+    font-size:25px;
+  }
+
+}
+</style>
+
+<!-- PDF processing libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+<a href="index.html">EverydayTools</a>
+</h1>
+
+<p>Free online tools for everyday tasks</p>
+
+</header>
+
+<main>
+
+<section class="tool">
+
+<h2>Free Online PDF Compressor</h2>
+
+<p>
+Reduce PDF file size quickly and easily without uploading your file to a server.
+</p>
+
+<div class="upload-box">
+
+<label for="pdfFile">
+<strong>Select a PDF file</strong>
+</label>
+
+<br><br>
+
+<input
+  type="file"
+  id="pdfFile"
+  accept="application/pdf,.pdf"
+>
+
+</div>
+
+<div class="option-box">
+
+<label for="compression">
+Compression Level
+</label>
+
+<select id="compression">
+
+<option value="high">
+High Compression – Smaller File
+</option>
+
+<option value="medium" selected>
+Medium Compression – Recommended
+</option>
+
+<option value="low">
+Low Compression – Better Quality
+</option>
+
+</select>
+
+</div>
+
+<button id="compressBtn" onclick="compressPDF()">
+Compress PDF
+</button>
+
+<p id="status" class="status" aria-live="polite"></p>
+
+<div id="result" class="result">
+
+<h3>Compression Complete</h3>
+
+<div class="stats">
+
+<div class="stat">
+<strong id="originalSize">0 KB</strong>
+<span>Original Size</span>
+</div>
+
+<div class="stat">
+<strong id="compressedSize">0 KB</strong>
+<span>Compressed Size</span>
+</div>
+
+<div class="stat">
+<strong id="savedPercent">0%</strong>
+<span>Size Reduced</span>
+</div>
+
+</div>
+
+<a
+  id="downloadBtn"
+  class="download-btn"
+  href="#"
+  download="compressed.pdf"
+>
+Download Compressed PDF
+</a>
+
+<p class="note">
+Your PDF is processed locally in your browser. It is not uploaded to our server.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="content">
+
+<h2>What Is a PDF Compressor?</h2>
+
+<p>
+A PDF compressor is an online tool that reduces the file size of a PDF document.
+Smaller PDF files are easier to store, share, email and upload to websites.
+</p>
+
+<p>
+EverydayTools PDF Compressor processes your document directly in your browser,
+so you can reduce PDF file size without sending the file to a remote server.
+</p>
+
+
+<h2>How to Compress a PDF Online</h2>
+
+<ol>
+
+<li>Select your PDF file.</li>
+
+<li>Choose a compression level.</li>
+
+<li>Click the <strong>Compress PDF</strong> button.</li>
+
+<li>Wait for the compression process to finish.</li>
+
+<li>Download your compressed PDF.</li>
+
+</ol>
+
+
+<h2>PDF Compression Levels</h2>
+
+<p>
+Different documents benefit from different compression settings.
+</p>
+
+<ul>
+
+<li>
+<strong>High Compression:</strong>
+Produces a smaller file and may reduce image quality more noticeably.
+</li>
+
+<li>
+<strong>Medium Compression:</strong>
+Provides a balance between file size and visual quality.
+</li>
+
+<li>
+<strong>Low Compression:</strong>
+Preserves better visual quality while providing less size reduction.
+</li>
+
+</ul>
+
+
+<h2>Why Compress a PDF?</h2>
+
+<ul>
+
+<li>Reduce PDF file size before sending it by email.</li>
+
+<li>Make documents easier to upload to websites.</li>
+
+<li>Save storage space on your device.</li>
+
+<li>Share PDF documents faster.</li>
+
+<li>Reduce the size of scanned or image-heavy documents.</li>
+
+</ul>
+
+
+<h2>Is This PDF Compressor Private?</h2>
+
+<p>
+Yes. The compression process takes place directly inside your web browser.
+Your selected PDF is not uploaded to an EverydayTools server.
+</p>
+
+<p>
+Because the processing happens on your device, very large PDF files may require
+more memory and processing time.
+</p>
+
+
+<h2>Does PDF Compression Reduce Quality?</h2>
+
+<p>
+PDF compression can reduce the quality of images contained inside a PDF.
+The amount of quality reduction depends on the selected compression level.
+</p>
+
+<p>
+For documents where visual quality is important, the Low Compression option
+is recommended. For documents where the smallest possible file is more
+important, High Compression may be more suitable.
+</p>
+
+
+<h2>Who Can Use a PDF Compressor?</h2>
+
+<ul>
+
+<li>Students sharing assignments and projects.</li>
+
+<li>Businesses sending documents by email.</li>
+
+<li>Freelancers sharing invoices and reports.</li>
+
+<li>Job seekers uploading resumes and documents.</li>
+
+<li>Anyone who needs to reduce PDF file size.</li>
+
+</ul>
+
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this PDF compressor free?</h3>
+
+<p>
+Yes. You can use this PDF compressor free of charge.
+</p>
+
+
+<h3>Does the PDF get uploaded to a server?</h3>
+
+<p>
+No. The PDF is processed directly in your browser.
+</p>
+
+
+<h3>Can I compress a large PDF?</h3>
+
+<p>
+Yes. However, very large PDF files may require more device memory and processing time.
+</p>
+
+
+<h3>Will my PDF quality change?</h3>
+
+<p>
+Compression can reduce image quality. You can choose Low Compression when better
+visual quality is more important.
+</p>
+
+
+<h3>Can I use this PDF compressor on my phone?</h3>
+
+<p>
+Yes. The tool works on modern smartphones, tablets and desktop browsers.
+</p>
+
+
+<h3>Do I need to install software?</h3>
+
+<p>
+No. The PDF compressor works directly in your web browser.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>© 2026 EverydayTools. Free tools for everyone.</p>
+
+<p>Simple tools to make everyday tasks easier.</p>
+
+<p>
+
+<a href="about.html">About Us</a> |
+
+<a href="privacy.html">Privacy Policy</a> |
+
+<a href="contact.html">Contact Us</a> |
+
+<a href="index.html">Home</a>
+
+</p>
+
+</footer>
+
+
+<script>
+
+/* PDF.js worker */
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+
+async function compressPDF(){
+
+  const fileInput=document.getElementById("pdfFile");
+  const compression=document.getElementById("compression");
+  const status=document.getElementById("status");
+  const result=document.getElementById("result");
+  const button=document.getElementById("compressBtn");
+
+  result.style.display="none";
+  status.className="status";
+  status.textContent="";
+
+  if(!fileInput.files.length){
+
+    status.className="status error";
+    status.textContent="Please select a PDF file first.";
+
+    return;
+  }
+
+  const file=fileInput.files[0];
+
+  if(file.type!=="application/pdf" &&
+     !file.name.toLowerCase().endsWith(".pdf")){
+
+    status.className="status error";
+    status.textContent="Please select a valid PDF file.";
+
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Compressing...";
+
+  try{
+
+    status.textContent="Reading PDF...";
+
+    const arrayBuffer=await file.arrayBuffer();
+
+    const pdf=await pdfjsLib.getDocument({
+      data:arrayBuffer
+    }).promise;
+
+    let quality;
+    let scale;
+
+    if(compression.value==="high"){
+
+      quality=0.45;
+      scale=1.0;
+
+    }else if(compression.value==="low"){
+
+      quality=0.78;
+      scale=1.5;
+
+    }else{
+
+      quality=0.60;
+      scale=1.2;
+
+    }
+
+    let outputPDF=null;
+
+    for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
+
+      status.textContent=
+        "Compressing page "+
+        pageNumber+
+        " of "+
+        pdf.numPages+
+        "...";
+
+      const page=await pdf.getPage(pageNumber);
+
+      const viewport=page.getViewport({
+        scale:scale
+      });
+
+      const canvas=document.createElement("canvas");
+
+      const context=canvas.getContext("2d",{
+        alpha:false
+      });
+
+      canvas.width=Math.ceil(viewport.width);
+      canvas.height=Math.ceil(viewport.height);
+
+      await page.render({
+        canvasContext:context,
+        viewport:viewport
+      }).promise;
+
+      const imageData=canvas.toDataURL(
+        "image/jpeg",
+        quality
+      );
+
+      const originalViewport=page.getViewport({
+        scale:1
+      });
+
+      const pageWidth=originalViewport.width;
+      const pageHeight=originalViewport.height;
+
+      if(!outputPDF){
+
+        outputPDF=new jspdf.jsPDF({
+          orientation:pageWidth>pageHeight ? "landscape" : "portrait",
+          unit:"pt",
+          format:[pageWidth,pageHeight],
+          compress:true
+        });
+
+      }else{
+
+        outputPDF.addPage(
+          [pageWidth,pageHeight],
+          pageWidth>pageHeight ? "landscape" : "portrait"
+        );
+
+      }
+
+      outputPDF.addImage(
+        imageData,
+        "JPEG",
+        0,
+        0,
+        pageWidth,
+        pageHeight,
+        undefined,
+        "FAST"
+      );
+
+      canvas.width=1;
+      canvas.height=1;
+
+    }
+
+    status.textContent="Creating compressed PDF...";
+
+    const blob=outputPDF.output("blob");
+
+    const originalBytes=file.size;
+    const compressedBytes=blob.size;
+
+    const saved=
+      originalBytes>0
+      ? ((originalBytes-compressedBytes)/originalBytes)*100
+      : 0;
+
+    document.getElementById("originalSize").textContent=
+      formatBytes(originalBytes);
+
+    document.getElementById("compressedSize").textContent=
+      formatBytes(compressedBytes);
+
+    document.getElementById("savedPercent").textContent=
+      (saved>0 ? saved.toFixed(1) : "0")+"%";
+
+    const downloadURL=URL.createObjectURL(blob);
+
+    const downloadBtn=
+      document.getElementById("downloadBtn");
+
+    downloadBtn.href=downloadURL;
+
+    downloadBtn.download=
+      getCompressedFileName(file.name);
+
+    result.style.display="block";
+
+    status.className="status success";
+
+    if(compressedBytes<originalBytes){
+
+      status.textContent=
+        "PDF compressed successfully.";
+
+    }else{
+
+      status.textContent=
+        "PDF processed successfully. This file was already highly compressed, so the size may not have decreased.";
+
+    }
+
+  }catch(error){
+
+    console.error(error);
+
+    status.className="status error";
+
+    status.textContent=
+      "Unable to compress this PDF. Please try another PDF file.";
+
+  }
+
+  button.disabled=false;
+  button.textContent="Compress PDF";
+
+}
+
+
+function formatBytes(bytes){
+
+  if(bytes===0){
+    return "0 Bytes";
+  }
+
+  const units=[
+    "Bytes",
+    "KB",
+    "MB",
+    "GB"
+  ];
+
+  const i=Math.floor(
+    Math.log(bytes)/Math.log(1024)
+  );
+
+  return (
+    parseFloat(
+      (bytes/Math.pow(1024,i)).toFixed(2)
+    )+
+    " "+
+    units[i]
+  );
+
+}
+
+
+function getCompressedFileName(name){
+
+  const dot=name.lastIndexOf(".");
+
+  if(dot===-1){
+    return name+"_compressed.pdf";
+  }
+
+  return name.substring(0,dot)+"_compressed.pdf";
+
+}
+
+</script>
+
+</body>
+</html>
