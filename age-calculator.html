@@ -202,12 +202,21 @@ function dateString(date){
 
 function parseDate(value){
   if(!value)return null;
+
   const parts=value.split("-").map(Number);
+
   if(parts.length!==3)return null;
+
   const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
-  if(date.getUTCFullYear()!==parts[0]||
-     date.getUTCMonth()!==parts[1]-1||
-     date.getUTCDate()!==parts[2])return null;
+
+  if(
+    date.getUTCFullYear()!==parts[0] ||
+    date.getUTCMonth()!==parts[1]-1 ||
+    date.getUTCDate()!==parts[2]
+  ){
+    return null;
+  }
+
   return date;
 }
 
@@ -217,21 +226,32 @@ function daysInMonth(year,month){
 
 function addMonthsClamped(date,amount){
   const total=date.getUTCFullYear()*12+date.getUTCMonth()+amount;
+
   const year=Math.floor(total/12);
   const month=((total%12)+12)%12;
-  const day=Math.min(date.getUTCDate(),daysInMonth(year,month));
+
+  const day=Math.min(
+    date.getUTCDate(),
+    daysInMonth(year,month)
+  );
+
   return new Date(Date.UTC(year,month,day));
 }
 
 function formatDate(date){
   return date.toLocaleDateString("en-IN",{
-    day:"numeric",month:"long",year:"numeric",timeZone:"UTC"
+    day:"numeric",
+    month:"long",
+    year:"numeric",
+    timeZone:"UTC"
   });
 }
 
 function calculateAge(){
+
   const start=parseDate(dobInput.value);
   const end=parseDate(asofInput.value);
+
   const error=document.getElementById("error");
   const result=document.getElementById("result");
 
@@ -248,7 +268,9 @@ function calculateAge(){
     return;
   }
 
+  /* Calculate completed years */
   let years=end.getUTCFullYear()-start.getUTCFullYear();
+
   let anniversary=addMonthsClamped(start,years*12);
 
   if(anniversary>end){
@@ -256,8 +278,10 @@ function calculateAge(){
     anniversary=addMonthsClamped(start,years*12);
   }
 
-  let months=(end.getUTCFullYear()-anniversary.getUTCFullYear())*12+
-             end.getUTCMonth()-anniversary.getUTCMonth();
+  /* Calculate completed months */
+  let months=
+    (end.getUTCFullYear()-anniversary.getUTCFullYear())*12+
+    end.getUTCMonth()-anniversary.getUTCMonth();
 
   let monthDate=addMonthsClamped(anniversary,months);
 
@@ -266,12 +290,24 @@ function calculateAge(){
     monthDate=addMonthsClamped(anniversary,months);
   }
 
+  /* Calculate remaining days */
   const days=Math.round((end-monthDate)/86400000);
+
+  /* Calculate total days */
   const totalDays=Math.round((end-start)/86400000);
 
-  let next=addMonthsClamped(start,years*12+months);
+  /*
+    FIX:
+    The next birthday must be the same birthday
+    in the following year, not one month later.
+  */
+  let next=addMonthsClamped(start,(years+1)*12);
+
+  /*
+    Safety check for unusual calendar situations.
+  */
   if(next<=end){
-    next=addMonthsClamped(start,(years*12+months)+1);
+    next=addMonthsClamped(start,(years+2)*12);
   }
 
   const remaining=Math.round((next-end)/86400000);
@@ -279,15 +315,24 @@ function calculateAge(){
   document.getElementById("years").textContent=years;
   document.getElementById("months").textContent=months;
   document.getElementById("days").textContent=days;
-  document.getElementById("totalDays").textContent=totalDays.toLocaleString("en-IN");
-  document.getElementById("nextBirthday").textContent=formatDate(next);
-  document.getElementById("daysLeft").textContent=remaining.toLocaleString("en-IN");
+
+  document.getElementById("totalDays").textContent=
+    totalDays.toLocaleString("en-IN");
+
+  document.getElementById("nextBirthday").textContent=
+    formatDate(next);
+
+  document.getElementById("daysLeft").textContent=
+    remaining.toLocaleString("en-IN");
 
   result.style.display="block";
 }
 
+/* Set today's date */
 const today=new Date();
+
 dobInput.max=dateString(today);
+
 asofInput.value=dateString(today);
 asofInput.max=dateString(today);
 </script>
