@@ -28,32 +28,181 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#222;line-height:1.7}
-header{background:#1456c0;color:white;text-align:center;padding:22px 15px}
-header a{color:white;text-decoration:none}
-main{max-width:900px;margin:25px auto;padding:16px}
-.tool,.content{background:white;padding:24px;border-radius:12px;margin-bottom:22px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.tool{text-align:center}
-input{width:100%;max-width:350px;padding:13px;border:1px solid #ccd3df;border-radius:7px;font-size:16px;margin:8px 0 18px}
-button{background:#1456c0;color:white;border:0;border-radius:7px;padding:13px 24px;font-size:16px;cursor:pointer}
-button:hover{background:#0e4195}
-.result{display:none;margin-top:22px;background:#edf4ff;padding:20px;border-radius:10px}
-.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.result-item{background:white;border-radius:8px;padding:12px}
-.result-item strong{display:block;font-size:25px;color:#1456c0}
-.result-item span{font-size:14px;color:#555}
-.error{color:#b3261e;margin-top:12px}
-.content h2{color:#1456c0;margin-top:28px}
-.content h2:first-child{margin-top:0}
-.content h3{margin-top:22px}
-.example{background:#f1f5ff;border-left:4px solid #1456c0;padding:12px 16px;margin:15px 0;border-radius:5px}
-footer{text-align:center;padding:25px 12px;background:#e8edf5;margin-top:30px}
-footer a{color:#1456c0;text-decoration:none}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f7fb;
+  color:#222;
+  line-height:1.7
+}
+
+header{
+  background:#1456c0;
+  color:white;
+  text-align:center;
+  padding:22px 15px
+}
+
+header a{
+  color:white;
+  text-decoration:none
+}
+
+main{
+  max-width:900px;
+  margin:25px auto;
+  padding:16px
+}
+
+.tool,.content{
+  background:white;
+  padding:24px;
+  border-radius:12px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.05)
+}
+
+.tool{
+  text-align:center
+}
+
+.date-row{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:8px 0 18px
+}
+
+.date-row select{
+  padding:13px 12px;
+  border:1px solid #ccd3df;
+  border-radius:7px;
+  font-size:16px;
+  background:white;
+  min-width:95px;
+  cursor:pointer
+}
+
+.date-row select.year{
+  min-width:120px
+}
+
+button{
+  background:#1456c0;
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:13px 24px;
+  font-size:16px;
+  cursor:pointer
+}
+
+button:hover{
+  background:#0e4195
+}
+
+.result{
+  display:none;
+  margin-top:22px;
+  background:#edf4ff;
+  padding:20px;
+  border-radius:10px
+}
+
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:15px 0
+}
+
+.result-item{
+  background:white;
+  border-radius:8px;
+  padding:12px
+}
+
+.result-item strong{
+  display:block;
+  font-size:25px;
+  color:#1456c0
+}
+
+.result-item span{
+  font-size:14px;
+  color:#555
+}
+
+.error{
+  color:#b3261e;
+  margin-top:12px
+}
+
+.content h2{
+  color:#1456c0;
+  margin-top:28px
+}
+
+.content h2:first-child{
+  margin-top:0
+}
+
+.content h3{
+  margin-top:22px
+}
+
+.example{
+  background:#f1f5ff;
+  border-left:4px solid #1456c0;
+  padding:12px 16px;
+  margin:15px 0;
+  border-radius:5px
+}
+
+footer{
+  text-align:center;
+  padding:25px 12px;
+  background:#e8edf5;
+  margin-top:30px
+}
+
+footer a{
+  color:#1456c0;
+  text-decoration:none
+}
+
 @media(max-width:600px){
-main{padding:12px}
-.tool,.content{padding:17px}
-.result-grid{grid-template-columns:repeat(3,1fr)}
-.result-item strong{font-size:20px}
+
+  main{
+    padding:12px
+  }
+
+  .tool,.content{
+    padding:17px
+  }
+
+  .date-row{
+    gap:7px
+  }
+
+  .date-row select{
+    min-width:85px;
+    padding:12px 8px
+  }
+
+  .date-row select.year{
+    min-width:105px
+  }
+
+  .result-grid{
+    grid-template-columns:repeat(3,1fr)
+  }
+
+  .result-item strong{
+    font-size:20px
+  }
 }
 </style>
 </head>
@@ -68,35 +217,91 @@ main{padding:12px}
 <main>
 
 <section class="tool">
+
 <h2>Free Online Age Calculator</h2>
+
 <p>Enter your date of birth and calculate your exact age in years, months and days.</p>
 
-<label for="dob"><strong>Date of Birth</strong></label><br>
-<input type="date" id="dob">
+<label><strong>Date of Birth</strong></label>
 
-<br>
+<div class="date-row">
 
-<label for="asof"><strong>Calculate Age On</strong></label><br>
-<input type="date" id="asof">
+<select id="dobDay" aria-label="Birth day">
+<option value="">Day</option>
+</select>
 
-<br>
+<select id="dobMonth" aria-label="Birth month">
+<option value="">Month</option>
+</select>
+
+<select id="dobYear" class="year" aria-label="Birth year">
+<option value="">Year</option>
+</select>
+
+</div>
+
+<label><strong>Calculate Age On</strong></label>
+
+<div class="date-row">
+
+<select id="asofDay" aria-label="Calculation day">
+<option value="">Day</option>
+</select>
+
+<select id="asofMonth" aria-label="Calculation month">
+<option value="">Month</option>
+</select>
+
+<select id="asofYear" class="year" aria-label="Calculation year">
+<option value="">Year</option>
+</select>
+
+</div>
+
 <button onclick="calculateAge()">Calculate My Age</button>
 
 <p id="error" class="error" aria-live="polite"></p>
 
 <div id="result" class="result" aria-live="polite">
+
 <h3>Your Exact Age</h3>
 
 <div class="result-grid">
-<div class="result-item"><strong id="years">0</strong><span>Years</span></div>
-<div class="result-item"><strong id="months">0</strong><span>Months</span></div>
-<div class="result-item"><strong id="days">0</strong><span>Days</span></div>
+
+<div class="result-item">
+<strong id="years">0</strong>
+<span>Years</span>
 </div>
 
-<p><strong>Total days lived:</strong> <span id="totalDays"></span></p>
-<p><strong>Next birthday:</strong> <span id="nextBirthday"></span></p>
-<p><strong>Days until next birthday:</strong> <span id="daysLeft"></span></p>
+<div class="result-item">
+<strong id="months">0</strong>
+<span>Months</span>
 </div>
+
+<div class="result-item">
+<strong id="days">0</strong>
+<span>Days</span>
+</div>
+
+</div>
+
+<p>
+<strong>Total days lived:</strong>
+<span id="totalDays"></span>
+</p>
+
+<p>
+<strong>Next birthday:</strong>
+<span id="nextBirthday"></span>
+</p>
+
+<p>
+<strong>Days until next birthday:</strong>
+<span id="daysLeft"></span>
+</p>
+
+</div>
+
 </section>
 
 <section class="content">
@@ -176,43 +381,130 @@ Calculated age: 26 years, 0 months and 0 days.
 <p>The calculation is performed in your browser. This page does not send your date of birth to a server.</p>
 
 </section>
+
 </main>
 
 <footer>
+
 <p>© 2026 EverydayTools. Free tools for everyone.</p>
+
 <p>Simple tools to make everyday tasks easier.</p>
+
 <p>
 <a href="about.html">About Us</a> |
 <a href="privacy.html">Privacy Policy</a> |
 <a href="contact.html">Contact Us</a> |
 <a href="index.html">Home</a>
 </p>
+
 </footer>
 
 <script>
-const dobInput=document.getElementById("dob");
-const asofInput=document.getElementById("asof");
 
-function dateString(date){
-  const y=date.getFullYear();
-  const m=String(date.getMonth()+1).padStart(2,"0");
-  const d=String(date.getDate()).padStart(2,"0");
-  return `${y}-${m}-${d}`;
+/* =========================
+   DATE SELECTORS
+========================= */
+
+const dobDay=document.getElementById("dobDay");
+const dobMonth=document.getElementById("dobMonth");
+const dobYear=document.getElementById("dobYear");
+
+const asofDay=document.getElementById("asofDay");
+const asofMonth=document.getElementById("asofMonth");
+const asofYear=document.getElementById("asofYear");
+
+const monthNames=[
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+];
+
+/* Add days */
+function populateDays(select){
+
+  for(let i=1;i<=31;i++){
+
+    const option=document.createElement("option");
+
+    option.value=i;
+    option.textContent=i;
+
+    select.appendChild(option);
+  }
 }
 
-function parseDate(value){
-  if(!value)return null;
+/* Add months */
+function populateMonths(select){
 
-  const parts=value.split("-").map(Number);
+  monthNames.forEach((month,index)=>{
 
-  if(parts.length!==3)return null;
+    const option=document.createElement("option");
 
-  const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+    option.value=index+1;
+    option.textContent=month;
+
+    select.appendChild(option);
+
+  });
+}
+
+/* Add years */
+function populateYears(select){
+
+  const currentYear=new Date().getFullYear();
+
+  for(let year=currentYear;year>=1900;year--){
+
+    const option=document.createElement("option");
+
+    option.value=year;
+    option.textContent=year;
+
+    select.appendChild(option);
+  }
+}
+
+populateDays(dobDay);
+populateDays(asofDay);
+
+populateMonths(dobMonth);
+populateMonths(asofMonth);
+
+populateYears(dobYear);
+populateYears(asofYear);
+
+
+/* =========================
+   DATE HELPERS
+========================= */
+
+function makeDate(day,month,year){
+
+  if(!day || !month || !year){
+    return null;
+  }
+
+  const date=new Date(
+    Date.UTC(
+      Number(year),
+      Number(month)-1,
+      Number(day)
+    )
+  );
 
   if(
-    date.getUTCFullYear()!==parts[0] ||
-    date.getUTCMonth()!==parts[1]-1 ||
-    date.getUTCDate()!==parts[2]
+    date.getUTCFullYear()!==Number(year) ||
+    date.getUTCMonth()!==Number(month)-1 ||
+    date.getUTCDate()!==Number(day)
   ){
     return null;
   }
@@ -221,36 +513,53 @@ function parseDate(value){
 }
 
 function daysInMonth(year,month){
-  return new Date(Date.UTC(year,month+1,0)).getUTCDate();
+
+  return new Date(
+    Date.UTC(year,month+1,0)
+  ).getUTCDate();
+
 }
 
 function addMonthsClamped(date,amount){
-  const total=date.getUTCFullYear()*12+date.getUTCMonth()+amount;
+
+  const total=
+    date.getUTCFullYear()*12+
+    date.getUTCMonth()+
+    amount;
 
   const year=Math.floor(total/12);
-  const month=((total%12)+12)%12;
+
+  const month=
+    ((total%12)+12)%12;
 
   const day=Math.min(
     date.getUTCDate(),
     daysInMonth(year,month)
   );
 
-  return new Date(Date.UTC(year,month,day));
+  return new Date(
+    Date.UTC(year,month,day)
+  );
+
 }
 
 function formatDate(date){
+
   return date.toLocaleDateString("en-IN",{
     day:"numeric",
     month:"long",
     year:"numeric",
     timeZone:"UTC"
   });
+
 }
 
-function calculateAge(){
 
-  const start=parseDate(dobInput.value);
-  const end=parseDate(asofInput.value);
+/* =========================
+   CALCULATE AGE
+========================= */
+
+function calculateAge(){
 
   const error=document.getElementById("error");
   const result=document.getElementById("result");
@@ -258,62 +567,133 @@ function calculateAge(){
   error.textContent="";
   result.style.display="none";
 
-  if(!start||!end){
-    error.textContent="Please select both dates.";
+  const start=makeDate(
+    dobDay.value,
+    dobMonth.value,
+    dobYear.value
+  );
+
+  const end=makeDate(
+    asofDay.value,
+    asofMonth.value,
+    asofYear.value
+  );
+
+  if(!start || !end){
+
+    error.textContent="Please select a valid date of birth and calculation date.";
+
     return;
   }
 
   if(start>end){
-    error.textContent="Date of birth cannot be after the calculation date.";
+
+    error.textContent=
+      "Date of birth cannot be after the calculation date.";
+
     return;
   }
 
-  /* Calculate completed years */
-  let years=end.getUTCFullYear()-start.getUTCFullYear();
 
-  let anniversary=addMonthsClamped(start,years*12);
+  /* Completed years */
+
+  let years=
+    end.getUTCFullYear()-
+    start.getUTCFullYear();
+
+  let anniversary=
+    addMonthsClamped(
+      start,
+      years*12
+    );
 
   if(anniversary>end){
+
     years--;
-    anniversary=addMonthsClamped(start,years*12);
+
+    anniversary=
+      addMonthsClamped(
+        start,
+        years*12
+      );
+
   }
 
-  /* Calculate completed months */
-  let months=
-    (end.getUTCFullYear()-anniversary.getUTCFullYear())*12+
-    end.getUTCMonth()-anniversary.getUTCMonth();
 
-  let monthDate=addMonthsClamped(anniversary,months);
+  /* Completed months */
+
+  let months=
+    (end.getUTCFullYear()-
+     anniversary.getUTCFullYear())*12+
+    end.getUTCMonth()-
+    anniversary.getUTCMonth();
+
+  let monthDate=
+    addMonthsClamped(
+      anniversary,
+      months
+    );
 
   if(monthDate>end){
+
     months--;
-    monthDate=addMonthsClamped(anniversary,months);
+
+    monthDate=
+      addMonthsClamped(
+        anniversary,
+        months
+      );
+
   }
 
-  /* Calculate remaining days */
-  const days=Math.round((end-monthDate)/86400000);
 
-  /* Calculate total days */
-  const totalDays=Math.round((end-start)/86400000);
+  /* Remaining days */
 
-  /*
-    FIX:
-    The next birthday must be the same birthday
-    in the following year, not one month later.
-  */
-  let next=addMonthsClamped(start,(years+1)*12);
+  const days=
+    Math.round(
+      (end-monthDate)/86400000
+    );
 
-  /*
-    Safety check for unusual calendar situations.
-  */
+
+  /* Total days */
+
+  const totalDays=
+    Math.round(
+      (end-start)/86400000
+    );
+
+
+  /* Next birthday */
+
+  let next=
+    addMonthsClamped(
+      start,
+      (years+1)*12
+    );
+
   if(next<=end){
-    next=addMonthsClamped(start,(years+2)*12);
+
+    next=
+      addMonthsClamped(
+        start,
+        (years+2)*12
+      );
+
   }
 
-  const remaining=Math.round((next-end)/86400000);
+
+  const remaining=
+    Math.round(
+      (next-end)/86400000
+    );
+
+
+  /* Display */
 
   document.getElementById("years").textContent=years;
+
   document.getElementById("months").textContent=months;
+
   document.getElementById("days").textContent=days;
 
   document.getElementById("totalDays").textContent=
@@ -326,15 +706,24 @@ function calculateAge(){
     remaining.toLocaleString("en-IN");
 
   result.style.display="block";
+
 }
 
-/* Set today's date */
+
+/* =========================
+   SET DEFAULT DATE
+========================= */
+
 const today=new Date();
 
-dobInput.max=dateString(today);
+const currentDay=today.getDate();
+const currentMonth=today.getMonth()+1;
+const currentYear=today.getFullYear();
 
-asofInput.value=dateString(today);
-asofInput.max=dateString(today);
+asofDay.value=currentDay;
+asofMonth.value=currentMonth;
+asofYear.value=currentYear;
+
 </script>
 
 </body>
